@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f0e8">
+  <meta name="description" content="根据管理系统工程课程资料整理的离线学习网站">
+  <title>管理系统工程 · 学习工作台</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="topbar">
+    <button class="icon-button menu-toggle" id="menu-toggle" aria-label="打开章节目录">☰</button>
+    <a class="brand" href="#ch1/overview" aria-label="管理系统工程学习工作台首页">
+      <span class="brand-mark">SE</span><span><strong>管理系统工程</strong><small>学习工作台</small></span>
+    </a>
+    <nav class="module-nav" id="module-nav" aria-label="学习模块"></nav>
+    <div class="top-actions">
+      <label class="search-wrap" for="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="搜索概念、案例、题目…" autocomplete="off"><kbd>中文</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <div class="font-control">
+        <button class="icon-button" id="font-toggle" aria-label="调整阅读字号" aria-expanded="false" aria-controls="font-panel" title="调整阅读字号">Aa</button>
+        <div class="font-panel" id="font-panel" hidden><strong>阅读字号</strong><button class="font-step" id="font-smaller" aria-label="缩小字体">A−</button><span id="font-size-label" aria-live="polite">100%</span><button class="font-step" id="font-larger" aria-label="放大字体">A+</button><button class="font-reset" id="font-reset">重置</button></div>
+      </div>
+      <button class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式">◐</button>
+      <button class="icon-button" id="print-button" aria-label="打印当前页面" title="打印 / 导出 PDF">⎙</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><div><div class="side-heading"><span>课程目录</span><span id="progress-label" class="progress-label">0 / 6</span></div><small>选择章节与学习板块</small></div><button type="button" class="sidebar-collapse" id="sidebar-collapse" aria-label="收起章节目录" aria-expanded="true" title="收起章节目录">‹</button></div>
+      <div class="progress-track"><span id="progress-bar"></span></div>
+      <nav id="chapter-nav" class="chapter-nav" aria-label="章节目录"></nav>
+      <div class="side-note"><span class="note-dot"></span><span>学习进度仅保存在本机</span></div>
+    </aside>
+    <main id="main" class="main-content" tabindex="-1"><div id="content" aria-live="polite"></div><aside class="page-toc" aria-label="本页目录"><strong>本页目录</strong><nav id="page-toc-nav"></nav></aside></main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer"><span>管理系统工程 · 课程资料整理版</span><span>纯静态 · 离线可用 · <a href="README.md">使用说明</a></span></footer>
+</body>
+</html>
