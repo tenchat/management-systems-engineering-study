@@ -1,44 +1,222 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1f0e8">
-  <meta name="description" content="根据管理系统工程课程资料整理的离线学习网站">
-  <title>管理系统工程 · 学习工作台</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理系统工程 · 复习资料汇总</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec; --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8; --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb; --sidebar-width:286px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; height:100vh; overflow:hidden; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:20px 34px; height:76px; display:flex; align-items:center; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:23px; font-weight:700; letter-spacing:2px; z-index:1; }
+  .header .subtitle { margin-left:20px; color:rgba(255,255,255,.65); font-size:12.5px; letter-spacing:1px; z-index:1; }
+  .container { display:flex; height:calc(100vh - 76px); }
+  .sidebar { width:var(--sidebar-width); background:var(--paper); border-right:2px solid var(--border); flex-shrink:0; display:flex; flex-direction:column; transition:width .3s ease; }
+  .sidebar.collapsed { width:70px; }
+  .sidebar-header { padding:18px 22px 14px; border-bottom:1px solid var(--border); background:linear-gradient(180deg,#f8f6f2,var(--paper)); min-height:70px; display:flex; flex-direction:column; justify-content:center; }
+  .sidebar-title { font-family:'Noto Serif SC',serif; font-size:15.5px; font-weight:700; color:var(--blue); white-space:nowrap; }
+  .sidebar.collapsed .sidebar-header > * { display:none; }
+  .nav-list { padding:10px 0; flex:1; overflow-y:auto; overflow-x:hidden; }
+  .nav-group { padding:13px 24px 5px; font-size:11px; font-weight:700; letter-spacing:1.5px; color:#a09585; white-space:nowrap; }
+  .sidebar.collapsed .nav-group { display:none; }
+  .nav-item { padding:11px 22px; font-size:13.5px; color:#666; cursor:pointer; border-left:4px solid transparent; display:flex; align-items:center; gap:11px; position:relative; transition:all .2s; }
+  .nav-item:hover { background:var(--blue-light); color:var(--blue); }
+  .nav-item.active { background:linear-gradient(90deg,rgba(26,74,122,.09),transparent); color:var(--blue); border-left-color:var(--red); font-weight:600; }
+  .nav-item .nav-icon { width:24px; height:24px; background:var(--blue); color:#fff; border-radius:6px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .nav-item.active .nav-icon { background:var(--red); }
+  .nav-item .nav-text { flex:1; line-height:1.5; white-space:nowrap; overflow:hidden; }
+  .sidebar.collapsed .nav-item { padding:11px 12px; justify-content:center; }
+  .sidebar.collapsed .nav-item .nav-text { display:none; }
+  .sidebar.collapsed .nav-item::after { content:attr(data-title); position:absolute; left:100%; top:50%; transform:translateY(-50%); background:var(--ink); color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; white-space:nowrap; opacity:0; visibility:hidden; z-index:1000; margin-left:8px; pointer-events:none; transition:all .2s; }
+  .sidebar.collapsed .nav-item:hover::after { opacity:1; visibility:visible; }
+  .nav-home { border-bottom:1px solid var(--border); margin-bottom:6px; padding-bottom:14px; }
+  .sidebar-footer { border-top:1px solid var(--border); padding:6px 0; }
+  .content { flex:1; position:relative; overflow:hidden; }
+  .iframe-container { position:absolute; inset:0; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .iframe-container.active { opacity:1; pointer-events:auto; }
+  .iframe-container iframe { width:100%; height:100%; border:none; background:var(--bg); }
+  .welcome { position:absolute; inset:0; overflow-y:auto; background:var(--bg); display:flex; align-items:flex-start; justify-content:center; }
+  .welcome-inner { max-width:760px; padding:56px 34px 80px; width:100%; }
+  .wc-icon { width:70px; height:70px; background:linear-gradient(135deg,var(--blue),#2a5a8a); color:#fff; border-radius:18px; font-size:32px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; box-shadow:0 8px 24px rgba(26,74,122,.2); }
+  .welcome h2 { font-family:'Noto Serif SC',serif; font-size:25px; color:var(--blue); text-align:center; margin-bottom:10px; }
+  .wc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; margin-bottom:30px; }
+  .wc-card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:15px 17px; cursor:pointer; transition:.2s; }
+  .wc-card:hover { border-color:var(--blue); background:var(--blue-light); transform:translateY(-2px); }
+  .wc-card .n { font-family:'Noto Serif SC',serif; font-size:12px; color:var(--red); font-weight:700; letter-spacing:1px; }
+  .wc-card .t { font-size:14px; font-weight:600; color:var(--blue); margin:4px 0 3px; }
+  .wc-card .d { font-size:12.5px; color:#777; line-height:1.7; }
+  .wc-note { background:var(--gold-light); border-left:4px solid var(--gold); border-radius:0 6px 6px 0; padding:13px 17px; font-size:13px; color:#6a4f00; line-height:1.9; margin-bottom:18px; }
+  .wc-legend { font-size:12.5px; color:#888; line-height:1.9; border-top:1px dashed var(--border); padding-top:14px; }
+  .mobile-toggle { display:none; position:fixed; bottom:20px; left:20px; width:50px; height:50px; background:var(--blue); color:#fff; border:none; border-radius:50%; font-size:20px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.2); z-index:1000; align-items:center; justify-content:center; }
+  .sidebar::-webkit-scrollbar { width:6px; } .sidebar::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+  @media (max-width:768px) {
+    .header { padding:14px 18px; height:60px; } .header h1 { font-size:17px; } .header .subtitle { display:none; }
+    .container { height:calc(100vh - 60px); }
+    .sidebar { position:fixed; left:-100%; top:60px; height:calc(100vh - 60px); z-index:999; transition:left .3s; box-shadow:4px 0 20px rgba(0,0,0,.1); }
+    .sidebar.open { left:0; } .mobile-toggle { display:flex; }
+    .welcome-inner { padding:34px 18px 70px; }
+  }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到正文</a>
-  <header class="topbar">
-    <button class="icon-button menu-toggle" id="menu-toggle" aria-label="打开章节目录">☰</button>
-    <a class="brand" href="#ch1/overview" aria-label="管理系统工程学习工作台首页">
-      <span class="brand-mark">SE</span><span><strong>管理系统工程</strong><small>学习工作台</small></span>
-    </a>
-    <nav class="module-nav" id="module-nav" aria-label="学习模块"></nav>
-    <div class="top-actions">
-      <label class="search-wrap" for="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="搜索概念、案例、题目…" autocomplete="off"><kbd>中文</kbd></label>
-      <div id="search-results" class="search-results" hidden></div>
-      <div class="font-control">
-        <button class="icon-button" id="font-toggle" aria-label="调整阅读字号" aria-expanded="false" aria-controls="font-panel" title="调整阅读字号">Aa</button>
-        <div class="font-panel" id="font-panel" hidden><strong>阅读字号</strong><button class="font-step" id="font-smaller" aria-label="缩小字体">A−</button><span id="font-size-label" aria-live="polite">100%</span><button class="font-step" id="font-larger" aria-label="放大字体">A+</button><button class="font-reset" id="font-reset">重置</button></div>
-      </div>
-      <button class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式">◐</button>
-      <button class="icon-button" id="print-button" aria-label="打印当前页面" title="打印 / 导出 PDF">⎙</button>
+<div class="header">
+  <h1>管理系统工程 · 复习资料汇总</h1>
+  <div class="subtitle">Management Systems Engineering Study Guide</div>
+</div>
+<div class="container">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">📚 单元导航</div>
     </div>
-  </header>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header"><div><div class="side-heading"><span>课程目录</span><span id="progress-label" class="progress-label">0 / 6</span></div><small>选择章节与学习板块</small></div><button type="button" class="sidebar-collapse" id="sidebar-collapse" aria-label="收起章节目录" aria-expanded="true" title="收起章节目录">‹</button></div>
-      <div class="progress-track"><span id="progress-bar"></span></div>
-      <nav id="chapter-nav" class="chapter-nav" aria-label="章节目录"></nav>
-      <div class="side-note"><span class="note-dot"></span><span>学习进度仅保存在本机</span></div>
-    </aside>
-    <main id="main" class="main-content" tabindex="-1"><div id="content" aria-live="polite"></div><aside class="page-toc" aria-label="本页目录"><strong>本页目录</strong><nav id="page-toc-nav"></nav></aside></main>
+    <div class="nav-list" id="navList">
+      <div class="nav-item nav-home" data-title="回到主页" onclick="showWelcome()">
+        <div class="nav-icon" style="background:var(--gold)">🏠</div><div class="nav-text">回到主页</div>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="nav-item" data-title="折叠导航栏" onclick="toggleSidebarCollapse()">
+        <div class="nav-icon" style="background:var(--blue)">◀</div><div class="nav-text">折叠</div>
+      </div>
+    </div>
   </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <footer class="site-footer"><span>管理系统工程 · 课程资料整理版</span><span>纯静态 · 离线可用 · <a href="README.md">使用说明</a></span></footer>
+  <div class="content" id="content">
+    <div class="welcome" id="welcome">
+      <div class="welcome-inner">
+        <div class="wc-icon">📖</div>
+        <h2>管理系统工程 · 复习资料</h2>
+        <div class="wc-grid" id="wcGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">☰</button>
+<script>
+// ══ 单元配置：新增或调整单元时只需改动此数组 ══
+const units = [
+  { id: 1, title: '第一讲 绪论', file: 'unit/1.html', icon: '1', group: '课程讲义', desc: '课程定位与两个引题：华罗庚泡茶、产品结构优化线性规划' },
+  { id: 2, title: '第二讲 系统与系统思想', file: 'unit/2.html', icon: '2', group: '课程讲义', desc: '系统六大属性、七种分类、田忌赛马与丁渭修宫、系统思维五点区别' },
+  { id: 3, title: '第三讲 系统工程概述', file: 'unit/3.html', icon: '3', group: '课程讲义', desc: '三论与三个发展阶段、四家定义、六大基本观点、阿波罗计划数据' },
+  { id: 4, title: '第四讲 系统工程方法论', file: 'unit/4.html', icon: '4', group: '课程讲义', desc: '霍尔与切克兰德对比、系统分析六要素与三大案例、七步成诗' },
+  { id: 5, title: '第五讲 系统结构化模型', file: 'unit/5.html', icon: '5', group: '课程讲义', desc: 'ISM 完整流程：集合表达、矩阵运算、区域/级位划分、骨架矩阵与递阶图' },
+  { id: 6, title: '第六讲 系统动力学模型', file: 'unit/6.html', icon: '6', group: '课程讲义', desc: '四个基本要素、两个基本变量、因果反馈回路、五类 DYNAMO 方程' },
+  { id: 7, title: '案例研讨 · 曼哈顿计划', file: 'unit/7.html', icon: '案1', group: '案例研讨', desc: '13 万人 / 近 20 亿美元 / 三年完成，系统工程的里程碑与其伦理争议' },
+  { id: 8, title: '案例研讨 · 贝尔电话实验室', file: 'unit/8.html', icon: '案2', group: '案例研讨', desc: '1925 成立，晶体管 / 信息论 / 激光 / Unix / CCD / 光纤，以及创新系统的兴衰' },
+  { id: 9, title: '课堂讨论课与分组作业', file: 'unit/9.html', icon: '讨', group: '课堂讨论', desc: '19 + 4 + 6 道分组讨论题' },
+  { id: 10, title: 'ISM 应用案例与课程论文', file: 'unit/10.html', icon: '文', group: '课堂讨论', desc: '课堂汇报范例 + 医院/城轨/煤矿/电商等 ISM 应用的分级结果' },
+  { id: 11, title: '名词 · 公式 · 模型速查', file: 'unit/REFERENCE.html', icon: '∑', group: '速查', desc: '考前速查：术语、公式规则、流程主线、年份人物、数字与自测题' },
+];
+let currentUnit = null;
+let iframeCache = {};
+// 站点基准目录：兼容 /new、/new/、/new/index.html 等入口形态，避免相对路径被解析到域名根
+function siteBase(){
+  if (window.location.protocol === 'file:') return '';
+  var p = window.location.pathname;
+  if (/index\.html$/.test(p)) p = p.replace(/index\.html$/, '');
+  if (p.charAt(p.length - 1) !== '/') p += '/';
+  return p;
+}
+function init(){
+  renderNavigation();
+  renderWelcomeCards();
+  setupKeyboardNavigation();
+  initSidebarState();
+  const p = new URLSearchParams(window.location.search);
+  const id = parseInt(p.get('unit'));
+  if(id) loadUnit(id);
+}
+function renderNavigation(){
+  const navList = document.getElementById('navList');
+  const home = navList.querySelector('.nav-home');
+  navList.innerHTML = '';
+  if(home) navList.appendChild(home);
+  let lastGroup = null;
+  units.forEach(function(u){
+    if(u.group && u.group !== lastGroup){
+      const g = document.createElement('div');
+      g.className = 'nav-group'; g.textContent = u.group;
+      navList.appendChild(g); lastGroup = u.group;
+    }
+    const item = document.createElement('div');
+    item.className = 'nav-item';
+    item.dataset.id = u.id; item.dataset.title = u.title;
+    item.onclick = function(){ loadUnit(u.id); };
+    item.innerHTML = '<div class="nav-icon">' + u.icon + '</div><div class="nav-text">' + u.title + '</div>';
+    navList.appendChild(item);
+  });
+}
+function renderWelcomeCards(){
+  const grid = document.getElementById('wcGrid');
+  grid.innerHTML = units.map(function(u){
+    return '<div class="wc-card" onclick="loadUnit(' + u.id + ')"><div class="n">' + (u.group || '单元') + '</div><div class="t">' + u.title + '</div><div class="d">' + (u.desc || '') + '</div></div>';
+  }).join('');
+}
+function loadUnit(id){
+  const u = units.find(function(x){ return x.id === id; });
+  if(!u) return;
+  currentUnit = id;
+  document.querySelectorAll('.nav-item').forEach(function(it){ it.classList.toggle('active', parseInt(it.dataset.id) === id); });
+  const url = new URL(window.location); url.searchParams.set('unit', id);
+  window.history.pushState({}, '', url);
+  document.getElementById('welcome').style.display = 'none';
+  if(iframeCache[id]) showIframe(id); else createIframe(u);
+  if(window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+}
+function createIframe(u){
+  document.querySelectorAll('.iframe-container').forEach(function(c){ c.classList.remove('active'); });
+  const c = document.createElement('div'); c.className = 'iframe-container'; c.id = 'iframe-' + u.id;
+  const f = document.createElement('iframe'); f.src = siteBase() + u.file; f.title = u.title;
+  f.onload = function(){ c.classList.add('active'); iframeCache[u.id] = c; };
+  c.appendChild(f);
+  document.getElementById('content').appendChild(c);
+}
+function showIframe(id){
+  document.querySelectorAll('.iframe-container').forEach(function(c){ c.classList.remove('active'); });
+  if(iframeCache[id]) iframeCache[id].classList.add('active');
+}
+function showWelcome(){
+  currentUnit = null;
+  document.getElementById('welcome').style.display = 'flex';
+  document.querySelectorAll('.nav-item').forEach(function(it){ it.classList.remove('active'); });
+  document.querySelectorAll('.iframe-container').forEach(function(c){ c.classList.remove('active'); });
+  const url = new URL(window.location); url.searchParams.delete('unit');
+  window.history.pushState({}, '', url);
+}
+function setupKeyboardNavigation(){
+  document.addEventListener('keydown', function(e){
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key === 'ArrowLeft' && currentUnit && currentUnit > units[0].id) loadUnit(currentUnit - 1);
+    if(e.key === 'ArrowRight' && currentUnit && currentUnit < units[units.length-1].id) loadUnit(currentUnit + 1);
+    if(e.key === 'Escape') showWelcome();
+  });
+}
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
+function toggleSidebarCollapse(){
+  const sb = document.getElementById('sidebar');
+  const btn = document.querySelector('.sidebar-footer .nav-item');
+  const on = sb.classList.toggle('collapsed');
+  btn.querySelector('.nav-icon').textContent = on ? '▶' : '◀';
+  btn.querySelector('.nav-text').textContent = on ? '展开' : '折叠';
+  btn.dataset.title = on ? '展开导航栏' : '折叠导航栏';
+  localStorage.setItem('mseSidebarCollapsed', on);
+}
+function initSidebarState(){
+  const on = localStorage.getItem('mseSidebarCollapsed') === 'true';
+  if(on){
+    const btn = document.querySelector('.sidebar-footer .nav-item');
+    document.getElementById('sidebar').classList.add('collapsed');
+    btn.querySelector('.nav-icon').textContent = '▶';
+    btn.querySelector('.nav-text').textContent = '展开';
+    btn.dataset.title = '展开导航栏';
+  }
+}
+init();
+</script>
 </body>
 </html>

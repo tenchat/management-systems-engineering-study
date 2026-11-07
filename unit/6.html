@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第六讲 系统动力学模型 · 管理系统工程复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Management Systems Engineering · Lecture 6</div>
+  <h1>第六讲 系统动力学模型</h1>
+  <div class="subtitle">系统仿真 · SD 结构模型化原理 · 因果关系图与流图 · DYNAMO 仿真分析</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="sd" onclick="switchTab('sd')">🔁 SD 结构模型化原理</div>
+  <div class="nav-tab" data-tab="dynamo" onclick="switchTab('dynamo')">🧮 DYNAMO 仿真分析</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="keypoints" onclick="switchTab('keypoints')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">本讲知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">第六讲 · 系统动力学模型</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、系统仿真及 SD 概述</div><ul class="branch-body">
+        <li>系统仿真概念与实质（三条）</li><li>仿真的作用（四条）</li>
+        <li>连续系统仿真 / 离散（事件）系统仿真</li>
+        <li>特殊有效方法：系统动力学、蒙特卡洛</li>
+        <li>Forrester 与 SD 发展脉络、彼得·圣吉</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、SD 结构模型化原理</div><ul class="branch-body">
+        <li>四个基本要素：状态、信息、决策、行动</li>
+        <li>两个基本变量：L 水准变量、R 速率变量</li>
+        <li>一个基本思想：反馈控制</li>
+        <li>因果关系图：因果箭 → 因果链 → 因果反馈回路</li>
+        <li>流图七类符号与绘制程序四条原则</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、DYNAMO 仿真分析</div><ul class="branch-body">
+        <li>五类方程：L / R / A / C / N</li>
+        <li>一阶正反馈：简单人口问题</li>
+        <li>一阶负反馈：简单库存控制</li>
+        <li>二阶负反馈：库存系统扩展</li>
+        <li>测试函数：Step / Ramp / Pulse / Sin / Noise 等</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">与前序讲的联系</div><ul class="branch-body">
+        <li>第 9 页 SD 工作程序复用系统分析程序图</li>
+        <li>第 10 页回忆 ISM 实用化方法原理图</li>
+        <li>社会经济系统五特点中的多重反馈、时滞在此落地</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="alert alert-blue">第 9 页 SD 工作程序：<strong>认识问题 → 界定系统 → 要素及其因果关系分析 → 建立结构模型（流图）→ 建立量化分析模型（DYNAMO 方程）→ 仿真分析 → 比较与评价 / 政策分析 → 优化或决策</strong>，仍按「初步 SA / 规范分析 / 综合分析」三段组织，带 Y/N 反馈。第 10 页并列给出「ISM 实用化方法原理图」供对照。</div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">一、系统仿真（第 2–4 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">系统仿真（概念）</div><div class="def">根据系统分析的目的，在分析系统各要素性质及其相互关系的基础上，建立能描述系统结构或行为过程的、且具有一定逻辑关系或数量关系的<em>仿真模型</em>，据此进行试验或定量分析，以获得正确决策所需的各种信息。</div></div>
+    <div class="concept-item"><div class="term">实质 (1)</div><div class="def">它是一种对系统问题<em>求数值解的计算技术</em>。尤其当系统无法通过建立数学模型求解时，仿真技术能有效处理。</div></div>
+    <div class="concept-item"><div class="term">实质 (2)</div><div class="def">仿真是一种<em>人为的试验手段</em>。与现实系统实验的差别在于：仿真实验不依据实际环境，而是作为实际系统映像的系统模型以及相应的「人造」环境下进行。<em>这是仿真的主要功能</em>。</div></div>
+    <div class="concept-item"><div class="term">实质 (3)</div><div class="def">仿真可以比较真实地描述系统的<em>运行、演变及其发展过程</em>。</div></div>
+  </div>
+  <div class="card"><div class="card-title">系统仿真的四条作用（第 4 页）</div><ol class="styled">
+    <li>仿真的过程也是实验的过程，还是系统地收集和积累信息的过程；对一些复杂的随机问题，应用仿真技术常常是提供所需信息的唯一令人满意的方法。</li>
+    <li>对一些难以建立物理模型和数学模型的对象系统，可通过仿真模型顺利解决预测、分析和评价等系统问题。</li>
+    <li>通过系统仿真，可以把一个复杂系统分解成若干子系统以便于分析。</li>
+    <li>通过系统仿真，能启发新的思想或产生新的策略，还能暴露出原系统中隐藏着的一些问题，以便及时解决。</li>
+  </ol></div>
+  <div class="sec-title">二、仿真方法分类（第 5–6 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">基本方法</div><div class="def">建立系统的<em>结构模型和量化分析模型</em>，并将其转换（或作为）适合在计算机上编程的<em>仿真模型</em>，然后对模型进行仿真实验。</div></div>
+    <div class="concept-item"><div class="term">两大类</div><div class="def">由于<em>连续系统</em>和<em>离散（事件）系统</em>的数学模型有很大差别，系统仿真方法基本分为<strong>连续系统仿真方法</strong>与<strong>离散系统仿真方法</strong>。</div></div>
+    <div class="concept-item"><div class="term">特殊而有效的方法</div><div class="def">在两类基本方法基础上，还有用于系统（特别是社会经济和管理系统）仿真的特殊有效方法，如<em>系统动力学方法、蒙特卡洛方法</em>等。</div></div>
+    <div class="concept-item"><div class="term">系统动力学方法</div><div class="def">通过建立系统动力学模型（<em>流图</em>等）、利用 <em>DYNAMO 仿真语言</em>在计算机上实现对真实系统的仿真实验，从而研究系统<em>结构、功能和行为之间的动态关系</em>。</div></div>
+  </div>
+  <div class="sec-title">三、SD 的发展、研究对象与结构特点（第 7–8 页）</div>
+  <div class="card"><div class="card-title">由来与发展（原文年表）</div>
+    <pre class="eq">System Dynamics, SD / J.W. Forrester (MIT)
+Industrial Dynamics (ID), 1959
+Principles of Systems, 1968
+Urban Dynamics (UD), 1969
+World Dynamics (WD), 1971
+SD, 1972</pre>
+    <p style="margin-bottom:0">［美］彼得·圣吉（Peter M. Senge）《第五项修炼——学习型组织的艺术与实务》，上海三联书店，1998。原文简介：1970 年从斯坦福大学获工学学士后进入 MIT 攻读管理硕士，被 Forrester 教授的 SD 整体动态搭配的管理新理念吸引；1978 年获博士学位后，一直与 MIT 工作伙伴及企业界人士一道，致力于将 SD 与组织学习、创造原理、认知科学等融合，发展出「学习型组织」这一组织蓝图。</p></div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">研究对象</div><div class="def"><em>社会系统</em>。</div></div>
+    <div class="concept-item"><div class="term">① 抉择性</div><div class="def">具有<em>决策环节</em>（人、信息）。</div></div>
+    <div class="concept-item"><div class="term">② 自律性</div><div class="def">具有<em>反馈环节</em>。</div></div>
+    <div class="concept-item"><div class="term">③ 非线性</div><div class="def">具有<em>延迟环节</em>。</div></div>
+  </div>
+  <div class="alert alert-green"><strong>核心判断（第 8 页）：</strong>SD 将社会系统当作<strong>非线性（多重）信息反馈系统</strong>来研究。这与第三讲「社会经济系统具有多重反馈、反直观性、时滞效应、不适合直接试验」直接呼应。</div>
+
+</div>
+
+<div class="section" id="section-sd">
+
+<div class="sec-title">一、基本原理（第 11 页）</div>
+  <div class="compare-grid">
+    <div class="compare-card"><div class="compare-head b">四个基本要素</div><ul class="compare-body"><li>状态</li><li>信息</li><li>决策</li><li>行动</li></ul></div>
+    <div class="compare-card"><div class="compare-head g">两个基本变量</div><ul class="compare-body"><li>水准变量 L（Level）</li><li>速率变量 R（Rate）</li></ul></div>
+    <div class="compare-card"><div class="compare-head r">一个基本思想</div><ul class="compare-body"><li>反馈控制</li></ul></div>
+  </div>
+  <div class="alert alert-blue">原图示链路：速率变量（决策/行动，Rate）→ 流 → 水准变量（Level，系统状态）→ 信息 → 回到决策。<strong>信息是反馈的载体，决策把信息转化为行动，行动改变状态。</strong></div>
+  <div class="sec-title">二、因果关系图（第 12–15 页）</div>
+  <div class="flow"><span>因果箭</span><i>→</i><span>因果链</span><i>→</i><span>因果（反馈）回路</span></div>
+  <div class="card"><div class="card-title">原文给出的四个回路示例（图示文字）</div>
+    <table><tr><th>示例</th><th>要素与符号</th></tr>
+      <tr><td>银行利息（第 12 页）</td><td>银行货币、利息（元/年）、利率；标注 + 与 (+) 正反馈回路</td></tr>
+      <tr><td>库存控制（第 13 页）</td><td>库存量、期望库存、库存差额、订货量；标注 + / − 与 (−) 负反馈回路</td></tr>
+      <tr><td>人口（第 14 页）</td><td>人口总量、出生人口、死亡人口、（平均）出生率；含 (+) 与 (−) 回路</td></tr>
+      <tr><td>组织（第 15 页）</td><td>组织绩效、组织改善、组织缺陷；标注 − / + 与 (−) 回路</td></tr>
+    </table>
+    </div>
+  <div class="sec-title">三、流图符号（第 16–17 页，七类）</div>
+  <table><tr><th>序号</th><th>符号</th><th>说明</th></tr>
+    <tr><td>①</td><td>流</td><td>实物流 / 信息流（R1 标注）</td></tr>
+    <tr><td>②</td><td>速率变量</td><td>R1</td></tr>
+    <tr><td>③</td><td>水准变量</td><td>L1</td></tr>
+    <tr><td>④</td><td>辅助变量</td><td>A1（图示含 ( ) 与 。 符号）</td></tr>
+    <tr><td>⑤</td><td>参数（量）</td><td>常量、初值</td></tr>
+    <tr><td>⑥</td><td>源与洞</td><td>流的起点与终点</td></tr>
+    <tr><td>⑦</td><td>信息的取出</td><td>L1、A1 处的小圆点标记</td></tr>
+  </table>
+  <div class="card"><div class="card-title">流图举例（第 18 页，原文标注）</div>
+    </div>
+  <div class="sec-title">四、流图绘制程序和方法（第 19 页，四条，重点）</div>
+  <div class="steps">
+    <div class="step">明确问题及其构成要素。</div>
+    <div class="step">绘制要素间相互作用关系的<strong>因果关系图</strong>。<strong>注意一定要形成回路</strong>。</div>
+    <div class="step">确定变量类型（L 变量、R 变量和 A 变量）。将要素转化为变量，是<strong>建模的关键一步</strong>。具体原则：<br>a. 水准（L）变量是<strong>积累变量，可定义在任何时点</strong>；而速率（R）变量只在一个时段才有意义。<br>b. 决策者最为关注和需要输出的要素一般被处理成 <strong>L 变量</strong>。<br>c. 在反馈控制回路中，<strong>两个 L 变量或两个 R 变量不能直接相连</strong>。<br>d. 为降低系统的阶次，应<strong>尽可能减少回路中 L 变量的个数</strong>；故实际系统描述中辅助（A）变量在数量上一般较多。</div>
+    <div class="step">形成子结构及流图。</div>
+  </div>
+
+</div>
+
+<div class="section" id="section-dynamo">
+
+<div class="sec-title">一、基本 DYNAMO 方程（第 20 页，五类）</div>
+  <table><tr><th>类型</th><th>代号</th><th>原式</th></tr>
+    <tr><td>水准方程（L 方程）</td><td>L</td><td><code class="inline">L1·K = L1·J + DT*(RI·JK − RO·JK)</code></td></tr>
+    <tr><td>速率方程（R 方程）</td><td>R</td><td><code class="inline">R1·KL = f ( L1·K, A1·K, … )</code></td></tr>
+    <tr><td>辅助方程（A 方程）</td><td>A</td><td><code class="inline">A1·K = g ( L1·K, A2·K, R1·JK, … )</code></td></tr>
+    <tr><td>常量方程（C 方程）</td><td>C</td><td><code class="inline">C1 = 数值</code></td></tr>
+    <tr><td>赋初值方程（N 方程）</td><td>N</td><td><code class="inline">L1 = 数值</code>，或「L1 = L10，L10 = 数值」</td></tr>
+  </table>
+  <div class="alert alert-blue">时标说明：J 为前一时刻、K 为当前时刻、L 为下一时刻；JK 为 J→K 时段，KL 为 K→L 时段；DT 为仿真步长。</div>
+  <div class="sec-title">二、一阶正反馈回路 · 简单人口问题（第 21 页）</div>
+  <div class="card"><div class="card-title">原文方程组与输出数据</div>
+    <pre class="eq">L   P•K = P•J + DT*PR•JK
+N   P = 100
+R   PR•KL = C1*P•K
+C   C1 = 0.02        （人口年自然增长率 0.02）
+
+P   PR   0   100   2    1   102   2.04   2   104.04   2.0808   ┆</pre>
+    <p style="margin-bottom:0">一阶正反馈（简单人口问题）系统输出特性曲线：人口随时间呈增长（原图示）。</p></div>
+  <div class="sec-title">三、一级负反馈回路 · 简单库存控制（第 22 页）</div>
+  <div class="card"><div class="card-title">原文方程组与输出数据</div>
+    <pre class="eq">L   I•K = I•J + DT*R1•JK
+N   I = 1000
+R   R1•KL = D•K/Z
+A   D•K = Y − I•K
+C   Z = 5          （订货调整时间）
+C   Y = 6000       （期望库存）
+
+I    D     R1
+0   1000   5000   1000
+1   2000   4000   800
+2   2800   3200   640
+┆   ┆     ┆      ┆</pre>
+    <p style="margin-bottom:0">一阶负反馈（简单库存控制）系统输出特性曲线：库存量逐步趋向期望库存 6000（原图示）。</p></div>
+  <div class="sec-title">四、简单库存控制系统的扩展（第 23–24 页，二阶负反馈）</div>
+  <div class="card"><div class="card-title">新增要素与方程组</div>
+    <p>新增：途中存货量 G、入库量 R2、订货量 R1、库存差额 D、期望库存 Y(6000)、Z(5)、W(10)（交货延迟）；原文图示含两个 (−) 负反馈回路。</p>
+    <pre class="eq">L   G•K = G•J + DT*(R1•KL − R2•JK)
+L   I•K = I•J + DT*R2•JK
+R   R1•KL = D/Z
+R   R2•JK = G•K / W
+A   D = Y − I•K
+C   Y = 6000
+C   W = 10, Z = 5
+C   I = 1000
+C   G = 10000</pre>
+    <p style="margin-bottom:0">二阶负反馈系统输出特性曲线（第 24 页图示，标注 6000 与 1000 两条参考线）。</p></div>
+  <div class="sec-title">五、测试函数与其他扩展（第 25 页）</div>
+  <div class="card"><div class="card-title">原文图示出现的函数与要素</div>
+    <div class="flow"><span>Step</span><span>Ramp</span><span>Pulse</span><span>Sin</span><span>Noise</span><span>DELAY</span><span>MAX</span><span>SMOOTH</span></div>
+    <p>要素：正常销售（发货）率、订货率、库存量、交（到）货率、销售（发货）率、库存差额、期望库存、平均销售（发货）率；图示标注 T2、T3 等时间点。</p></div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统仿真的实质与作用分别是什么？</div><div class="qa-a"><strong>实质三条：</strong>①对系统问题求数值解的计算技术，尤其当无法通过建立数学模型求解时能有效处理；②人为的试验手段，不依据实际环境，而在作为实际系统映像的系统模型及相应「人造」环境下进行（这是仿真的主要功能）；③可以比较真实地描述系统的运行、演变及发展过程。<strong>作用四条：</strong>仿真过程也是实验与系统收集积累信息的过程（复杂随机问题常是唯一令人满意的信息提供方法）；可对难以建立物理/数学模型的对象系统解决预测、分析、评价问题；可把复杂系统分解成若干子系统；能启发新思想或新策略、暴露隐藏问题。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">SD 结构模型化原理的「四二三一」指什么？</div><div class="qa-a"><strong>四个基本要素：</strong>状态、信息、决策、行动；<strong>两个基本变量：</strong>水准变量 L（Level）、速率变量 R（Rate）；<strong>一个基本思想：</strong>反馈控制。（另：研究对象是社会系统，结构特点为抉择性—决策环节、自律性—反馈环节、非线性—延迟环节；SD 把社会系统当作非线性（多重）信息反馈系统来研究。）</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">绘制流图时确定变量类型要遵守哪四条原则？</div><div class="qa-a">a. 水准（L）变量是积累变量，可定义在任何时点；速率（R）变量只在一个时段才有意义。b. 决策者最为关注和需要输出的要素一般处理成 L 变量。c. 反馈控制回路中，两个 L 变量或两个 R 变量不能直接相连。d. 为降低系统阶次，应尽可能减少回路中 L 变量个数，因此辅助（A）变量在数量上一般较多。此外绘图程序要求「明确问题及构成要素 → 绘制因果关系图（<strong>一定要形成回路</strong>）→ 确定变量类型 → 形成子结构及流图」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">写出五类基本 DYNAMO 方程及其形式。</div><div class="qa-a">L 水准方程：L1·K = L1·J + DT*(RI·JK − RO·JK)；R 速率方程：R1·KL = f(L1·K, A1·K, …)；A 辅助方程：A1·K = g(L1·K, A2·K, R1·JK, …)；C 常量方程：C1 = 数值；N 赋初值方程：L1 = 数值，或「L1 = L10，L10 = 数值」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">一阶正反馈（人口）与一阶负反馈（库存）在方程与行为上有何区别？</div><div class="qa-a"><strong>正反馈人口：</strong>N P=100、C C1=0.02、R PR·KL=C1*P·K、L P·K=P·J+DT*PR·JK；增长率与当前人口成正比，输出数据 100 → 102 → 104.04 持续增长，PR 2 → 2.04 → 2.0808。<strong>负反馈库存：</strong>N I=1000、C Y=6000、C Z=5、A D·K=Y−I·K、R R1·KL=D·K/Z、L I·K=I·J+DT*R1·JK；订货量取决于「期望库存与实际的差额」，输出 1000 → 2000 → 2800，差额 5000 → 4000 → 3200、订货 1000 → 800 → 640，逐步趋向目标。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">从一阶库存模型扩展到二阶模型，新增了哪些变量与方程？</div><div class="qa-a">新增途中存货量 G（水准变量）、入库量 R2（速率变量）、交货延迟参数 W=10，初值 C G=10000。方程：L G·K=G·J+DT*(R1·KL−R2·JK)；L I·K=I·J+DT*R2·JK；R R1·KL=D/Z；R R2·JK=G·K/W；A D=Y−I·K；C Y=6000；C W=10, Z=5；C I=1000；C G=10000。系统由一阶变为<strong>二阶负反馈</strong>。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>填空：SD 的四个基本要素是 ______、______、______、______；两个基本变量是 ______ 和 ______；一个基本思想是 ______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>状态、信息、决策、行动；水准变量 L（Level）、速率变量 R（Rate）；反馈控制。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>列举社会系统的三个结构特点及其对应的环节。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>抉择性—具有决策环节（人、信息）；自律性—具有反馈环节；非线性—具有延迟环节。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出五类 DYNAMO 方程的代号与一个例子。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L：L1·K=L1·J+DT*(RI·JK−RO·JK)；R：R1·KL=f(L1·K,A1·K,…)；A：A1·K=g(L1·K,A2·K,R1·JK,…)；C：C1=数值；N：L1=数值。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>默写简单人口问题（一阶正反馈）的完整方程组与前几步输出数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L P·K=P·J+DT*PR·JK；N P=100；R PR·KL=C1*P·K；C C1=0.02。输出：0 时刻 P=100、PR=2；1 时刻 P=102、PR=2.04；2 时刻 P=104.04、PR=2.0808。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>默写简单库存控制（一阶负反馈）的完整方程组与前三步数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L I·K=I·J+DT*R1·JK；N I=1000；R R1·KL=D·K/Z；A D·K=Y−I·K；C Z=5；C Y=6000。数据：0 时刻 I=1000、D=5000、R1=1000；1 时刻 I=2000、D=4000、R1=800；2 时刻 I=2800、D=3200、R1=640。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>流图有哪七类符号？流图绘制程序分哪四步？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>七类：①流（实物流/信息流）、②速率变量、③水准变量、④辅助变量、⑤参数（量）（常量/初值）、⑥源与洞、⑦信息的取出。四步：明确问题及其构成要素；绘制因果关系图（一定要形成回路）；确定变量类型（L/R/A，遵守 a–d 四原则）；形成子结构及流图。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>系统仿真方法分哪两大类？社会经济/管理系统仿真还有哪些特殊有效的方法？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>连续系统仿真方法与离散（事件）系统仿真方法；特殊有效方法如系统动力学方法、蒙特卡洛方法等。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">8</div><div>第 25 页出现了哪些测试函数？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>Step、Ramp、Pulse、Sin、Noise，以及 DELAY、MAX、SMOOTH。（原文为图示文字）</div></div>
+
+</div>
+
+<div class="section" id="section-keypoints">
+
+<div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>「四二三一」</strong>：四个基本要素、两个基本变量、三个结构特点、一个基本思想；再加「非线性（多重）信息反馈系统」这一核心判断。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>流图绘制四原则 a–d</strong>，尤其「两个 L 或两个 R 不能直接相连」「尽可能减少 L 变量个数」是判断题常客。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>五类 DYNAMO 方程</strong>要能默写，并能把人口、库存两个例子中的方程对号入座。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>正反馈 vs 负反馈行为差异</strong>：正反馈持续增长（人口 100→102→104.04），负反馈趋向目标（库存 1000→2000→2800，差额递减）。</div></div>
+  <div class="sec-title">易混点辨析</div>
+  <table><tr><th>易混</th><th>辨析</th></tr>
+    <tr><td>L 变量 vs R 变量</td><td>L 是积累变量、可定义在任何时点；R 只在一个时段才有意义。决策者最关注/需输出的要素一般设为 L。</td></tr>
+    <tr><td>因果关系图 vs 流图</td><td>因果图只表达因果箭/链/回路；流图要区分 L/R/A 变量、参数、源与洞、信息取出等七类符号，是可编程仿真的结构模型。</td></tr>
+    <tr><td>一阶 vs 二阶负反馈</td><td>一阶只有一个水准变量 I；二阶扩展增加途中存货量 G 与入库速率 R2、延迟 W，形成两个负反馈回路。</td></tr>
+    <tr><td>连续 vs 离散仿真</td><td>因两类系统数学模型差别大而划分；系统动力学属于在此基础上的特殊有效方法，不等于连续仿真本身。</td></tr>
+  </table>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第六讲 · 系统动力学模型</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E7%AC%AC%E5%85%AD%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%A8%A1%E5%9E%8B.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E7%AC%AC%E5%85%AD%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%A8%A1%E5%9E%8B.pdf" download="第六讲-系统动力学模型.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E7%AC%AC%E5%85%AD%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%A8%A1%E5%9E%8B.pdf" data-title="第六讲 · 系统动力学模型"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

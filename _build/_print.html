@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>管理系统工程 · 复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+
+@page { size: A4; margin: 15mm 14mm 16mm 14mm; }
+* { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+body { font-family:'Microsoft YaHei','PingFang SC',sans-serif; font-size:10.5pt; line-height:1.65; background:#fff; }
+.main { max-width:none !important; margin:0 !important; padding:0 !important; }
+.cover { page-break-after:always; height:235mm; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.cover h1 { font-family:'Microsoft YaHei',sans-serif; font-size:30pt; color:#1a4a7a; letter-spacing:4px; margin-bottom:14px; }
+.cover .line { width:70px; height:3px; background:#c0392b; margin:20px auto; }
+.cover .sub { font-size:14pt; color:#555; line-height:2.1; }
+.toc { page-break-after:always; }
+.toc h2 { font-size:18pt; color:#1a4a7a; border-left:5px solid #c0392b; padding-left:12px; margin-bottom:18px; }
+.toc ol { padding-left:24px; font-size:12pt; line-height:2.3; }
+.chapter { page-break-before:always; }
+.chapter-h1 { font-family:'Microsoft YaHei',sans-serif; font-size:21pt; color:#1a4a7a; border-bottom:3px solid #c0392b; padding-bottom:9px; margin:0 0 5px; }
+.chapter-sub { font-size:10pt; color:#777; margin-bottom:20px; }
+.tab-head { font-size:14pt; color:#fff; background:#1a4a7a; padding:7px 13px; border-radius:4px; margin:26px 0 14px; break-after:avoid; }
+.section { display:block !important; }
+.sec-title { margin:20px 0 10px; font-size:13pt; break-after:avoid; }
+.sub-title { break-after:avoid; }
+.qa-a, .pq-a { display:block !important; }
+.pq-q, .qa-q { cursor:default; }
+.pq-q::after { display:none !important; }
+.nav, .nav-tab, .header, .pdf-block, .dl-only, .pdf-slot, .pdf-viewer, .toolbar { display:none !important; }
+.card, .qa-item, .pq-item, .concept-item, .formula-box, .alert, .keypoint, .step,
+.layer, .branch, .compare-card, .pq-q, .qa-q, tr { break-inside:avoid; }
+table { font-size:9.5pt; }
+pre.eq { font-size:8.5pt; }
+.concept-grid { gap:8px; }
+.card { padding:12px 15px; margin-bottom:10px; }
+.timeline, .flow { break-inside:auto; }
+.steps, .mindmap-branches, .concept-grid { break-inside:avoid; }
+
+</style>
+</head>
+<body>
+<div class="main">
+<div class="cover">
+  <h1>管理系统工程</h1>
+  <div class="line"></div>
+  <div class="sub">复习资料<br>第一讲 — 第六讲 · 案例研讨 · 课堂讨论 · ISM 应用 · 速查</div>
+</div>
+<div class="toc">
+  <h2>目录</h2>
+  <ol><li>第一讲 绪论</li>
+<li>第二讲 系统与系统思想</li>
+<li>第三讲 系统工程概述</li>
+<li>第四讲 系统工程方法论</li>
+<li>第五讲 系统结构化模型</li>
+<li>第六讲 系统动力学模型</li>
+<li>案例研讨 · 曼哈顿计划</li>
+<li>案例研讨 · 贝尔电话实验室</li>
+<li>课堂讨论课与分组作业</li>
+<li>ISM 应用案例与课程论文</li>
+<li>名词 · 公式 · 模型速查</li></ol>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">第一讲 绪论</h1>
+<div class="chapter-sub">课程定位 · 泡茶问题 · 产品结构优化 · 系统工程的引题</div>
+<h2 class="tab-head">📋 知识框架</h2>
+<div class="section"><div class="sec-title">本讲知识框架</div>
+  <div class="mindmap">
+    <div class="mindmap-center">第一讲 · 绪论</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、课程定位</div><ul class="branch-body">
+        <li>工程（军工、航天、大型工程）与管理系统工程的分工</li>
+        <li>研究对象：社会、组织、经济、决策类复杂系统</li>
+        <li>核心不是造硬件，而是分析管理复杂问题、做决策优化评价</li>
+        <li>培养「既见树木、又见森林」的系统思维</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、课程组织</div><ul class="branch-body">
+        <li>32 学时 / 2 学分；理论讲授 + 视频案例 + 案例讨论 + 课程论文</li>
+        <li>全班分 6 组，讨论式学习</li>
+        <li>闭卷考试；成绩＝出勤 + 课题讨论 + 课程论文 + 考试成绩</li>
+        <li>教学方法：系统思考 / 问题导向 / 系统化方法 / AI 工具与思维</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、引题 1：泡茶问题</div><ul class="branch-body">
+        <li>问题描述 → 问题分析 → 任务界定</li>
+        <li>甲乙丙三个备选方案与工序图</li>
+        <li>系统分析：工序、时间、连接关系、总时间、比较结论</li>
+        <li>最优化、并行统筹、工序图法</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">四、引题 2：产品结构优化</div><ul class="branch-body">
+        <li>3 种原料、2 种产品、单位利润</li>
+        <li>确定问题 → 问题分析 → 建立约束</li>
+        <li>归结为典型的线性规划问题</li>
+        <li>案例思考与应用举例</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="sec-title">学习抓手</div>
+  <div class="card"><div class="card-title">本讲要回答的三个问题</div>
+    <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body">管理系统工程与一般（技术型）系统工程的区别是什么？<strong>对象不同、目标不同</strong>。</div></div>
+    <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body">一个看似琐碎的生活问题，怎样被转化为<strong>可计算、可比较</strong>的系统工程问题？（泡茶）</div></div>
+    <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body">一个管理决策问题，怎样被转化为<strong>数学模型</strong>？（产品结构优化）</div></div>
+  </div>
+  <div class="sec-title">教学参考书</div>
+  <div class="card"><ul class="styled">
+    <li>汪应洛 主编，《系统工程》，机械工业出版社</li>
+    <li>［美］丹尼斯·舍伍德，《系统思考》，机械工业出版社</li>
+    <li>张晓东 主编，《管理系统工程》，清华大学出版社</li>
+    <li>孙东川 主编，《系统工程引论》，清华大学出版社</li>
+    <li>卢子芳 主编，《系统工程：原理与实务》，人民邮电出版社</li>
+  </ul></div>
+  <div class="alert alert-blue">学习方法：注重系统思考；坚持问题导向；采用系统化方法；AI 工具与思维——从「人做决策」到「人机协同决策」，从「经验驱动」到「数据驱动」，从「静态优化」到「动态自适应」。</div></div>
+<h2 class="tab-head">📖 核心概念</h2>
+<div class="section"><div class="sec-title">工程 vs 管理系统工程</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">（技术型）系统工程</div><div class="def">起源于军工、航天、大型工程，面向复杂技术工程项目。研究怎么把<em>硬件、软件、设备、人员</em>整合，完成实体复杂系统（火箭、高铁、大型装备、信息系统）的全生命周期：需求分析 → 方案设计 → 综合集成 → 仿真验证 → 项目实施 → 运维。核心是<em>构建技术型复杂系统</em>，技术实现 + 工程组织。</div></div>
+    <div class="concept-item"><div class="term">管理系统工程</div><div class="def">系统工程思想在管理领域的分支。对象不是硬件设备，而是<em>社会、组织、经济、决策类复杂系统</em>：企业经营、供应链、区域规划、项目决策、风险评估、资源分配。核心是<em>不造硬件系统</em>，而是分析管理复杂问题，做决策、优化、评价。</div></div>
+    <div class="concept-item"><div class="term">课程要求掌握的内容</div><div class="def">管理系统工程的基础理论和方法论，系统结构化模型、分析模型、系统仿真、系统评价、系统决策等。</div></div>
+    <div class="concept-item"><div class="term">系统思维能力</div><div class="def">用「系统的眼光」看世界、看管理；培养「<em>既见树木、又见森林</em>」的思维。</div></div>
+  </div>
+  <div class="sec-title">泡茶问题中的核心术语</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">目标与条件</div><div class="def">目标：喝到一碗清新的热茶。条件：已有茶壶、一包好茶叶、一个燃着的火炉和可用的凉水水源。其他要求：<em>以最节约资源的方式</em>实现目标。</div></div>
+    <div class="concept-item"><div class="term">系统工程研究任务</div><div class="def">为解决喝茶问题设计一个<em>行动计划系统</em>；进一步界定为：合理安排各道工序，最大限度节约时间。</div></div>
+    <div class="concept-item"><div class="term">资源分析结论</div><div class="def">凉水、茶壶、茶叶、茶碗、火炉均已齐备，除人外没有限制；茶壶大小、炉火发热量及热效率、茶叶用量均确定，故<em>唯一涉及的节约问题是时间</em>——一种「既无限又有限」的资源。</div></div>
+    <div class="concept-item"><div class="term">系统原理</div><div class="def">最优化、<em>并行统筹</em>、工序图法。</div></div>
+  </div>
+  <div class="sec-title">产品结构优化中的核心术语</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">确定问题</div><div class="def">实际是公司<em>产品结构的优化</em>问题：如何安排产品结构，使工厂利润最大化。</div></div>
+    <div class="concept-item"><div class="term">决策变量</div><div class="def">设 A1、A2 产品的产量分别为 x₁ 千克和 x₂ 千克，总利润为（10x₁ + 18x₂）元。</div></div>
+    <div class="concept-item"><div class="term">约束来源</div><div class="def">产量越大利润越高，但受原料储量限制；且 x₁、x₂ 为实际产量，不能为负。</div></div>
+    <div class="concept-item"><div class="term">模型归属</div><div class="def">最终归结为一个典型的<em>线性规划</em>问题。</div></div>
+  </div>
+  <div class="alert alert-gold">易混点：泡茶问题的「节约」不是节约物质资源（都已确定），而是节约<strong>时间</strong>；产品结构优化的「优化」不是优化工序，而是优化<strong>产量组合</strong>。两者分别对应工序统筹与数学规划两类系统分析思路。</div></div>
+<h2 class="tab-head">🔍 引题精解</h2>
+<div class="section"><div class="sec-title">引题 1 · 华罗庚泡茶问题</div>
+  <p class="lead">「想泡壶茶喝。当时的情况是：开水没有，开水壶要洗，茶壶茶杯要洗，火已升了，茶叶也有了，怎么办？」——华罗庚先生泡茶（讲义第 8 页，工序图见原 PDF）</p>
+  <div class="sub-title">一、工序列表（讲义第 15 页）</div>
+  <table><tr><th>序号</th><th>名称</th><th>紧前工序</th><th>工序时间（分）</th></tr>
+    <tr><td>1</td><td>洗壶</td><td>无</td><td>1</td></tr>
+    <tr><td>2</td><td>灌水</td><td>1</td><td>0.5</td></tr>
+    <tr><td>3</td><td>放壶</td><td>2</td><td>0.3</td></tr>
+    <tr><td>4</td><td>等水开</td><td>3</td><td>15</td></tr>
+    <tr><td>5</td><td>洗杯</td><td>无</td><td>1</td></tr>
+    <tr><td>6</td><td>找茶叶</td><td>无</td><td>1</td></tr>
+    <tr><td>7</td><td>泡茶</td><td>3，5，6</td><td>2.2</td></tr>
+    <tr><td>8</td><td>喝茶</td><td>7</td><td>—</td></tr>
+  </table>
+  <div class="sub-title">二、三个备选方案（讲义第 13 页）</div>
+  <div class="card"><div class="card-title">甲 <span class="badge badge-grey">串行等水开后再准备</span></div>
+    <p>⑴洗净水壶；⑵灌上凉水；⑶壶放在火上；⑷等水开；⑸水开后，以最快的速度洗茶杯、找茶叶；⑹泡茶，待茶泡好；⑺喝茶。</p></div>
+  <div class="card"><div class="card-title">乙 <span class="badge badge-grey">先备齐再烧水</span></div>
+    <p>⑴洗净水壶；⑵洗茶杯；⑶找好茶叶；⑷灌凉水；⑸壶放火上；⑹等水开；⑺水开后，用准备好的茶杯、茶叶泡茶；⑻等待茶泡好；⑼喝茶。</p></div>
+  <div class="card"><div class="card-title">丙 <span class="badge badge-green">并行统筹 · 最优</span></div>
+    <p>⑴洗净水壶；⑵灌凉水；⑶壶放火上；⑷洗茶杯；⑸拿茶叶；⑹水开之前，可干一些其他事；⑺水开，泡茶；⑻喝茶。</p></div>
+  <div class="sub-title">三、方案分析与比较（系统分析五步，第 14 页）</div>
+  <div class="steps">
+    <div class="step">列出泡茶所需的全部工序</div>
+    <div class="step">确定每道工序所需的时间</div>
+    <div class="step">确定各道工序之间的时间连接关系</div>
+    <div class="step">分析计算每种方案所需的总时间</div>
+    <div class="step">做出比较结论</div>
+  </div>
+  <div class="formula-box"><div class="formula-name">总时间计算（讲义第 17 页）</div>
+    <div class="formula-body">甲方案总时间 = 1 + 0.5 + 0.3 + 15 + 2 + 2.2 = 21
+乙方案总时间 = 1 + 1 + 1 + 0.5 + 0.3 + 15 + 2.2 = 21
+丙方案总时间 = 1 + 0.5 + (0.3 + 15) + 2.2 = 19</div>
+    <div class="formula-note">分析结果：丙方案最节约时间；方案建议：丙。关键差别在于把「洗杯、拿茶叶」与「等水开」并行处理。</div>
+  </div>
+  <div class="sub-title">四、泡茶工程经验总结（第 18 页）</div>
+  <div class="flow"><span>确定问题</span><i>→</i><span>目标分析</span><i>→</i><span>需求分析</span><i>→</i><span>方案策划</span><i>→</i><span>系统分析</span><i>→</i><span>决策建议</span><i>→</i><span>方案实施</span></div>
+  <div class="alert alert-green">系统分析 = 统计、计算、比较；系统原理 = 最优化、并行统筹、工序图法。这七步是后续霍尔逻辑维、系统分析程序的「雏形」。</div>
+
+  <div class="sec-title">引题 2 · 产品结构优化</div>
+  <p class="lead">某工厂有 3 种原料 B1、B2、B3，储量分别为 170 kg、100 kg、150 kg。用此 3 种原料生产 A1、A2 两种产品。每生产 1 kg A1 需 5 kg B1、2 kg B2、1 kg B3；每生产 1 kg A2 需 2 kg B1、3 kg B2、5 kg B3。每千克 A1 利润 10 元，A2 利润 18 元。问：如何安排生产可使利润最大？</p>
+  <div class="sub-title">建模推导（第 21–22 页）</div>
+  <ul class="styled">
+    <li>设 A1、A2 产量分别为 x₁、x₂ 千克，总利润为 (10x₁ + 18x₂) 元。</li>
+    <li>B1：生产 x₁ kg A1 消耗 5x₁，生产 x₂ kg A2 消耗 2x₂，共 (5x₁ + 2x₂) ≤ 170。</li>
+    <li>同理按 B2、B3 储量限制：2x₁ + 3x₂ ≤ 100；x₁ + 5x₂ ≤ 150。</li>
+    <li>x₁、x₂ 为实际产量，不能为负：x₁ ≥ 0，x₂ ≥ 0。</li>
+  </ul>
+  <div class="formula-box"><div class="formula-name">数学模型（线性规划）</div>
+    <div class="formula-body">目标        max  10x₁ + 18x₂
+约束条件    5x₁ + 2x₂ ≤ 170
+            2x₁ + 3x₂ ≤ 100
+            x₁  + 5x₂ ≤ 150
+            x₁ ≥ 0，x₂ ≥ 0</div>
+    
+  </div>
+  <div class="sub-title">案例思考与应用举例（第 23–26 页）</div>
+  <div class="card"><div class="card-title">课堂列举的类似问题</div><p>中小学教育问题、老百姓就医难问题、城市交通拥堵问题、城市停车难问题、大学生就业难问题……讲义提问：「生活中还有哪些是类似的问题？」</p></div>
+  <div class="card"><div class="card-title">应用举例</div><ul class="styled">
+    <li>我国新中国成立以来最大的工程项目：论证、组织、实施与管理是庞大的系统工程问题，涉及水利、电力、能源、文物、生态、移民等众多部门，几个省的上百个县市，时间横跨将近 20 年。</li>
+    <li>社会经济问题的系统论证：粮食价格的调整、燃料能源价格、银行利率、外汇牌价。</li>
+    <li>实际工作中的系统工程问题：企业的长远规划、新产品开发、区域规划、大项目管理。</li>
+  </ul></div></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">管理系统工程与（技术型）系统工程有什么不同？</div><div class="qa-a"><strong>是什么：</strong>技术型系统工程面向复杂技术工程项目，把硬件、软件、设备、人员整合为实体复杂系统，覆盖全生命周期；管理系统工程是系统工程思想在管理领域的分支。<br><strong>对象：</strong>前者是火箭、高铁、大型装备、信息系统；后者是社会、组织、经济、决策类复杂系统（企业经营、供应链、区域规划、项目决策、风险评估、资源分配）。<br><strong>核心：</strong>前者构建技术型复杂系统，技术实现 + 工程组织；后者不造硬件系统，而是分析管理复杂问题，做决策、优化、评价。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么泡茶问题中「唯一涉及的节约问题是时间」？</div><div class="qa-a">资源需求为凉水、茶壶、茶叶、茶碗、火炉，均已齐备且除人外没有限制。茶壶大小确定 → 用水量确定；炉火发热量及热效率确定 → 装满水的茶壶消耗的能源确定；茶叶使用量有定额。因此除随机干扰外，各项物质资源不存在节约问题，只剩时间——一种「既无限又有限」的资源需要节约。系统工程任务由此被界定为「合理安排各道工序，最大限度节约时间」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">三个泡茶方案为什么丙最优？体现了什么系统原理？</div><div class="qa-a"><strong>计算：</strong>甲 21 分、乙 21 分、丙 19 分（见「引题精解」）。<strong>原因：</strong>丙把「洗杯、拿茶叶」安排在「等水开」的 15 分钟等待期内并行完成，消除了串行等待的浪费；甲在等水开后才准备茶具，乙把准备工作全部前移到烧水之前，两者都把 2 分钟准备时间计入了关键路径。<strong>原理：</strong>最优化、并行统筹、工序图法。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「泡茶工程经验总结」的七步与本课程方法论有什么关系？</div><div class="qa-a">七步为：确定问题 → 目标分析 → 需求分析 → 方案策划 → 系统分析（统计、计算、比较）→ 决策建议 → 方案实施。它以最小案例完整演示了「认识问题、综合方案、系统评价、决策」的系统分析主线，后续第三讲的系统工程定义、第四讲的霍尔逻辑维与系统分析程序（认识问题 → 探寻目标 → 综合方案 → 模型化 → 仿真分析 → 系统评价 → 优化或决策）都是这一主线的展开。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">产品结构优化问题是如何一步步化为线性规划的？</div><div class="qa-a"><strong>确定问题：</strong>公司产品结构优化，即如何安排产品结构使利润最大。<strong>设变量：</strong>x₁、x₂ 为 A1、A2 产量，利润 10x₁ + 18x₂。<strong>找约束：</strong>产量越大利润越高，但受 B1/B2/B3 储量 170/100/150 kg 限制，逐条写出 5x₁+2x₂≤170、2x₁+3x₂≤100、x₁+5x₂≤150；再加非负约束 x₁≥0、x₂≥0。<strong>成模型：</strong>目标函数取 max，即典型线性规划问题。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">本课程的考核与课堂组织方式是怎样的？</div><div class="qa-a">学时学分：32 学时、2 学分。教学方法：理论讲授 + 视频案例 + 案例讨论 + 课程论文。课堂组织：全班分成 6 个组，以小组为单位讨论式学习，提升互相配合与小组协作能力。考试方式：闭卷考试。成绩评定：出勤情况、课题讨论、课程论文、考试成绩。</div></div></div>
+<h2 class="tab-head">✏️ 练习题</h2>
+<div class="section"><div class="sec-title">一、计算与建模题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>根据讲义工序表，分别计算甲、乙、丙三个泡茶方案的总时间，并给出方案建议。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>甲 = 1+0.5+0.3+15+2+2.2 = 21 分；乙 = 1+1+1+0.5+0.3+15+2.2 = 21 分；丙 = 1+0.5+(0.3+15)+2.2 = 19 分。丙最节约时间，建议采用丙。（讲义第 17 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出产品结构优化问题的完整数学模型（目标函数与全部约束）。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>max 10x₁ + 18x₂；s.t. 5x₁+2x₂≤170，2x₁+3x₂≤100，x₁+5x₂≤150，x₁≥0，x₂≥0。（第 22 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>简述「系统分析（统计、计算、比较）」在泡茶问题中包含哪五项具体工作。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①列出全部工序；②确定每道工序所需时间；③确定各工序之间的时间连接关系；④分析计算每种方案所需总时间；⑤做出比较结论。（讲义第 14 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>填空题：泡茶问题最后归结的系统原理是 ______、______、______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>最优化、并行统筹、工序图法。（讲义第 18 页）</div></div>
+  <div class="sec-title">二、讨论题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>讲义第 23 页：「中小学教育问题、老百姓就医难问题、城市交通拥堵问题、城市停车难问题、大学生就业难问题……生活中还有哪些是类似的问题？」</div></div><div class="pq-a"><span class="ans-tag">要点</span>可按「目标—资源约束—多方案—可比较的评价指标」四要素，仿照两个引题说明所选问题为何是系统工程问题。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>讲义第 18 页「试想」之外的延伸：如果把丙方案中的「洗杯、拿茶叶」也放在等水开之后，总时间会变成多少？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可按甲方案的时间构成 21 分对照理解并行统筹的价值。</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>课程定位辨析</strong>：管理系统工程的对象是社会经济与决策类复杂系统，不造硬件；这是全课程的起点，也是与第三讲「系统工程定义」的衔接点。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>泡茶问题的完整链条</strong>：目标 → 资源 → 任务界定 → 三方案 → 工序表 → 总时间比较 → 结论。工序时间、紧前关系、三种算法都要能复述。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>线性规划建模</strong>：能由文字题独立写出目标函数与 5 个约束，说清每个系数来自哪一条原料限制。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>课程信息</strong>：32 学时 / 2 学分、6 组讨论、闭卷、四项成绩构成、五本参考书、四条学习方法。</div></div>
+  <div class="sec-title">易错点辨析</div>
+  <div class="alert alert-red"><strong>易错 1：</strong>把「节约资源」理解成节约水、茶叶或能源。原文明确这些都已确定，唯一可节约的是<strong>时间</strong>。<br><strong>易错 2：</strong>把丙方案的总时间算成 21 分。丙的 2.2 分「泡茶」之外，洗杯、拿茶叶被 15 分钟等待期吸收，因此是 19 分。<br><strong>易错 3：</strong>把产品结构优化说成「工序优化」或「统筹问题」，它其实是<strong>资源约束下的线性规划</strong>。</div>
+  
+  <div class="sec-title">考前复盘清单</div>
+  <div class="card"><ul class="styled">
+    <li>能默写「泡茶工程经验总结」七步与系统分析五步。</li>
+    <li>能说明「并行统筹」为什么能缩短总时间，并举出关键路径上的工序。</li>
+    <li>能由资源储量表反推线性规划的每一个不等式。</li>
+    <li>能列举 5 个以上管理系统工程的典型应用对象。</li>
+  </ul></div></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">第二讲 系统与系统思想</h1>
+<div class="chapter-sub">系统定义与属性 · 系统分类 · 结构与功能 · 系统思想的演变</div>
+<h2 class="tab-head">📋 知识框架</h2>
+<div class="section"><div class="sec-title">本讲知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">第二讲 · 系统与系统思想</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">1. 系统的概念和属性</div><ul class="branch-body">
+        <li>贝塔朗菲、钱学森的定义</li><li>六大属性：集合、目的、相关、整体、层次、环境适应</li>
+        <li>形式化描述 S = &lt;A, R&gt;</li><li>系统科学的基本命题：世界皆系统</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">2. 系统分类</div><ul class="branch-body">
+        <li>按自然属性 / 与环境关系 / 所处状态 / 形态</li>
+        <li>按自然发展层次 / 规模 / 结构简单与否</li>
+        <li>简单系统 → 简单巨系统 → 复杂巨系统</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">3. 系统的结构和功能</div><ul class="branch-body">
+        <li>结构＝内在组织方式（内部秩序）</li><li>功能＝外在活动形式（外部秩序）</li>
+        <li>功能对结构有极大依赖性，又有相对独立性</li><li>田忌赛马：结构改变、结果改变</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">4. 系统思想</div><ul class="branch-body">
+        <li>古代朴素唯物主义 → 形而上学 → 辩证唯物主义</li>
+        <li>丁渭修宫：一举三役济</li><li>系统思维 vs 传统思维五点区别</li>
+        <li>20 世纪中期：定量化 + 电子计算机</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="sec-title">复习抓手</div>
+  <div class="card"><ul class="styled">
+    <li>两条定义要能对照复述，尤其是钱学森定义中「又是它所从属的更大系统的组成部分」这一<strong>层次性</strong>含义。</li>
+    <li>六大属性要与田忌赛马、丁渭修宫两个案例对应起来，不要只背名词。</li>
+    <li>系统思想演化的三阶段与「先见森林再见树木 → 只见树木不见森林 → 只见森林不见树木」的图示（第 25 页）是高频简答点。</li>
+    
+  </ul></div></div>
+<h2 class="tab-head">📖 核心概念</h2>
+<div class="section"><div class="sec-title">一、系统的定义</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">贝塔朗菲</div><div class="def">系统是「<em>相互作用的多元素的复合体</em>」。</div></div>
+    <div class="concept-item"><div class="term">钱学森 / 系统概念（讲义采用）</div><div class="def">系统是由若干<em>相互联系与作用</em>的组成部分所组成的，具有一定<em>结构和功能</em>的有机整体。这个整体本身又是它所从属的<em>更大系统的组成部分</em>。</div></div>
+    <div class="concept-item"><div class="term">系统科学的基本命题</div><div class="def">系统是一切事物存在的方式之一（<em>世界皆系统</em>），都可用系统观点来考察，用系统方法来描述。洞察世界的方式从「以实物为中心」转变为「以系统为中心」。</div></div>
+    <div class="concept-item"><div class="term">形式化描述</div><div class="def">令 A 记系统 S 中全部元素构成的集合，以 r 记元素之间的关系，R 是所有关系的集合，A 中不存在相对于 R 的孤立的元，则有 <code class="inline">S = &lt;A, R&gt;</code>。</div></div>
+  </div>
+  <div class="sec-title">二、系统的六大属性（第 6 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">集合性</div><div class="def">系统是有<em>两个以上可区别</em>的要素构成的。</div></div>
+    <div class="concept-item"><div class="term">目的性</div><div class="def">针对<em>人造系统</em>而言，都有其目的性。</div></div>
+    <div class="concept-item"><div class="term">相关性</div><div class="def">组成部分之间特有的<em>相互依赖与作用</em>的关系。</div></div>
+    <div class="concept-item"><div class="term">整体性</div><div class="def">是系统所有组分构成的<em>统一整体</em>。</div></div>
+    <div class="concept-item"><div class="term">层次性</div><div class="def">是系统所有元素整合为整体过程中的<em>涌现等级</em>。</div></div>
+    <div class="concept-item"><div class="term">环境适应性</div><div class="def">环境对系统的作用和影响还没有使系统发生<em>质的改变</em>时，系统相对稳定，处于对环境的适应状态。</div></div>
+  </div>
+  <div class="sec-title">三、结构与功能（第 11 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">系统的结构</div><div class="def">系统诸要素相互联系与作用的<em>内在组织方式</em>，或称<em>内部的秩序</em>。</div></div>
+    <div class="concept-item"><div class="term">系统的功能</div><div class="def">系统同环境相互联系与作用的<em>外在活动形式</em>，或称<em>外部的秩序</em>。</div></div>
+    <div class="concept-item"><div class="term">二者关系</div><div class="def">系统的功能对其结构有着<em>极大依赖性</em>，同时又存在<em>相对独立性</em>。</div></div>
+    <div class="concept-item"><div class="term">掌握关系的意义</div><div class="def">要素不变，仅改变结构即可改变系统功能与结果（田忌赛马：0:3 → 2:1）。</div></div>
+  </div>
+  <div class="alert alert-blue">易混点：<strong>结构看内部、功能看外部</strong>；「依赖性」说明结构决定功能，「相对独立性」说明同构可异功、异构可同功。田忌赛马只改变出场顺序（结构），马的数量和质量都没改变，却取得了负与胜的质变，启示「要不断变阵—改变结构」。</div></div>
+<h2 class="tab-head">🧭 专题内容</h2>
+<div class="section"><div class="sec-title">专题一 · 系统分类（第 8–10 页）</div>
+  <table><tr><th>划分依据</th><th>类别</th></tr>
+    <tr><td>按系统组成要素的自然属性</td><td>自然系统 / 人工系统 / 复合系统</td></tr>
+    <tr><td>按系统与环境的关系</td><td>开放系统 / 封闭系统（图示含输入、处理、输出与物质、能量、信息、反馈，称「完善的系统模式」）</td></tr>
+    <tr><td>按系统所处的状态</td><td>静态系统 / 动态系统</td></tr>
+    <tr><td>按系统形态</td><td>实体系统 / 概念（抽象）系统</td></tr>
+    <tr><td>按系统的自然发展层次</td><td>无机系统 / 生物系统 / 社会系统</td></tr>
+    <tr><td>按系统的规模</td><td>小型 / 中型 / 大型 / 巨型系统</td></tr>
+    <tr><td>按结构简单与否</td><td>简单系统 / 复杂系统</td></tr>
+  </table>
+  <div class="sub-title">按复杂性递进的分类图示（第 10 页）</div>
+  <div class="flow"><span>小系统</span><i>→</i><span>大系统</span><i>→</i><span>简单巨系统</span><i>→</i><span>一般复杂巨系统</span><i>→</i><span>特殊复杂巨系统</span></div>
+  <table><tr><th>类型</th><th>原文特征</th></tr>
+    <tr><td>简单系统（小 / 大系统）</td><td>仅一个层次；牛顿力学描述；满足叠加原理；得到确定性结果。</td></tr>
+    <tr><td>简单巨系统</td><td>子系统数目较多；作用关系不复杂；不适合叠加原理；状态用熵来描述。</td></tr>
+    <tr><td>复杂巨系统</td><td>有物质、能量和信息的交换，是开放的；子系统很多，成万上亿，是巨系统；子系统种类繁多，成百上千种，是复杂的。</td></tr>
+  </table>
+  <div class="alert alert-gold">讲义结论：「<strong>复杂巨系统的最大特点是复杂性，仍然是当前研究的重中之重</strong>。」</div>
+
+  <div class="sec-title">专题二 · 系统思想的演变（第 15–26 页）</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">古代朴素唯物主义 · 系统思想的萌芽</div><div class="tl-body">把自然界当作统一的整体；古中国、古希腊、古罗马哲学著作中随处可见。古代农事、工程、医药、天文知识与成就，都不同程度反映了朴素系统概念的自发应用。局限：虽强调整体性、统一性，但缺少理论和工具，缺乏对局部、细节、侧面的认识能力，认识不完全、不深刻。</div></div>
+    <div class="tl-item"><div class="tl-date">十五世纪下半叶起 · 形而上学 · 系统思想的贡献</div><div class="tl-body">生产发展提供望远镜、显微镜、气压计、温度计等物资条件，力学、天文学、物理学、化学、生物学从混为一体的哲学中分离出来形成自然科学；实验、解剖、观察的分析方法把细节从总的自然联系中抽出来分门别类研究，移植到哲学中形成形而上学思维方式。评价：在细节考察方面比古代哲学是进步，300 多年间对科技文化发展起了不可磨灭的作用；但「只见树而不见林」。</div></div>
+    <div class="tl-item"><div class="tl-date">十九世纪下半叶以后 · 辩证唯物主义 · 系统思想的精髓</div><div class="tl-body">自然科学三大发现（能量转换、细胞学说、进化论）揭示客观世界的普遍联系；马、恩创立辩证唯物主义。认为世界是由无数相互关联、相互依赖、相互制约和相互作用的过程所形成的统一整体；这种普遍联系和整体性的思想就是科学系统思想的实质。按系统思想处理问题，总是把对象当作由若干部分组成的整体，并从整体与部分、部分与部分、整体与环境的相互联系与作用中探索对象整体的本质特征和运动规律。</div></div>
+    <div class="tl-item"><div class="tl-date">20 世纪中期 · 演化为专门的科学</div><div class="tl-body">系统思想的定量化：成为一套具有数学理论、能够定量处理系统各组成部分相互关系的科学方法；电子计算机为定量化系统思想的实际应用提供了强有力的计算工具。概括：系统思想是进行分析与综合的辩证思维工具，在辩证唯物主义那里取得哲学表达形式，在运筹学等科学那里取得定量表述形式，在系统工程那里获得丰富的实践内容。</div></div>
+  </div>
+  <div class="formula-box"><div class="formula-name">演化路径（第 26 页）</div><div class="formula-body">朴素唯物主义自然观 → 形而上学自然观 → 辩证唯物主义自然观 → 定量表达与计算工具
+（系统思想从经验到哲学到科学，从思辨到定性到定量）</div></div>
+  <div class="alert alert-blue">第 25 页图示口诀：<strong>先见森林，再见树木 → 只见树木，不见森林 → 只见森林，不见树木</strong>。注意最后一阶段并非退回古代，而是在细节研究基础上重建整体与部分之间的桥梁，形成科学的系统观。</div>
+
+  <div class="sec-title">专题三 · 系统思维 vs 传统思维（第 24 页，五点区别）</div>
+  <table><tr><th>对比项</th><th>系统思维方法</th><th>传统思维方法</th></tr>
+    <tr><td>(1) 出发点</td><td>以整体为出发点</td><td>以部分为出发点</td></tr>
+    <tr><td>(2) 研究基点</td><td>以各组成部分的关系为基点</td><td>以部分为基点</td></tr>
+    <tr><td>(3) 研究顺序</td><td>从整体到局部分解，再由局部向整体综合</td><td>从部分到整体</td></tr>
+    <tr><td>(4) 局部与整体目标</td><td>局部目标必须服从整体目标；整体目标是局部目标的综合</td><td>以局部利益为基础形成局部目标，然后叠加形成整体目标</td></tr>
+    <tr><td>(5) 系统状态</td><td>动态地研究事物全过程</td><td>静态地研究事物的单一过程</td></tr>
+  </table></div>
+<h2 class="tab-head">🏛 经典案例</h2>
+<div class="section"><div class="sec-title">案例一 · 田忌与齐王赛马（第 12–14 页）</div>
+  <div class="card"><div class="card-title">马阵 A <span class="badge badge-red">比赛结果 0 : 3</span></div>
+    <p>齐王：上马₁、中马₁、下马₁；田忌：上马₂、中马₂、下马₂；按同等级对位出场。</p></div>
+  <div class="card"><div class="card-title">马阵 B <span class="badge badge-green">比赛结果 2 : 1</span></div>
+    <p>齐王：上马₁、中马₁、下马₁；田忌：上马₂、中马₂、下马₂；改变出场顺序（变阵）。</p></div>
+  <div class="alert alert-green"><strong>原文结论：</strong>马的数量和质量都没改变，却取得了负与胜质的变化。启示：<strong>要不断变阵—改变结构</strong>。这正是「系统的功能对其结构有极大依赖性」的直观例证。</div>
+  <div class="sec-title">案例二 · 丁渭修宫（第 17–20 页）</div>
+  <p class="lead">《梦溪笔谈》记载，北宋真宗时期皇宫失火、宫殿焚毁，皇帝派大臣丁渭主持修复。当时面临三大难题：①如何就近取土烧砖？②如何运输建筑材料？③如何清理废墟？</p>
+  <div class="steps">
+    <div class="step">挖路取土就近烧砖，引河水形成水路</div>
+    <div class="step">利用水路运输大型建筑材料</div>
+    <div class="step">填沟复路处理废墟</div>
+  </div>
+  <div class="formula-box"><div class="formula-name">皇宫修复工程的系统分析（第 19 页）</div><div class="formula-body">修复皇宫 → 取土 / 运输 / 置废 → 挖沟 / 水沟 / 填沟</div>
+    <div class="formula-note">丁渭的方案三个环节环环紧扣、巧妙结合，可谓「一举三役济」「省费以亿万计」。讲义设问：「试想：三个难题分别做会怎么样？」</div></div>
+  <div class="alert alert-blue">该实例既反映古代劳动人民的智慧，也反映系统思想的自发应用与由来已久。它体现的是：<strong>把多个子目标放到同一个结构里一次性解决</strong>，而非分别优化。</div>
+  <div class="sec-title">课堂讨论 · 三个石匠（第 27 页）</div>
+  <div class="card"><div class="card-title">原文情境</div>
+    <p>有三个石匠在打石头。路人问他们在做什么。第一个说：「我在打石头，养家糊口。」第二个说：「我在做全国最好的石匠活。」第三个抬起头，眼里闪烁着光芒，说：「我在建造一座大教堂。」</p>
+    <p><strong>提问：</strong>假设你是这三个石匠的领导，他们是你手下的三个员工。请问，哪一个石匠最让你放心？哪一个石匠最让你担心？【请每个小组 2 个人，扮演石匠和领导】</p>
+    
+  </div></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">简述系统的定义，并说明钱学森定义中包含哪些系统属性。</div><div class="qa-a">贝塔朗菲：系统是「相互作用的多元素的复合体」。钱学森：系统是由若干相互联系与作用的组成部分所组成的，具有一定结构和功能的有机整体，这个整体本身又是它所从属的更大系统的组成部分。其中「若干相互联系与作用」对应<strong>集合性、相关性</strong>，「具有一定结构和功能」对应<strong>整体性、结构性</strong>，「又是更大系统的组成部分」对应<strong>层次性、环境适应性</strong>；「有机整体」隐含<strong>目的性</strong>（对人造系统而言）。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统的结构与功能是什么关系？用田忌赛马说明。</div><div class="qa-a"><strong>是什么：</strong>结构是系统诸要素相互联系与作用的内在组织方式（内部秩序）；功能是系统同环境相互联系与作用的外在活动形式（外部秩序）。<strong>关系：</strong>功能对结构有极大依赖性，同时存在相对独立性。<strong>案例：</strong>马阵 A 同等级对位出场，0:3 负；马阵 B 改变出场顺序，2:1 胜。马的数量和质量都没改变，仅结构变化就产生了质变，启示「要不断变阵—改变结构」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统思想经历了哪三个阶段？各自的贡献与局限是什么？</div><div class="qa-a">①<strong>古代朴素唯物主义</strong>：把自然界当作统一整体，是系统思想的萌芽，古代农事、工程、医药、天文中有自发应用；局限是缺少理论和工具，对整体性、统一性的认识不完全、不深刻。②<strong>形而上学</strong>：近代自然科学用实验、解剖、观察把细节从总的自然联系中抽出分门别类研究，在深入细节方面是进步，300 多年间对科技文化贡献不可磨灭；局限是「只见树而不见林」。③<strong>辩证唯物主义</strong>：三大发现揭示客观世界的普遍联系，马恩创立辩证唯物主义，认为世界是无数相互关联、依赖、制约、作用的过程形成的统一整体，普遍联系和整体性的思想就是科学系统思想的实质。20 世纪中期进一步定量化并借助电子计算机，使系统思想演化为专门科学。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统思维方法与传统思维方法有哪五点区别？</div><div class="qa-a">①出发点：整体 vs 部分；②研究基点：各组成部分的关系 vs 部分；③研究顺序：整体→局部→整体综合 vs 部分→整体；④局部与整体目标：局部服从整体、整体是局部的综合 vs 由局部利益叠加成整体目标；⑤系统状态：动态研究全过程 vs 静态研究单一过程。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">丁渭修宫体现了怎样的系统思想？</div><div class="qa-a"><strong>是什么：</strong>三个难题（取土烧砖、运输材料、清理废墟）在一个方案里环环紧扣解决。<strong>怎么用：</strong>挖路取土就近烧砖并引河水形成水路 → 借水路运输大型建材 → 填沟复路处理废墟，即「一举三役济」「省费以亿万计」。<strong>注意：</strong>它属于古代朴素系统思想的<em>自发应用</em>，尚缺理论与工具，不同于现代定量化系统方法。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">什么是复杂巨系统？为什么它是研究重点？</div><div class="qa-a">原文特征：有物质、能量和信息的交换，是开放的；子系统很多，成万上亿，是巨系统；子系统种类繁多，成百上千种，是复杂的。讲义明确指出「复杂巨系统的最大特点是复杂性，仍然是当前研究的重中之重」。相较之下，简单系统仅一个层次、可用牛顿力学描述、满足叠加原理、得到确定性结果；简单巨系统子系统数目较多但作用关系不复杂，不适合叠加原理，状态用熵描述。</div></div></div>
+<h2 class="tab-head">✏️ 练习题</h2>
+<div class="section"><div class="sec-title">一、简答与辨析</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>列举系统的六大属性，并各用一句话解释。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>集合性（两个以上可区别要素构成）；目的性（人造系统都有目的）；相关性（组成部分间相互依赖与作用）；整体性（所有组分构成统一整体）；层次性（元素整合为整体过程中的涌现等级）；环境适应性（环境作用未使系统发生质变时系统相对稳定的状态）。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出系统的形式化描述，并说明符号含义。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>S = &lt;A, R&gt;。A 为系统 S 中全部元素构成的集合，r 记元素之间的关系，R 是所有关系的集合；A 中不存在相对于 R 的孤立的元。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>系统分类共有哪七种划分依据？分别分成哪些类别？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①自然属性：自然 / 人工 / 复合；②与环境关系：开放 / 封闭；③所处状态：静态 / 动态；④形态：实体 / 概念（抽象）；⑤自然发展层次：无机 / 生物 / 社会；⑥规模：小型 / 中型 / 大型 / 巨型；⑦结构简单与否：简单 / 复杂系统。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>填空：系统的结构是 ______ 组织方式，或称 ______ 秩序；系统的功能是 ______ 活动形式，或称 ______ 秩序。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>内在；内部；外在；外部。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>简述丁渭修复皇宫的三个环节与评价。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①挖路取土就近烧砖，引河水形成水路；②利用水路运输大型建筑材料；③填沟复路处理废墟。三个环节环环紧扣、巧妙结合，「一举三役济」「省费以亿万计」。</div></div>
+  <div class="sec-title">二、讨论题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>第 18 页：「试想：三个难题分别做会怎么样？」</div></div><div class="pq-a"><span class="ans-tag">要点</span>可从「分别做需要三套资源、三条流程，而丁渭用一条流程同时满足三个子目标」角度对比；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>第 27 页：三个石匠，哪一个最让你放心？哪一个最让你担心？</div></div><div class="pq-a"><span class="ans-tag">要点</span>要求每小组 2 人扮演石匠和领导。可结合「局部目标必须服从整体目标」「系统思维以整体为出发点」组织观点；</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>六大属性 + 两条定义</strong>：常以简答或填空出现，注意「目的性仅针对人造系统」「层次性是涌现等级」「环境适应性以未发生质的改变为界」。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>结构与功能</strong>：内/外秩序的对应关系，以及田忌赛马 0:3 → 2:1 所证明的「功能对结构的极大依赖性」。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>系统思想三阶段</strong>：要能写出每阶段的时间、特征、贡献与局限，并复述演化路径「从经验到哲学到科学，从思辨到定性到定量」。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>五点区别</strong>：系统思维与传统思维，尤其第 (3)(4) 条常被用来解释案例。</div></div>
+  <div class="sec-title">易混点辨析</div>
+  <table><tr><th>易混</th><th>辨析</th></tr>
+    <tr><td>结构 vs 功能</td><td>内在组织方式（内部秩序） vs 同环境联系的外在活动形式（外部秩序）。</td></tr>
+    <tr><td>简单巨系统 vs 复杂巨系统</td><td>前者子系统多但作用关系不复杂、状态用熵描述；后者开放、子系统成万上亿且种类繁多。</td></tr>
+    <tr><td>古代朴素整体观 vs 现代系统观</td><td>前者缺少理论与工具、认识不深刻（只见森林不见树木）；后者在细节研究基础上建立整体与部分之间的桥梁。</td></tr>
+    <tr><td>形而上学 vs 辩证唯物主义</td><td>分门别类孤立研究（只见树木不见森林） vs 普遍联系与整体性。</td></tr>
+  </table></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">第三讲 系统工程概述</h1>
+<div class="chapter-sub">产生与发展 · 定义与学科性质 · 基本观点 · 研究对象与应用领域</div>
+<h2 class="tab-head">📋 知识框架</h2>
+<div class="section"><div class="sec-title">本讲知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">第三讲 · 系统工程概述</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">1. 系统工程的产生及定义</div><ul class="branch-body">
+        <li>1948 三论：控制论 / 信息论 / 系统论</li><li>萌芽 / 发展 / 成熟并继续发展三阶段</li>
+        <li>阿波罗登月计划典型事例</li><li>钱学森、切斯纳、JIS、中国大百科全书四家定义</li>
+        <li>从不同侧面理解、学科性质、研究内容特点</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">2. 系统工程的基本观点</div><ul class="branch-body">
+        <li>系统（整体性）观点、整体最优化观点</li><li>「满意性」观点的提出</li>
+        <li>综合运用技术、定性与定量相结合、实践性</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">3. 重点研究对象：社会经济系统</div><ul class="branch-body">
+        <li>人是该类系统中的主体要素</li><li>遵循因果规律 / 多重反馈 / 反直观性 / 时滞 / 不适合直接试验</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">4. 应用领域</div><ul class="branch-body">
+        <li>社会、经济、区域规划、环境生态、能源、水资源</li>
+        <li>交通运输、农业、企业、工程项目管理、科技管理</li>
+        <li>教育、人口、军事、信息、物流系统工程</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-title">记忆抓手</div><p>一条时间线（1940 → 1980）、四家定义、六个基本观点、五个社会经济系统特征、十六个应用领域、一组阿波罗计划数字。</p></div></div>
+<h2 class="tab-head">📖 核心概念</h2>
+<div class="section"><div class="sec-title">一、系统工程的四家定义（第 9 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">钱学森（中国科学家）</div><div class="def">「系统工程是<em>组织管理系统</em>的规划、研究、设计、制造、试验和使用的科学方法」，「系统工程是一门<em>组织管理的技术</em>」。</div></div>
+    <div class="concept-item"><div class="term">切斯纳（美国学者）</div><div class="def">每个系统都由许多不同的特殊功能部分组成且相互关联，但每一个系统都是完整的整体，都要求有一个或若干个目标。系统工程则是<em>按照各个目标进行权衡，全面求得最优解（或满意解）</em>的方法，并使各组成部分能够最大限度地互相适应。</div></div>
+    <div class="concept-item"><div class="term">日本工业标准 JIS</div><div class="def">「系统工程是为了更好地达到系统目标，而对系统的<em>构成要素、组织结构、信息流动和控制机构</em>等进行分析与设计的技术」。</div></div>
+    <div class="concept-item"><div class="term">《中国大百科全书·自动控制与系统工程卷》</div><div class="def">「系统工程是从整体出发，合理开发、设计、实施和运用系统的工程技术。它是<em>系统科学直接改造世界的工程技术</em>」。</div></div>
+  </div>
+  <div class="sub-title">讲义归纳的定义（第 10 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">定义 1</div><div class="def">系统工程<em>以系统为研究对象</em>，通过对系统各要素进行组织和协调，从而更好地实现系统的整体目标。</div></div>
+    <div class="concept-item"><div class="term">定义 2</div><div class="def">系统工程是用来<em>开发、运行、革新一个大规模复杂系统</em>所需思想、程序、方法的总和（或总称）。</div></div>
+    <div class="concept-item"><div class="term">四个要点</div><div class="def">①把对象（社会、经济、管理等领域中的综合性问题）作为系统（实物为中心 → 系统为中心）；②是工程技术—应用学科，直接改造客观世界；③组织管理系统的全部活动；④具有普遍的适用性和科学性。</div></div>
+    <div class="concept-item"><div class="term">系统 / 系统工程（第四讲补充口径）</div><div class="def">系统：由两个以上相互联系的要素所构成，且具有特定功能、结构、环境的整体。SE：开发、运行、革新一个大规模复杂系统所需思想、程序、方法的总和。</div></div>
+  </div>
+  <div class="sec-title">二、从不同侧面理解（第 11 页）</div>
+  <table><tr><th>侧面</th><th>内容</th></tr>
+    <tr><td>字义</td><td>一是<strong>从系统看工程</strong>：用系统的观点和方法解决工程问题；二是<strong>从工程看系统</strong>：用工程的方法去建造系统。</td></tr>
+    <tr><td>与一般工程的区别</td><td>研究对象的综合性；应用知识综合性；考核效益综合性。</td></tr>
+    <tr><td>系统工程学的组成</td><td>系统思想或系统观点；程序体系；最优化方法。</td></tr>
+    <tr><td>组织管理</td><td>在已有科学技术基础上，将各种管理技术融合起来，形成一门新的学科体系。</td></tr>
+  </table>
+  <div class="sec-title">三、学科性质与研究内容特点（第 12–13 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">基本原则</div><div class="def">无论用哪一种系统工程方法，基本原则都是把研究对象作为一个系统，从<em>整体性角度</em>去分析、组织和管理它。</div></div>
+    <div class="concept-item"><div class="term">研究对象</div><div class="def">可以是具有普遍意义的系统，尤其是<em>大规模复杂系统</em>；复杂系统的研究更能体现系统工程的优势。</div></div>
+    <div class="concept-item"><div class="term">研究内容特点</div><div class="def">概念、原则、方法是主要的和本质的；具体的数学方法和计算技术是<em>工具和手段</em>；系统中的人是最重要的要素，强调<em>以人为中心</em>。</div></div>
+  </div>
+  <div class="alert alert-blue">第 12–13 页其余要点：解决问题的手段<strong>以软为主、软硬结合</strong>；目的为使系统达到「最优的开发、最优的设计、最优的管理和最优的运行」（总体最优或平衡协调观点）；研究内容「硬、软」兼施、涉及各种学科与领域，<strong>概念、原则、方法是主要的和本质的</strong>，具体数学方法和计算技术是工具和手段；<strong>系统中的人是最重要的要素，强调以人为中心</strong>。</div></div>
+<h2 class="tab-head">🧭 专题内容</h2>
+<div class="section"><div class="sec-title">专题一 · 1948 年「三论」（第 2–3 页）</div>
+  <table><tr><th>学者 / 理论</th><th>1948 年标志性成果与核心思想</th></tr>
+    <tr><td>维纳 · 控制论 (Cybernetics)</td><td>发表《控制论——或关于在动物和机器中控制和通信的科学》，指出<strong>信息（通信）和反馈（控制）的普遍性</strong>，以及在生命、机器和社会现象中的普遍存在。</td></tr>
+    <tr><td>香农 · 信息论 (Information theory)</td><td>发表「A Mathematical Theory of Communication」，提出<strong>信源编码定理等三个定律</strong>，被视为奠定（狭义）信息论。</td></tr>
+    <tr><td>贝塔朗菲 · 系统论 (Systems theory)</td><td>开始在美国讲授「General System Theory」，核心思想是提出系统的<strong>整体观念</strong>，包括开放性、自组织性、复杂性、整体关联性等。</td></tr>
+  </table>
+  <div class="alert alert-blue">系统论思想经历了从经验到哲学又到科学、从思辨到定性又到定量的发展过程；最早可追溯到古代——<strong>李冰父子组织建造的都江堰水利工程以及田忌赛马</strong>等。系统理论在管理科学和工程实践中的进一步应用，推动了系统工程学的创立和发展。</div>
+  <div class="sec-title">专题二 · 产生与发展的三个阶段（第 4–6 页）</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">萌芽阶段 · 特点：应用于个别重大项目研究</div><div class="tl-body">1940 年美国贝尔电话实验室首次提出「系统工程」名称；二战期间产生运筹学，被简单地认为就是系统工程；1940–1945 年美国提出「曼哈顿」计划；1945 年美国兰德公司发明系统分析方法；1950 年麻省理工学院开设系统工程——运用数学方法研究管理问题。</div></div>
+    <div class="tl-item"><div class="tl-date">发展阶段 · 特点：自觉地应用理论和方法得到发展</div><div class="tl-body">1957 年美国密执安大学哥德和麦克霍尔合著出版《系统工程》；1958 年北极星导弹研制——「PERT」计划评审技术；1962 年美国国防部提出「PPBS」系统（规划、计划、预算系统），大力推行系统工程，节约资金数百亿美元；1963 年美国大学相继设立系统工程系或专业，成立系统工程学科委员会，1964 年起举行系统工程年会。</div></div>
+    <div class="tl-item"><div class="tl-date">成熟并继续发展阶段 · 特点：应用范围不断扩大</div><div class="tl-body">1965 年《系统工程手册》出版，为成熟标志；1969 年「阿波罗登月计划」成功，实施多项系统工程技术，使系统工程大放异彩；20 世纪 70 年代以来应用远超传统工程概念，进入社会—技术系统乃至社会—经济系统的最优规划、最优控制和最优管理；1972 年美、苏、日等 17 个国家在维也纳成立「国际应用系统分析研究所」，研究人口、资源、能源、粮食、环保及国土开发；1978 年钱学森发表《一门组织管理的技术——系统工程》，1980 年成立中国系统工程学会。</div></div>
+  </div>
+  <div class="alert alert-gold">总述：系统工程<strong>20 世纪 40 年代产生于美国，70 年代末期基本形成体系</strong>。注意「1940 贝尔提出名称」与「1945 兰德发明系统分析」不要混淆。</div>
+  <div class="sec-title">专题三 · 典型事例：阿波罗登月计划（第 7–8 页）</div>
+  <div class="card"><div class="card-title">关键数字 <span class="badge badge-blue">高频填空</span></div>
+    <table><tr><th>项目</th><th>数据</th></tr>
+      <tr><td>时间与成果</td><td>20 世纪 60 年代初提出，经 8 年艰苦努力、连续发射 10 艘阿波罗飞船后，1969 年 7 月 16 日发射成功载人登月的阿波罗 11 号；先后达 11 年</td></tr>
+      <tr><td>投资</td><td>255 亿美元</td></tr>
+      <tr><td>参与规模</td><td>200 多所大学、机构 80 多个、承包企业 2 万多家、超过 30 万人</td></tr>
+      <tr><td>技术规模</td><td>研制零部件 1000 多万件，涉及上万种科学技术</td></tr>
+      <tr><td>管理方式</td><td>美国宇航局（NASA）采用<strong>分级综合计划管理</strong>运作</td></tr>
+    </table>
+  </div>
+  <div class="sec-title">专题四 · 系统工程的基本观点（第 14–17 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">① 系统观点（整体性观点）</div><div class="def">强调把对象作为系统；以系统思想为指导；避免简单分解简单相加，彻底摆脱传统方法的束缚。</div></div>
+    <div class="concept-item"><div class="term">② 整（总）体最优化观点</div><div class="def">从整体最优化出发考察和解决问题，<em>并不完全追求局部最优</em>，总是把整体最优化作为要达到的目标。</div></div>
+    <div class="concept-item"><div class="term">③ 满意性观点</div><div class="def">复杂系统目标多个甚至互相矛盾（如「物美价廉」），最优化并非易事，故不一定追求真正的「最优」，<em>只要大家认为都满意就可以</em>（如领导班子的组建）。</div></div>
+    <div class="concept-item"><div class="term">④ 综合运用技术的观点</div><div class="def">研究对象复杂、涉及方方面面因素，因此要<em>多学科综合运用</em>与<em>多方面专家协调配合</em>。</div></div>
+    <div class="concept-item"><div class="term">⑤ 定性与定量相结合</div><div class="def">系统工程是关于「关系」的学问。定性分析把握本质，定量分析更深刻、准确、更具说服力。马克思：一门科学，只有当他成功地应用了数学的时候，才真正达到了完善的地步。</div></div>
+    <div class="concept-item"><div class="term">⑥ 实践性观点</div><div class="def">要勇于实践、勇于探索，在实践中丰富、完善和发展系统工程。</div></div>
+  </div>
+  <div class="alert alert-red"><strong>眼前与长远的反面案例（第 15 页）：</strong>前苏联农业生产系统 1954–1960 年大规模开荒，谷物产量倍增，但以后旱、涝灾害四起，直到 70 年代末也未能完全消除；我国林业系统为满足国民经济建设需要过量采伐，80 年代出现生态平衡严重破坏，被迫实施天保工程。二者说明整体最优化必须处理眼前与长远的关系。</div>
+  <div class="sec-title">专题五 · 研究对象与应用领域（第 18–19 页）</div>
+  <p class="lead">系统工程重点研究对象：<strong>社会经济系统</strong>。泛指与人民生活、生产密切相关的系统，如社会系统、经济系统、生态环境系统等组成的系统（人是该类系统中的主体要素），是现实世界中最复杂的系统之一。</p>
+  <div class="card"><div class="card-title">社会经济系统的五条规律与特点</div><ul class="styled">
+    <li>遵循因果规律</li><li>具有多重反馈</li><li>存在反直观性</li><li>存在时滞（延迟）效应</li><li>不适合做直接试验</li>
+  </ul></div>
+  <div class="card"><div class="card-title">16 个应用领域</div><p>社会系统工程、经济系统工程、区域规划系统工程、环境生态系统工程、能源系统工程、水资源系统工程、交通运输系统工程、农业系统工程、企业系统工程、工程项目管理系统工程、科技管理系统工程、教育系统工程、人口系统工程、军事系统工程、信息系统工程、物流系统工程。</p></div></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统工程产生于何时何地？经历了哪三个阶段？各阶段的标志事件有哪些？</div><div class="qa-a">20 世纪 40 年代产生于美国，70 年代末期基本形成体系。①<strong>萌芽阶段</strong>（应用于个别重大项目研究）：1940 贝尔电话实验室首次提出系统工程名称；二战产生运筹学；1940–1945 曼哈顿计划；1945 兰德公司发明系统分析方法；1950 MIT 开设系统工程。②<strong>发展阶段</strong>（自觉应用理论和方法）：1957 哥德与麦克霍尔《系统工程》；1958 北极星导弹 PERT；1962 国防部 PPBS；1963 设立系/专业与学科委员会，1964 起年会。③<strong>成熟并继续发展</strong>（应用范围扩大）：1965《系统工程手册》（成熟标志）；1969 阿波罗登月；70 年代进入社会—技术 / 社会—经济系统；1972 国际应用系统分析研究所（17 国，维也纳）；1978 钱学森发文、1980 中国系统工程学会成立。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么在「最优化观点」之下还要提出「满意性观点」？</div><div class="qa-a"><strong>为什么：</strong>对复杂系统的最优化并非易事，因为系统的目标是多个、甚至互相矛盾（如「物美价廉」），且要处理眼前与长远关系。<strong>是什么：</strong>不一定追求真正的「最优」，只要这个系统大家认为都满意就可以（如领导班子的组建）。<strong>注意：</strong>满意性并不否定整体最优化的目标导向，而是在多目标冲突下的现实取舍。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">社会经济系统有哪些特点？为什么它不适合做直接试验？</div><div class="qa-a">五条：遵循因果规律；具有多重反馈；存在反直观性；存在时滞（延迟）效应；不适合做直接试验。讲义只列出特点，<strong>未展开解释原因</strong>；可结合「人是该类系统中的主体要素」「现实世界中最复杂的系统之一」理解，也可联系第六讲系统仿真——对难以建立物理模型和数学模型的对象系统，可通过仿真模型解决预测、分析和评价问题。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统工程的学科性质与研究内容特点是什么？</div><div class="qa-a">基本原则：把研究对象作为一个系统，从整体性角度分析、组织和管理。研究对象：具有普遍意义的系统，尤其大规模复杂系统。手段：以软为主、软硬结合。目的：使系统达到「最优的开发、最优的设计、最优的管理和最优的运行」。研究内容：「硬、软」兼施；涉及各种学科、各种领域；概念、原则、方法是主要的和本质的，数学方法与计算技术是工具与手段；系统中的人是最重要的要素，强调以人为中心。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">比较四家系统工程定义的侧重点。</div><div class="qa-a">钱学森侧重<strong>组织管理的技术与科学方法</strong>（规划、研究、设计、制造、试验、使用）；切斯纳侧重<strong>按目标权衡求最优解/满意解</strong>并使组成部分互相适应；日本 JIS 侧重对<strong>构成要素、组织结构、信息流动、控制机构</strong>的分析与设计；《中国大百科全书》强调<strong>从整体出发</strong>、是系统科学直接改造世界的工程技术。讲义归纳：以系统为研究对象、组织协调各要素实现整体目标；是开发运行革新大规模复杂系统所需思想、程序、方法的总和。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">阿波罗计划为什么被作为系统工程的典型事例？</div><div class="qa-a">规模与复杂度：11 年、255 亿美元、200 多所大学、80 多个机构、2 万多家承包企业、超过 30 万人、1000 多万件零部件、上万种科学技术。NASA 采用<strong>分级综合计划管理</strong>运作，实施了多项系统工程技术，1969 年成功使系统工程「大放异彩，引起世界关注」。</div></div></div>
+<h2 class="tab-head">✏️ 练习题</h2>
+<div class="section"><div class="sec-title">一、填空与简答</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>填空：系统工程于 20 世纪 ______ 年代产生于 ______，______ 年代末期基本形成体系；______ 年《系统工程手册》出版是成熟标志。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>40；美国；70；1965。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出 1948 年「三论」的代表人物、著作/成果与核心思想。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>维纳—《控制论》，信息与反馈的普遍性；香农—「A Mathematical Theory of Communication」，信源编码定理等三个定律；贝塔朗菲—讲授 General System Theory，系统的整体观念（开放性、自组织性、复杂性、整体关联性）。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>列举系统工程的六个基本观点。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>系统（整体性）观点、整体最优化观点、满意性观点、综合运用技术的观点、定性与定量相结合的观点、实践性观点。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>列举社会经济系统的五条规律与特点。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>遵循因果规律；具有多重反馈；存在反直观性；存在时滞（延迟）效应；不适合做直接试验。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>写出阿波罗登月计划的规模数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>先后 11 年、投资 255 亿美元、200 多所大学、机构 80 多个、承包企业 2 万多家、超过 30 万人、零部件 1000 多万件、上万种科学技术；NASA 采用分级综合计划管理。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>简答：从哪四个侧面可以理解系统工程？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>字义（从系统看工程 / 从工程看系统）；与一般工程的区别（研究对象、应用知识、考核效益三方面综合性）；系统工程学的组成（系统思想、程序体系、最优化方法）；组织管理侧面（融合各种管理技术形成新学科体系）。</div></div>
+  <div class="sec-title">二、辨析题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>「系统工程就是求最优解」这一说法是否准确？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>不准确。讲义先提出整体最优化观点，随后指出复杂系统目标多个甚至互相矛盾、最优化并非易事，因此在最优性观点之下提出「满意性」观点——不一定追求真正的「最优」，只要大家认为都满意即可。切斯纳定义中亦写「最优解（或满意解）」。</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>时间线</strong>：1940 贝尔 / 1945 兰德 / 1957《系统工程》/ 1958 PERT / 1962 PPBS / 1965 手册 / 1969 阿波罗 / 1972 IIASA / 1978 钱学森 / 1980 学会。年份与事件一一对应最易失分。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>四家定义 + 讲义归纳定义</strong>：注意 JIS 强调「信息流动和控制机构」，大百科强调「系统科学直接改造世界的工程技术」。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>六个基本观点</strong>，尤其是「并不完全追求局部最优」与「满意性观点」的因果关系，以及两个反面案例（前苏联开荒、我国过量采伐）。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>社会经济系统五特点</strong>与第六讲系统动力学（多重反馈、时滞、反直观性）直接呼应，是跨讲综合题的高频结合点。</div></div>
+  <div class="sec-title">易混点辨析</div>
+  <table><tr><th>易混</th><th>辨析</th></tr>
+    <tr><td>运筹学 vs 系统工程</td><td>二战期间产生运筹学，「被简单地认为就是系统工程」——这是萌芽阶段的早期认识，不等于两者等同。</td></tr>
+    <tr><td>系统论 vs 系统思想 vs 系统工程</td><td>贝塔朗菲系统论提出整体观念；系统思想是辩证思维工具（哲学表达 / 定量表述）；系统工程是组织管理系统的技术、直接改造世界的工程技术。</td></tr>
+    <tr><td>最优 vs 满意</td><td>整体最优化是目标导向；满意性是多目标冲突下的现实取舍。</td></tr>
+    <tr><td>1940 vs 1945</td><td>1940 贝尔首次提出「系统工程」名称；1945 兰德公司发明「系统分析方法」。</td></tr>
+  </table></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">第四讲 系统工程方法论</h1>
+<div class="chapter-sub">霍尔三维结构 · 切克兰德软系统方法论 · 系统分析原理 · 麦肯锡七步成诗</div>
+<h2 class="tab-head">📋 知识框架</h2>
+<div class="section"><div class="sec-title">本讲目录（讲义第 2 页）</div>
+  <div class="flow"><span>1 霍尔三维结构</span><i>→</i><span>2 切克兰德方法论</span><i>→</i><span>3 系统分析原理及其应用问题</span><i>→</i><span>4 麦肯锡系统分析方法</span></div>
+  <div class="sec-title">知识地图</div>
+  <div class="mindmap"><div class="mindmap-center">第四讲 · 系统工程方法论</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">方法论总述</div><ul class="branch-body">
+        <li>定义：解决系统工程实践问题应遵循的步骤、程序和方法</li>
+        <li>层次一：方法论层次（三维结构、切克兰德）</li>
+        <li>层次二：技术层次（模型化、分析、评价、仿真）</li>
+        <li>笛卡儿方法论四步骤：怀疑一切 → 分解 → 排序 → 综合检验</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">霍尔 vs 切克兰德</div><ul class="branch-body">
+        <li>霍尔 1969：时间维 / 逻辑维 / 知识维，七阶段七步骤</li>
+        <li>强调明确目标、核心最优化、定量分析求最优解</li>
+        <li>切克兰德 70 年代中期：调查学习、比较、非最优化</li>
+        <li>硬系统（良好结构） vs 软系统（不良结构）</li>
+        <li>三点区别：领域 / 核心 / 基本方法</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">系统分析 SA</div><ul class="branch-body">
+        <li>概念与要素（6 项）、四项前提</li>
+        <li>基本过程：初步 SA / 规范分析 / 综合分析</li>
+        <li>5W1H、可行方案 → 非劣方案 → 排序方案</li>
+        <li>五个特点与原则</li>
+        <li>三案例：火电厂 / 阿拉斯加原油 / 某锻造厂</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">麦肯锡七步成诗</div><ul class="branch-body">
+        <li>陈述问题 → 分解问题 → 淘汰非关键 → 工作计划</li>
+        <li>关键分析 → 综合论证 → 讲述来龙去脉</li>
+        <li>逻辑树、80/20、金字塔结构、选择方案树形图</li>
+        <li>贯穿案例：公共图书馆</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="alert alert-blue">方法论定义：系统工程方法论就是解决系统工程实践中的问题所应遵循的<strong>步骤、程序和方法</strong>；是系统工程思考问题和处理问题的一般方法，把分析对象作为整体系统来考虑，进行分析、设计、制造和使用时的基本思想方法和工作方法。</div></div>
+<h2 class="tab-head">📖 核心概念</h2>
+<div class="section"><div class="sec-title">一、两个层次</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">① 方法论层次的方法</div><div class="def">系统工程方法论：研究、分析、处理系统工程问题运用的<em>思想、程序和基本原则</em>（一般方法和总体框架）。如霍尔的三维结构模型、切克兰德方法论等。</div></div>
+    <div class="concept-item"><div class="term">② 技术层次的方法</div><div class="def">系统工程优化技术：处理复杂系统工程问题常用的<em>具体方法</em>。如模型化方法、系统分析方法、系统评价方法、系统仿真方法等。</div></div>
+    <div class="concept-item"><div class="term">方法论（一般定义）</div><div class="def">人们认识世界、改造世界的一般方法，是人们用什么样的方式、方法（程序—思想方法）来观察事物和处理问题。<em>世界观主要解决世界「是什么」，方法论主要解决「怎么办」</em>。</div></div>
+    <div class="concept-item"><div class="term">笛卡儿《方法论》（1637）</div><div class="def">著名哲学论著，对西方人的思维方式、思想观念和科学研究方法有极大影响；「有人曾说：欧洲人在某种意义上都是笛卡儿主义者」。笛卡儿是法国著名哲学家、数学家、物理学家，西方近代哲学奠基人之一。</div></div>
+  </div>
+  <div class="sub-title">笛卡儿四步骤（第 4–5 页，保留原始编号）</div>
+  <div class="steps">
+    <div class="step">永远不接受任何我自己不清楚的真理……只要没有经过自己切身体会的问题，不管有什么权威的结论，都可以怀疑。这就是著名的<strong>「怀疑一切」</strong>理论。原文举例：亚里士多德曾下结论说女人比男人少两颗牙齿，但事实并非如此。</div>
+    <div class="step">可以将要研究的复杂问题，尽量分解为多个比较简单的小问题，一个一个地分开解决。</div>
+    <div class="step">将这些小问题从简单到复杂排列，先从容易解决的问题着手。</div>
+    <div class="step">将所有问题解决后，再综合起来检验，看是否完全，是否将问题彻底解决了。</div>
+  </div>
+  <div class="sec-title">二、系统分析（SA）核心概念（第 15 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">系统分析 SA</div><div class="def">在对系统问题现状及目标充分挖掘的基础上，运用建模及预测、优化、仿真、评价等方法，对系统的有关方面进行<em>定性与定量相结合</em>的分析，为决策者选择<em>满意的系统方案</em>提供决策依据的分析研究过程。<em>SA 是 SE 的核心内容、分析过程和基本方法</em>。</div></div>
+    <div class="concept-item"><div class="term">系统</div><div class="def">由两个以上相互联系的要素所构成，且具有特定<em>功能、结构、环境</em>的整体。</div></div>
+    <div class="concept-item"><div class="term">系统工程 SE</div><div class="def">用来<em>开发、运行、革新</em>一个大规模复杂系统所需思想、程序、方法的总和（或总称）。</div></div>
+    <div class="concept-item"><div class="term">SA 的六项要素（第 16 页）</div><div class="def"><em>问题</em>（对象系统、现实与目标之间的差距）；<em>目的及目标</em>（目的唯一、目标可多个）；<em>方案</em>（达到目的及目标的途径）；<em>模型</em>（结构、数学、仿真）；<em>评价</em>（费用和效益、评价标准）；<em>决策者</em>（受益者和拥有者）。</div></div>
+  </div>
+  <div class="sec-title">三、软硬系统概念（第 12–13 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">硬系统 / 良好结构系统</div><div class="def">偏重工程、机理明显的<em>物理型硬系统，可定量描述</em>；对应良好结构系统。</div></div>
+    <div class="concept-item"><div class="term">软系统 / 不良结构系统</div><div class="def">偏重社会、机理尚不清楚的<em>生物型软系统，较难定量描述</em>；对应不良结构系统。软系统（或称无结构系统）指机理不清、很难用明确的数学模型描述的系统，<em>如管理系统、社会系统和经济系统</em>。</div></div>
+  </div>
+  <div class="alert alert-gold">易混点：<strong>方法论层次＝一般方法/总体框架，技术层次＝具体优化技术</strong>；原文把系统分析、系统评价、系统仿真都归入技术层次。另一易混：<strong>良好结构/不良结构</strong>是按可否定量描述划分的，与「简单/复杂系统」不是同一分类。</div></div>
+<h2 class="tab-head">⚖️ 霍尔与切克兰德</h2>
+<div class="section"><div class="sec-title">一、霍尔三维结构（第 6–10 页）</div>
+  <p class="lead">由美国学者霍尔等人于 <strong>1969 年</strong>提出的一种系统工程方法论，为解决大型复杂系统的规划、组织、管理问题提供了一种统一的思想方法，在世界各国得到广泛应用。</p>
+  <div class="card"><div class="card-title">结构：七个阶段 + 七个步骤 + 三维</div>
+    <p>将系统工程整个活动过程分为<strong>前后紧密衔接的七个阶段和七个步骤</strong>，同时考虑为完成这些阶段和步骤所需的各种专业知识和技能，形成由<strong>时间维、逻辑维、知识维</strong>组成的三维空间结构。</p>
+    <table><tr><th>维</th><th>含义</th><th>原文内容</th></tr>
+      <tr><td>时间维 T</td><td>工作阶段，按时间排列的工作顺序</td><td>规划阶段、拟定方案、系统研制、生产阶段、安装阶段、运行阶段、更新阶段</td></tr>
+      <tr><td>逻辑维 L</td><td>思维过程，每一阶段工作中应遵循的逻辑步骤（解决问题的逻辑过程）</td><td>决策、实施、最优化、弄清问题、目标选择、系统综合、系统分析</td></tr>
+      <tr><td>知识维 K</td><td>专业科学知识，完成各阶段各思维步骤所需专业知识</td><td>管理、法律、工程技术……</td></tr>
+    </table>
+  </div>
+  
+  <div class="sub-title">小结与四个突出特点（第 10 页）</div>
+  <ul class="styled">
+    <li>强调<strong>明确目标</strong>，核心内容是<strong>最优化</strong>；认为现实问题基本上都可归纳成<strong>结构良好的工程系统问题</strong>，应用<strong>定量分析</strong>手段求得<strong>最优解</strong>。</li>
+    <li>研究方法上的<strong>整体性（三维）</strong>；技术应用的<strong>综合性（知识维）</strong>；组织管理上的<strong>科学性（时间维和逻辑维）</strong>；系统工程工作的<strong>问题导向性（逻辑维）</strong>。</li>
+    <li>适用条件（第 12 页）：20 世纪 40～60 年代系统工程主要寻求各种「战术」问题的最优策略、或组织管理大型工程建设项目，<strong>最适合应用霍尔方法论</strong>。</li>
+  </ul>
+  <div class="sec-title">二、切克兰德（软系统）方法论（第 11–13 页）</div>
+  <div class="flow"><span>问题及其环境的识别与表达</span><i>→</i><span>建立概念模型 / 根底定义</span><i>→</i><span>比较</span><i>→</i><span>寻求改善途径</span><i>→</i><span>选择</span><i>→</i><span>设计</span><i>→</i><span>实施</span><i>→</i><span>评估</span></div>
+  <div class="card"><div class="card-title">提出背景与核心</div>
+    <p><strong>背景：</strong>进入 70 年代以来，系统工程越来越多用于研究社会经济发展战略和组织管理问题，涉及的人、信息和社会等因素相当复杂，使<strong>对象系统软化</strong>，许多因素难以量化。由<strong>英国兰卡斯特大学的切克兰德于 20 世纪 70 年代中期</strong>提出，是<strong>对霍尔方法论的修正</strong>。</p>
+    <p><strong>核心：</strong>切克兰德的「<strong>调查学习</strong>」软方法的核心<strong>不是寻求最优化，而是「调查、比较」或说是学习</strong>，从模型和现状比较中，寻求改善现存系统的途径。它为解决社会、经济、管理问题提供了新的系统工作模式。</p>
+  </div>
+  <div class="sec-title">三、两种方法论的比较（第 14 页，重点）</div>
+  <div class="alert alert-blue" style="margin-bottom:14px">共同前提：两者<strong>均为系统工程方法论，都是问题导向，具有相应的逻辑过程即注重程序及阶段</strong>。</div>
+  <table><tr><th>序号</th><th>对比项</th><th>霍尔三维结构</th><th>切克兰德方法论</th></tr>
+    <tr><td>（1）</td><td>领域</td><td>主要以<strong>工程系统</strong>为研究对象</td><td>更适合对<strong>社会经济和经营管理等「软」系统</strong>问题的研究</td></tr>
+    <tr><td>（2）</td><td>核心</td><td><strong>优化分析</strong></td><td><strong>比较学习</strong></td></tr>
+    <tr><td>（3）</td><td>基本方法</td><td>更多关注<strong>定量分析</strong>方法</td><td>比较强调<strong>定性或定性与定量的有机结合</strong></td></tr>
+  </table></div>
+<h2 class="tab-head">🔬 系统分析原理与案例</h2>
+<div class="section"><div class="sec-title">一、SA 的四项前提（第 16 页，保留原始编号）</div>
+  <div class="steps">
+    <div class="step">系统分析是决策的基础，是决策的辅助技术。<strong>谁决策谁承担责任</strong>。</div>
+    <div class="step">系统分析要有一般性和适应性。</div>
+    <div class="step">系统分析人员与决策者保持良好沟通，做到及时调整，准确把握。</div>
+    <div class="step">要讲效率。注意时间长了情况就有变化，要经常汇报进展情况。（原文附注：「如果老总忘记了看报告，那你下次就会得到他的关照了。」）</div>
+  </div>
+  <div class="sec-title">二、SA 基本过程与程序图理解（第 17–18 页）</div>
+  <div class="flow"><span>认识问题</span><i>→</i><span>探寻目标</span><i>→</i><span>综合方案</span><i>→</i><span>模型化</span><i>→</i><span>仿真分析</span><i>→</i><span>系统评价</span><i>→</i><span>优化或决策（分析）</span></div>
+  <p>带 Y/N 反馈回路，分为<strong>初步 SA / 规范分析 / 综合分析</strong>三段。原文明确两条：<strong>有些过程可以跳过</strong>；<strong>认识问题、综合方案、系统评价是必须的环节</strong>。</p>
+  <div class="sub-title">程序图理解与应用的 5 点</div>
+  <ol class="styled">
+    <li>重视做好初步 SA。<strong>5W1H（What / Why / Who / Where / When / How）方法是做好这段工作的基本线索</strong>。</li>
+    <li>在规范分析中一般需（或尽可应）建立<strong>结构模型、数学模型或仿真模型</strong>。</li>
+    <li>每段结束后系统方案的变化轨迹：<strong>可行方案 → 非劣方案 → 经排序的非劣方案（选择性方案）</strong>。</li>
+    <li><strong>环境分析贯穿 SA 全过程</strong>，在 SA 中是十分重要和必不可少的。</li>
+    <li>在管理应用 SA 过程中，并不一定要（或能）遍历并完成每一个具体过程（原文设问「哪些必不可少？」——答案见第 17 页）。</li>
+  </ol>
+  <div class="sub-title">SA 的特点及原则（第 19 页，5 条）</div>
+  <div class="card"><p>（1）问题导向；（2）以整体为目标（全面、重点）；（3）多方案模型分析和选「优」；（4）定量分析与定性分析相结合；（5）多次反复进行（多次反馈）。</p>
+    <p style="margin-bottom:0">第 31 页补充要点：对系统分析的技术方法（所有）具有指导作用；充分发挥系统分析小组的作用（<strong>3 人</strong>）；问题应尽可能具体且贴近实际；注意对多目标和多方案的挖掘，并以此来检验问题；<strong>首先注重 SA 原理框架的应用</strong>。</p></div>
+  <div class="sec-title">三、案例 1 · 火电厂环境工程系统分析（第 20–21 页）</div>
+  <p class="lead">目的：模拟烟囱排放的烟尘和 SO₂，据此提出最佳治理方案。图示要素：烟囱、锅炉、除尘器、煤。现状数据：<strong>烟尘超标 4.84 倍，SO₂ 超标 10.84 倍</strong>。</p>
+  <table><tr><th>方案</th><th>内容与数据</th><th>评价</th></tr>
+    <tr><td>①</td><td>修建高烟囱 120 m（目前 45 m），投资估算 22 万</td><td><strong>不可行</strong>（附近是机场）</td></tr>
+    <tr><td>②</td><td>现用多管旋风加文丘里除尘器，效率 93.8%；改用电除尘器效率提高到 99%，投资 70 万；对 SO₂ 可用预洗或炉中添加石灰等方法</td><td>可行</td></tr>
+    <tr><td>③</td><td>更换锅炉，投资 200 万，能降低大约 2/3 飞灰，对 SO₂ 没有减少；若燃烧效率降低 2% 计算，年经济损失 11.76 万元</td><td>不理想的可行方案</td></tr>
+    <tr><td>④</td><td>改用外地优质煤（目前用本地区褐煤），煤尘与 SO₂ 排放量估算分别为 85.53 kg/h 和 129.7 kg/h，均小于标准量；还可节约燃料费 191.7 万元/年</td><td><strong>四个方案中比较理想的治理污染方案</strong></td></tr>
+  </table>
+  <div class="sec-title">四、案例 2 · 阿拉斯加原油运输（第 22–27 页）</div>
+  <div class="card"><div class="card-title">背景与问题</div>
+    <p>州面积 1,717,854 km²，占全国面积 20%，是美国面积最大的州；拥有全美 20 座最高山脉中的 17 座，6194 米的麦金利峰是北美最高峰；最大的马拉斯皮纳冰川流域面积 5703 km²；东南部与中南部为温带气候（全年约 0℃–15℃），内陆为大陆型气候（夏季极昼可达 26℃、冬季极夜可达 −15℃），西部与西南部受洋流影响寒冷风大，北极圈内为极地气候全年零下。</p>
+    <p><strong>研究的问题（对象系统）：</strong>北坡普拉德霍湾油田位于北极圈内，最低气温达 −50℃，海湾常年冰封、陆地常年冰冻，<strong>如何将油田开采的原油向美国本土运输？</strong></p></div>
+  <table><tr><th>方案</th><th>需考虑的要素（原文）</th></tr>
+    <tr><td>方案 1 海路运油船运输</td><td>破冰：费用、安全</td></tr>
+    <tr><td>方案 2 管道运输</td><td>起终点油库：建设、十日储备；优点：成熟管道输油技术；加热设施：管理、燃料供给；原油低温流动性；地上管道建设：费用</td></tr>
+    <tr><td>方案 3</td><td>原油混合浓缩海水管道运输</td></tr>
+    <tr><td>方案 4</td><td>天然气转换为甲醇加到原油中再管道运输</td></tr>
+  </table>
+  
+  <div class="sec-title">五、案例 3 · 某锻造厂（第 28–30 页）</div>
+  <div class="steps">
+    <div class="step"><strong>背景：</strong>以生产解放、东风 140、东风 130 等汽车后半轴为主的小型企业，年生产能力 1.8 万根，年产值 130 万元；半轴生产工艺含锻造、热处理、机加工、喷漆等 23 道工序；设备陈旧，前几年更换改造效果不明显，厂领导委托 M 咨询公司。</div>
+    <div class="step"><strong>限定问题：</strong>班产 120–190 根的有 9 道工序（主要是机加工设备）；班产 70–90 根的有 6 道工序（主要是淬火和矫直设备）；其余工序班产 30–45 根（都是锻造设备）。机加工和热处理能力大大超过锻造工序，前道工序成为<strong>「瓶颈」</strong>。真正问题：<strong>如何提高锻造设备能力？</strong></div>
+    <div class="step"><strong>确定目标：</strong>通过对锻造设备的改造，使汽车半轴生产能力和年产值都<strong>提高 1 倍</strong>。</div>
+    <div class="step"><strong>备选方案：</strong>新装一台平锻机；用轧筒代替原有夹板锤；用轧制机和碾压机代替原有夹板锤和空气锤；增加一台空气锤。</div>
+    <div class="step"><strong>评价标准/约束：</strong>投资<strong>不能超过 20 万元</strong>；能与该厂技术水平相适应、便于维护；耗电量低；建设周期短、回收期快。</div>
+    <div class="step"><strong>结论：</strong>第 1 方案技术先进但投资高、超过约束条件，予以淘汰；其余三个方案<strong>打分方式</strong>评比，<strong>第 4 方案（增加一台空气锤）</strong>被确定为最可行方案——成本低、投产周期短、耗电量低，技术上虽不够先进但符合小企业目前的要求。</div>
+  </div></div>
+<h2 class="tab-head">🏢 麦肯锡七步成诗</h2>
+<div class="section"><div class="sec-title">公司背景与「迷思」（第 32–33 页）</div>
+  <div class="card"><p>由 <strong>James O'McKensey 于 1926 年</strong>创建，同时开创现代管理咨询新纪元；在全球 44 个国家和地区开设 84 间分公司或办事处；拥有 9000 多名咨询人员，分别来自 78 个国家，均具有世界著名学府的高等学位。解决问题的基本方法——<strong>「七步成诗」</strong>。</p>
+    <div class="alert alert-gold" style="margin-bottom:0"><strong>迷思：</strong>「解决问题的高手是天生的，而不是培养出来的……这是一种天生的创造能力……是教不出来的。」<br><strong>事实：</strong>「善于解决问题的能力通常是<strong>缜密而系统化思维的产物</strong>，任何一个有才之士都能获得这种能力。有序的思维工作方式并不会扼杀灵感及创造力，反而会助长灵感及创造力的产生。」</div></div>
+  <div class="sec-title">七个步骤（第 34 页，保留原始编号）</div>
+  <div class="steps">
+    <div class="step"><strong>步骤 1 陈述问题</strong>——清晰陈述问题的特点：一个主导性的问题或坚定的假设；具体，不笼统；有内容的（而非事实的罗列或一种无可争议的主张）；可行动的；以决策者下一步所需的行动为重点。「首要之务是对问题的准确了解」。</div>
+    <div class="step"><strong>步骤 2 分解问题（问题树）</strong>——为什么使用逻辑树：①把工作分成智力上可解决的几个部分、可按轻重缓急区分、责任能分派到各人；②保证问题完整地解决（所分部分各不相同且包括各个方面，<strong>即没有重叠没有遗漏</strong>）；③使项目小组共同了解解决问题的框架；④协助重点使用组织框架及理论。</div>
+    <div class="step"><strong>步骤 3 去掉所有非关键问题（漏斗法）</strong>——经常反复推敲第一步（假设/理论及数据之间来回穿梭），使用 <strong>80/20</strong> 的思考方式；重点努力解决最重要的问题；不仅要常问「那又会怎样」，还要问「你忘了什么」。</div>
+    <div class="step"><strong>步骤 4 制定详细的工作计划</strong>——表格六列：问题 / 假设 / 分析工作 / 来源 / 职责·时间安排 / 最终产品。</div>
+    <div class="step"><strong>步骤 5 进行关键分析</strong>——以假设和最终产品为导向；不要只拘泥于数字，要问「我要回答什么问题？」；尽可能地简化分析；对准「够精确」的目标即可，不需完美；从专家那里得到数据；随着迹象增多准备重新修改假设；同项目小组共享良计；检验你的观点；勇于创新，寻找突破性观点。</div>
+    <div class="step"><strong>步骤 6 综合调查结果，并建构论证</strong>——<strong>金字塔结构</strong>用「情况—复杂性—解决方法」；或用<strong>选择方案树形图</strong>。</div>
+    <div class="step"><strong>步骤 7 讲述来龙去脉</strong>——准备故事图解：画出所持论点的完整结构，以每张图表上方的讯息文字串连成合乎逻辑又具说服力的故事。</div>
+  </div>
+  <div class="sec-title">问题的背景情况 6 项（第 38 页）</div>
+  <table><tr><th>序号</th><th>项目</th><th>原文要点</th></tr>
+    <tr><td>1</td><td>决策者</td><td>哪些是你的听众？</td></tr>
+    <tr><td>2</td><td>影响决策者的主要因素</td><td>哪些是他们比较关心的问题？如何解决互相冲突的问题？</td></tr>
+    <tr><td>3</td><td>解决问题的时间</td><td>多快需要找出解答？</td></tr>
+    <tr><td>4</td><td>成功的标准</td><td>决策者如何判断是否成功？他/她所关心的是什么？</td></tr>
+    <tr><td>5</td><td>主要衡量标准</td><td>哪些是衡量成功的主要变数？</td></tr>
+    <tr><td>6</td><td>所需的准确度</td><td>需要何种准确度？</td></tr>
+  </table>
+  <div class="sec-title">贯穿案例 · 公共图书馆</div>
+  <div class="card"><div class="card-title">陈述问题的实例（第 37 页）</div>
+    <p>四个陈述：①「公共图书馆面临着大家抱怨它不能提供信息服务的问题」；②「图书馆是否应努力改善对会员的服务？」；③「能否采取不同的图书馆管理方法以改善对会员的服务？」；④「图书馆有哪些改善会员服务的可能？是通过延长时间，更好地选择书刊，还是在现有的预算内改善编辑目录使借阅更加容易？」</p>
+    <p>四个评价标签：<strong>事实的陈述 / 无可争议 / 太空泛 / 具体，可行动的</strong>。</p></div>
+  <div class="card"><div class="card-title">背景情况实例（第 39 页）</div>
+    <p><strong>决策者：</strong>图书馆馆长、理事会、市长。<strong>影响因素：</strong>馆长 12 个月后需由市长续聘并由理事会批准、已任职 7 年；市长将在 9 个月后重新选举，面临需增加赋税但服务不足的压力。<strong>时间：</strong>必须在 6 个月内改善，故须在 2 月内解决问题。<strong>成功标准：</strong>改革同图书馆使命一致、6 个月内可实施、6 个月内成果可衡量、工作人员是主要实施者须支持改革。<strong>主要衡量标准：</strong>不超出预算、客户满意度调查结果改善、发给市长/报纸或馆长的表扬信。<strong>所需准确度：</strong>对所需变革种类的强有力指导比细节精确度更重要，但不能超出预算。</p></div>
+  <div class="card"><div class="card-title">步骤 4 工作计划实例（第 49 页）</div>
+    <table><tr><th>问题</th><th>假设</th><th>分析工作</th><th>来源</th><th>职责/时间</th></tr>
+      <tr><td>为什么业绩下降？</td><td>新图书馆大楼重新安排了图书馆藏书的位置</td><td>搬家前后平面图例；分析使用情况、进出馆模式、走动距离、所用路途；分析顾客抱怨的根本原因</td><td>图书馆平面图、蓝图；发行量记录·进出馆人次；抱怨图书馆记录·图书馆的步行路程·重点客户群</td><td>张三 8/31；李四 9/6；王二 9/2</td></tr>
+    </table>
+    <p style="margin-bottom:0"><strong>工作计划最佳做法（第 50 页）：</strong>提早（不要等数据搜集完毕才开始）、经常（随分析修改补充）、具体（具体分析、寻找具体来源）、综合（同小组成员一起检测、尝试其他假设）、里程碑（有序工作，用 80/20 方法按时交付）。</p></div>
+  <div class="card"><div class="card-title">步骤 6 论证实例（第 66 页）</div>
+    <p><strong>情况：</strong>尽管图书馆在社区里的地位不错，但越来越多的人抱怨不能从图书馆得到所需的资料。<strong>复杂性：</strong>新楼同旧楼截然不同；放书的架子是固定的，不像旧楼可移动；新楼占用了资金，后两年没有改造资金。<strong>解决方法：</strong>将常用资料（旅游用书，神秘、推理方面书籍）放在图书馆前端；开始普遍宣导计划告诉使用者新馆平面布置；将今后 6 个月买新书的资金转用于购置各处的标志及使用指南。</p></div>
+  <div class="card"><div class="card-title">工作计划与关键分析的原文提示</div><ul class="styled">
+    <li>逻辑树末梢以问句形式结束；推论式逻辑树与以假设为主的逻辑树、问题图是三种类型（第 44 页）。</li>
+    <li>「切勿低估协作与团队合作对解决问题的价值」（第 46 页）。</li>
+    <li>「将你的各种分析综合起来成为精简的故事，具有极大的价值意义」（第 69 页）。</li>
+  </ul></div></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">霍尔三维结构与切克兰德方法论有何异同？</div><div class="qa-a"><strong>相同：</strong>均为系统工程方法论，都是问题导向，具有相应的逻辑过程即注重程序及阶段。<strong>不同三点：</strong>①领域——霍尔主要以工程系统为研究对象，切克兰德更适合社会经济和经营管理等「软」系统；②核心——优化分析 vs 比较学习；③基本方法——更多关注定量分析 vs 强调定性或定性与定量的有机结合。<strong>背景：</strong>70 年代对象系统软化、因素难以量化，切克兰德方法论是对霍尔方法论的修正，核心不是最优化而是「调查、比较」或学习。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">霍尔三维结构的三维分别是什么？其小结与四个特点是什么？</div><div class="qa-a">时间维（工作阶段，七个阶段：规划、拟定方案、系统研制、生产、安装、运行、更新）；逻辑维（思维过程，七个步骤）；知识维（专业科学知识，如管理、法律、工程技术）。小结：强调明确目标、核心最优化、认为现实问题基本可归纳为结构良好的工程系统问题，用定量分析求最优解。四个特点：研究方法上的整体性（三维）、技术应用的综合性（知识维）、组织管理上的科学性（时间维和逻辑维）、系统工程工作的问题导向性（逻辑维）。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统分析的六要素、五个特点与必须环节是什么？</div><div class="qa-a"><strong>六要素：</strong>问题、目的及目标、方案、模型、评价、决策者。<strong>五特点：</strong>问题导向；以整体为目标；多方案模型分析和选「优」；定量与定性相结合；多次反复进行。<strong>必须环节：</strong>认识问题、综合方案、系统评价（第 17 页）；另外环境分析贯穿 SA 全过程、十分重要且必不可少；有些过程可以跳过。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统分析过程中方案状态如何演化？5W1H 用在哪一段？</div><div class="qa-a">每段结束后方案变化轨迹：<strong>可行方案 → 非劣方案 → 经排序的非劣方案（选择性方案）</strong>。5W1H（What/Why/Who/Where/When/How）是做好<strong>初步 SA</strong> 的基本线索；规范分析中一般需建立结构模型、数学模型或仿真模型。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">某锻造厂案例：真正的问题是什么？最终选了哪个方案，为什么？</div><div class="qa-a">机加工（9 道工序班产 120–190 根）和热处理（6 道工序 70–90 根）能力大大超过锻造（其余工序 30–45 根），前道锻造工序成为瓶颈，故真正问题是<strong>如何提高锻造设备能力</strong>，而非笼统地「改造设备」。目标为生产能力与年产值都提高 1 倍，约束为投资不超过 20 万元等四项。第 1 方案（新装平锻机）因投资超约束淘汰；其余三项打分评比，<strong>第 4 方案（增加一台空气锤）</strong>最可行——成本低、投产周期短、耗电量低，技术虽不先进但符合小企业目前要求。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">麦肯锡「七步成诗」是哪七步？逻辑树的作用是什么？</div><div class="qa-a"><strong>七步：</strong>①陈述问题；②分解问题（问题树）；③去掉所有非关键问题（漏斗法）；④制定详细的工作计划；⑤进行关键分析；⑥综合调查结果并建构论证；⑦讲述来龙去脉。<strong>逻辑树四点作用：</strong>把工作分成智力上可解决的几个部分（可区分轻重缓急、责任分派到人）；保证问题完整解决（没有重叠没有遗漏）；使小组共同了解框架；协助重点使用组织框架及理论。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「解决问题的高手是天生的」这一迷思如何被反驳？</div><div class="qa-a">原文「事实」：善于解决问题的能力通常是<strong>缜密而系统化思维的产物</strong>，任何一个有才之士都能获得这种能力；<strong>有序的思维工作方式并不会扼杀灵感及创造力，反而会助长灵感及创造力的产生</strong>。</div></div></div>
+<h2 class="tab-head">✏️ 练习题</h2>
+<div class="section"><div class="sec-title">一、简答与辨析</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>填空题：霍尔三维结构由 ______、______、______ 组成，由美国学者霍尔等人于 ______ 年提出。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>时间维、逻辑维、知识维；1969。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>列举霍尔时间维的七个阶段。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>规划阶段、拟定方案、系统研制、生产阶段、安装阶段、运行阶段、更新阶段。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>用表格写出霍尔与切克兰德方法论的三点不同。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>领域：工程系统 / 社会经济与经营管理等软系统；核心：优化分析 / 比较学习；基本方法：更多关注定量分析 / 定性或定性与定量有机结合。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出系统分析的六项要素与五个特点。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>要素：问题、目的及目标、方案、模型、评价、决策者。特点：问题导向；以整体为目标；多方案模型分析和选「优」；定量分析与定性分析相结合；多次反复进行。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>讲义第 18 页设问：「在管理应用 SA 过程中……哪些必不可少？」如何回答？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>依据第 17 页：<strong>认识问题、综合方案、系统评价是必须的环节</strong>；另据第 18 页，环境分析贯穿 SA 全过程、十分重要且必不可少，有些过程可以跳过。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>火电厂环境治理四方案中，哪一个最理想？列出关键数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>第 ④ 方案（改用外地优质煤）。煤尘与 SO₂ 排放量估算分别为 85.53 kg/h 和 129.7 kg/h，均小于标准量；还可节约燃料费 191.7 万元/年。对照：烟尘超标 4.84 倍、SO₂ 超标 10.84 倍；① 120 m 烟囱/22 万/不可行；② 电除尘器 99%/70 万；③ 换锅炉 200 万/年损失 11.76 万元。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>写出麦肯锡七步成诗的步骤名称，以及工作计划表的六列。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>七步：陈述问题、分解问题（问题树）、去掉所有非关键问题（漏斗法）、制定详细的工作计划、进行关键分析、综合调查结果并建构论证、讲述来龙去脉。六列：问题 / 假设 / 分析工作 / 来源 / 职责·时间安排 / 最终产品。</div></div>
+  <div class="sec-title">二、案例讨论题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">8</div><div>阿拉斯加原油运输：「如何将油田开采的原油向美国本土运输？」请列出四个方案及各自需要考虑的要素。</div></div><div class="pq-a"><span class="ans-tag">要点</span>方案 1 海路运油船运输（破冰：费用、安全）；方案 2 管道运输（起终点油库建设与十日储备、成熟管道输油技术、加热设施管理与燃料供给、原油低温流动性、地上管道建设费用）；方案 3 原油混合浓缩海水管道运输；方案 4 天然气转换为甲醇加到原油中再管道运输。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">9</div><div>公共图书馆陈述问题实例：四个问题陈述分别应如何评价？</div></div><div class="pq-a"><span class="ans-tag">要点</span>原文四个标签为「事实的陈述 / 无可争议 / 太空泛 / 具体，可行动的」，判断依据见第 35 页「清晰陈述问题的特点」。</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>两种方法论对比表</strong>（三点不同 + 一条共同前提）几乎必考；还要能说出「对象系统软化」这一提出背景与「对霍尔方法论的修正」这一性质。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>系统分析</strong>：六要素、四前提、基本过程三段、五个特点、5W1H、方案演化三状态、必须环节。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>三个案例的数据与结论</strong>：火电厂第 ④ 方案、锻造厂第 4 方案、阿拉斯加四方案。案例题常要求「指出真正的问题」和「说明约束条件」。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>七步成诗</strong>：七步名称、逻辑树四点作用、工作计划六列、金字塔结构（情况—复杂性—解决方法）、80/20。</div></div>
+  <div class="sec-title">易错点辨析</div>
+  <div class="alert alert-red"><strong>易错 1：</strong>把切克兰德的核心答成「最优化」——恰恰相反，是<strong>调查、比较 / 学习</strong>。<br><strong>易错 2：</strong>把系统分析、系统评价、系统仿真归到方法论层次——原文把它们归到<strong>技术层次</strong>。<br><strong>易错 3：</strong>把锻造厂「改造设备」当真正问题——真正问题是<strong>瓶颈工序（锻造设备能力）</strong>。</div></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">第五讲 系统结构化模型</h1>
+<div class="chapter-sub">模型化基础 · 邻接/可达/缩减矩阵 · ISM 实用方法 · ISM 规范方法</div>
+<h2 class="tab-head">📋 知识框架</h2>
+<div class="section"><div class="sec-title">本讲目录（讲义第 1 页）</div>
+  <div class="flow"><span>一 模型与模型化</span><i>→</i><span>二 系统结构化模型基础</span><i>→</i><span>三 解释结构模型 ISM</span><i>→</i><span>四 ISM 实用方法</span><i>→</i><span>五 ISM 规范方法</span></div>
+  <div class="sec-title">知识地图</div>
+  <div class="mindmap"><div class="mindmap-center">第五讲 · 系统结构化模型</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">模型与模型化</div><ul class="branch-body">
+        <li>模型定义、三个特征、本质</li><li>分类：仿真 / 数学 / 结构（最常用）</li>
+        <li>建模一般过程 8 步</li><li>结构模型＝定性表示要素及关联</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">结构的三种表达</div><ul class="branch-body">
+        <li>集合表达：S 与 Rb；二元关系、传递性、强连接</li>
+        <li>有向连接图：回路、环、树、关联树</li>
+        <li>矩阵表达：邻接矩阵 A、可达矩阵 M、缩减矩阵 M′</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">ISM 实用方法</div><ul class="branch-body">
+        <li>方格图 V / A / X 与递推关系</li><li>加入单位矩阵得可达矩阵</li>
+        <li>按每行「1」个数由少到多重排</li>
+        <li>分解最大单位矩阵、补回强连接要素、绘图</li>
+        <li>六步小结与优缺点</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">ISM 规范方法</div><ul class="branch-body">
+        <li>区域划分 ∏(S) → 块对角矩阵 M(P)</li>
+        <li>级位划分 ∏(P) → 区域块三角矩阵 M(L)</li>
+        <li>骨架矩阵 A′ = M″(L) − I</li>
+        <li>绘制多级递阶有向图 D(A′)</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="formula-box"><div class="formula-name">矩阵变换主线（第 73 页，本讲核心背诵点）</div>
+    <div class="formula-body">M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)</div>
+    <div class="formula-note">对应操作：区域划分 → 级位划分 → 强连接要素缩减 → 剔除超级二元关系 → 去掉自身关系 → 绘图。</div>
+  </div></div>
+<h2 class="tab-head">📖 核心概念</h2>
+<div class="section"><div class="sec-title">一、模型与模型化（第 2–6 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">模型</div><div class="def">对现实系统<em>抽象表达</em>的结果；应能反映（抽象或模仿）出系统某个方面的组成部分（要素）及其相互关系。</div></div>
+    <div class="concept-item"><div class="term">模型化</div><div class="def">构建系统模型的过程及方法，<em>兼顾到现（真）实性和易处理性</em>。</div></div>
+    <div class="concept-item"><div class="term">模型的三个特征</div><div class="def">①它是现实世界部分的抽象或模仿；②由那些与分析的问题有关的因素构成；③表明有关因素间的相互关系。</div></div>
+    <div class="concept-item"><div class="term">模型的本质</div><div class="def">利用模型与原型之间某方面的<em>相似关系</em>，在研究过程中用模型代替原型，通过对模型的研究得到关于原型的一些信息。</div></div>
+    <div class="concept-item"><div class="term">最常用的模型分类</div><div class="def"><em>仿真、数学、结构</em>。第 4 页图示另含类比、形象、符号、概念、图像、物理、图示、字句、描述、思维等散落词句。</div></div>
+    <div class="concept-item"><div class="term">建模一般过程（8 步）</div><div class="def">①明确建模目的和要求；②弄清系统或子系统中的主要因素及其相互关系；③选择模型方法；④确定模型结构；⑤估计模型参数；⑥模型试运行；⑦对模型进行实验研究；⑧对模型进行必要修正。</div></div>
+  </div>
+  <div class="sub-title">结构模型（第 7 页）</div>
+  <div class="alert alert-blue">结构模型是<strong>定性</strong>表示系统构成要素以及它们之间存在着的本质上相互依赖、相互制约和关联情况的模型；<strong>结构模型化</strong>即建立系统结构模型的过程。</div>
+  <div class="sec-title">二、ISM 技术（第 32–33 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">来源与定义</div><div class="def">ISM（原文括注 Interactive Structure Modeling）是<em>美国华费尔特教授于 1973 年</em>作为分析复杂的社会经济系统有关问题的一种方法而开发的。特点：把复杂系统分解为若干子系统（要素），利用人们的实践经验和知识以及计算机的帮助，最终将系统构造成一个<em>多级递阶的结构模型</em>。</div></div>
+    <div class="concept-item"><div class="term">作用与任务</div><div class="def">作用：主要描述系统构成元素之间的关联关系，<em>适用于一些宏观问题的定性分析</em>。任务：通过构造解析将复杂系统分解成条理分明、多级递阶的结构形式（结构图）。</div></div>
+    <div class="concept-item"><div class="term">基本思想</div><div class="def">通过各种创造性技术提取问题的构成要素，利用有向图、矩阵等工具和计算机技术，对要素及其相互关系等信息进行处理，最后用文字加以解释说明，明确问题的层次和整体结构，提高对问题的认识和理解程度。</div></div>
+    <div class="concept-item"><div class="term">核心</div><div class="def"><em>通过对可达矩阵的处理，建立系统问题的递阶结构模型</em>。</div></div>
+  </div>
+  <div class="sec-title">三、ISM 的优点与不足（第 76 页）</div>
+  <div class="compare-grid">
+    <div class="compare-card"><div class="compare-head g">优点</div><ul class="compare-body"><li>把模糊不清的思想、看法转化为直观的具有良好结构关系的模型</li><li>特别适用于变量众多、关系复杂而结构不明晰的系统分析</li><li>也可用于方案的排序</li></ul></div>
+    <div class="compare-card"><div class="compare-head r">缺点</div><ul class="compare-body"><li>级与级间不存在反馈回路</li><li>要素间逻辑关系在一定程度上依赖人们的经验</li><li>能够胜任协调人角色的人员目前尚不多见</li></ul></div>
+    <div class="compare-card"><div class="compare-head b">方法核心（第 74 页）</div><ul class="compare-body"><li>对系统要素间的关系（尤其是因果关系）进行层次化处理</li><li>最终形成具有多级递阶关系和解释功能的结构模型（图）</li></ul></div>
+  </div></div>
+<h2 class="tab-head">🔢 结构的表达与矩阵</h2>
+<div class="section"><div class="sec-title">一、集合表达（第 8–12 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">要素集合</div><div class="def">设系统由 n（<code class="inline">n≥2</code>）个要素组成，其集合为 S：<code class="inline">S = {S1, S2, …, Sn}</code>。</div></div>
+    <div class="concept-item"><div class="term">二元关系 R</div><div class="def">根据系统的性质和研究目的所约定的、存在于系统中两个要素 (Si, Sj) 之间的关系 Rij（简记 R），记作 <code class="inline">Si R Sj</code>。包括影响关系、因果关系、包含关系、隶属关系及各种可比较的关系（大小、先后、轻重、优劣等）。</div></div>
+    <div class="concept-item"><div class="term">★ 传递性</div><div class="def">若 <code class="inline">SiRSj、SjRSk</code>，则有 <code class="inline">SiRSk</code>。反映两个要素的<em>间接联系</em>，记作 <code class="inline">Rᵗ</code>（t 为传递次数）。</div></div>
+    <div class="concept-item"><div class="term">★ 强连接关系</div><div class="def">既有 <code class="inline">SiRSj</code>，又有 <code class="inline">SjRSi</code>；<em>具有强连接关系的各要素之间存在替换性</em>。</div></div>
+  </div>
+  <div class="formula-box"><div class="formula-name">二元关系集合 Rb（第 11 页）</div>
+    <div class="formula-body">Rb = { (Si, Sj) | Si、Sj ∈ S，SiRSj，i、j = 1,2,…,n }</div>
+    <div class="formula-note">★ 用系统的构成要素集合 S 和在 S 上确定的某种二元关系集合 Rb 来共同表示系统的某种基本结构。</div>
+  </div>
+  <div class="sub-title">例 1（第 12 页，完整题干与答案 · 本讲统一例题）</div>
+  <div class="card"><p>某系统由七个要素组成（S1…S7），其中 <strong>S2 影响 S1，S3 影响 S4，S4 影响 S5，S7 影响 S2，S4 和 S6 相互影响</strong>。请用要素集合 S 和二元关系集合 Rb 表示该系统的基本结构。</p>
+    <pre class="eq">S  = { S1, S2, S3, S4, S5, S6, S7 }
+Rb = { (S2,S1), (S3,S4), (S4,S5), (S7,S2), (S4,S6), (S6,S4) }</pre>
+    <p style="margin-bottom:0">该例在第 35 页、第 58 页被反复用作实用方法与规范方法的统一例题。</p></div>
+  <div class="sec-title">二、有向连接图法（第 17–20 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">有向连接图</div><div class="def">由节点和连接各节点的有向边组成的、用来表达系统结构的图形。</div></div>
+    <div class="concept-item"><div class="term">回路</div><div class="def">从某节点出发沿有向边、通过其它某些节点<em>各一次</em>，可回到该节点时形成回路。</div></div>
+    <div class="concept-item"><div class="term">环</div><div class="def">一个节点的有向边若<em>直接与该节点相连接</em>，则构成一个环。</div></div>
+    <div class="concept-item"><div class="term">树</div><div class="def">图中只有<em>一个源点</em>（只有有向边输出而无输入）或<em>一个汇点</em>（只有输入而无输出），且<em>没有回路和环</em>。</div></div>
+    <div class="concept-item"><div class="term">关联树</div><div class="def">节点上有<em>加权值 W</em>，边上有<em>关联值 r</em>。原文数值：W=0.3、W=0.7；r=0.4/0.6/0.5/0.5；W=0.3×0.4=0.12；W=0.3×0.6=0.18；W=0.7×0.5=0.35；W=0.7×0.5=0.35。</div></div>
+    <div class="concept-item"><div class="term">绘图规则（第 20 页）</div><div class="def"><em>节点数 = 要素个数；有向边数 = 二元关系数</em>。</div></div>
+  </div>
+  <div class="card"><div class="card-title">例 2（第 20 页，完整题干）</div>
+    <pre class="eq">S  = ( S1, S2, S3, S4, S5, S6 )
+Rb = { (S2,S3), (S3,S1), (S3,S2), (S3,S4), (S4,S5), (S4,S6), (S5,S1), (S6,S1) }</pre>
+    <p style="margin-bottom:0">要求：用有向连接图表达该系统结构（图形见讲义第 20 页）。</p></div>
+  <div class="sec-title">三、矩阵表达（第 21–31 页）</div>
+  <table><tr><th>矩阵</th><th>含义与规则</th></tr>
+    <tr><td><strong>邻接矩阵 A</strong></td><td>表示系统要素间<strong>基本二元关系或直接联系</strong>情况的方阵，描述图中各节点两两间邻接的关系。元素：aij = 1 表示 Si R Sj（有关系）；aij = 0 表示无关系。规则：①矩阵行（列）数 = 有向连接图的节点数；②<strong>行影响列</strong>；③矩阵中「1」的个数 = 有向边数。对应每节点的<strong>行</strong>中 1 的数量是<strong>离开</strong>该节点的有向边数；<strong>列</strong>中 1 的数量是<strong>进入</strong>该节点的有向边数。</td></tr>
+    <tr><td><strong>可达矩阵 M</strong></td><td>表示要素之间<strong>任意次传递性二元关系</strong>，或有向图上两节点之间通过<strong>任意长路径可以到达</strong>情况的方阵。两种求法：①根据有向图直接写出；②根据邻接矩阵计算。</td></tr>
+    <tr><td><strong>缩减可达矩阵 M′</strong></td><td>若可达矩阵中两个节点相应的<strong>行、列元素值分别完全相同</strong>，说明二者构成<strong>回路集</strong>，只选其中一个节点即可代表回路集中其他节点，从而简化可达矩阵，记作 M′。第 31 页示例中 M′ 的要素标号为 S1、S2、S3、S4、S5、S7（去掉了 S6）。</td></tr>
+    <tr><td><strong>骨架矩阵 A′</strong></td><td>M 的<strong>最小实现矩阵</strong>，即最小实现多级递阶结构矩阵，由 M(L) 缩约得到（见「规范方法」标签）。</td></tr>
+  </table>
+  <div class="formula-box"><div class="formula-name">可达矩阵的求法（第 26 页）</div>
+    <div class="formula-body">M = (A + I)^r
+A1 = (A + I)， A2 = (A + I)² = A1²， …， Ar−1 = (A + I)^(r−1)
+若 A1 ≠ A2 ≠ … ≠ Ar−1 = Ar  (r &lt; n−1)，则 Ar−1 = M 称为可达矩阵</div>
+    <div class="formula-note">布尔代数法则（第 28 页，原文完整）：1+1=1，1+0=0+1=1，1×1=1，1×0=0×1=0。第 29 页结论：M 反映元素间直接和间接关系，若 (A+I)ʳ 中某元素由 0 变为 1，表示对应节点需经 r 条路才能到达。</div>
+  </div>
+  
+  <div class="card"><div class="card-title">例 4（第 24 页，完整题干）</div>
+    <pre class="eq">S  = { S1, S2, S3, S4, S5, S6, S7 }
+Rb = { (S2,S1), (S3,S4), (S4,S5), (S4,S6), (S6,S4), (S7,S2) }</pre>
+    <p style="margin-bottom:0">要求：分别用邻接矩阵和有向连接图表达该系统结构。</p></div>
+  <div class="sub-title">课堂讨论素材</div>
+  <div class="card"><ul class="styled">
+    <li><strong>影响人口的问题（11 个，第 13 页）：</strong>①期望寿命；②医疗保健水平；③国民生育能力；④计划生育政策；⑥食物营养；⑤国民思想风俗；⑦环境污染程度；⑧国民收入；⑨国民素质；⑩出生率；⑪死亡率。（原文 ⑥ 排在 ⑤ 之前，编号照抄）</li>
+    <li><strong>一个孩子的学习问题（11 个，第 16 页）：</strong>1 成绩不好、2 老师常批评、3 上课不认真、4 平时作业不认真、5 学习环境差、6 太贪玩、7 父母常打牌、8 父母不管、9 朋友不好、10 给很多钱、11 缺乏自信。</li>
+    
+  </ul></div></div>
+<h2 class="tab-head">🛠 ISM 实用方法</h2>
+<div class="section"><div class="sec-title">一、判定二元关系，建立可达矩阵及缩减矩阵（第 34–36 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">V</div><div class="def">表示<em>行要素直接影响列要素</em>。</div></div>
+    <div class="concept-item"><div class="term">A</div><div class="def">表示<em>列要素直接影响行要素</em>。</div></div>
+    <div class="concept-item"><div class="term">X</div><div class="def">表示<em>行列要素互相影响</em>。</div></div>
+    <div class="concept-item"><div class="term">(A) / (V) / (X)</div><div class="def">加括号的标识符表示要素间的<em>递推二元关系</em>。</div></div>
+  </div>
+  <div class="steps">
+    <div class="step">写出基本二元关系（方格图）— 统一例题 Rb = (S2,S1), (S3,S4), (S4,S5), (S7,S2), (S4,S6), (S6,S4)</div>
+    <div class="step">补充递推二元关系</div>
+    <div class="step">根据方格图并<strong>加入单位矩阵</strong>，得到可达矩阵 M（第 36 页，7 阶，图片）</div>
+  </div>
+  <div class="sec-title">二、对 M′ 进行层次化处理（第 37 页，完整规则）</div>
+  <div class="card"><p>去除 M 中具有强连接关系的要素 <strong>S6</strong>，得到缩减矩阵 M′；在 M′ 中<strong>按每行「1」元素的多少，由少到多的顺序</strong>排列，调整 M′ 的行和列；并在 M′ 中<strong>从左上角到右下角，依次分解最大阶数的单位矩阵，并加注方框，每个方框表示一个层次</strong>。</p>
+    <p style="margin-bottom:0">原文标号：调整前 <code class="inline">1 2 3 4 5 7</code>；调整后 <code class="inline">1 5 2 4 7 3</code>。</p></div>
+  <div class="sec-title">三、绘制多级递阶有向图（第 38 页）</div>
+  <div class="card"><p>把所有要素按已有层次排列，然后按照 M′ 中<strong>两方框交汇处的「1」元素</strong>，画出表征不同层次要素间直接联系的有向弧，并<strong>补充 S6</strong>，形成多级递阶有向图。图上层次标号：第 1 级 / 第 2 级 / 第 3 级；要素标号 1 5 2 4 7 3，另有 1 / 5 / 2 / 4 / 6 / 7 3。</p></div>
+  <div class="sec-title">四、方法小结：ISM 实用化 6 步（第 74–75 页，重点背诵）</div>
+  <div class="steps">
+    <div class="step">找出影响系统问题的主要因素，通过<strong>方格图</strong>判断要素间的直接（相邻）影响关系。</div>
+    <div class="step">考虑因果等关系的<strong>传递性</strong>，建立反映诸要素间关系的<strong>可达矩阵</strong>（该类矩阵属反映逻辑关系的<strong>布尔矩阵</strong>）。</div>
+    <div class="step">考虑要素间可能存在的<strong>强连接（相互影响）</strong>关系，仅保留其中的<strong>代表要素</strong>，形成可达矩阵的<strong>缩减矩阵</strong>。</div>
+    <div class="step">缩减矩阵的层次化处理：①按每行「1」的个数<strong>少与多、从前到后</strong>重排矩阵，此矩阵应为<strong>严格的下三角矩阵</strong>；②从<strong>左上到右下依次找出最大单位矩阵</strong>，逐步形成不同层次的要素集合。</div>
+    <div class="step">作出多级递阶有向图：①按每个最大单位子矩阵框定的要素分层次分布；②将第 3 步被缩减掉的要素随其代表要素<strong>同级补入</strong>并标明相互作用关系；③用<strong>从下到上</strong>的有向弧显示逐级要素间关系；④<strong>补充必要的越级关系</strong>。</div>
+    <div class="step">经直接转换，建立<strong>解释结构模型</strong>。</div>
+  </div>
+  <div class="sec-title">五、实用化方法实例 · 影响部门执行力因素分析（第 50–56 页）</div>
+  <div class="card"><div class="card-title">10 个要素与方格图 V/A/X 标记（第 50 页，按原文行序照抄）</div>
+    </div>
+  <div class="card"><div class="card-title">多级递阶有向图（第 54 页）与解释结构模型（第 55 页）</div>
+    <div class="layer"><div class="layer-tag">第 1 层</div><div class="layer-body">4 工作计划 · 10 配合协调 · 8 有效控制</div></div>
+    <div class="layer"><div class="layer-tag l2">第 2 层</div><div class="layer-body">3 组织文化 · 6 成员素质</div></div>
+    <div class="layer"><div class="layer-tag l3">第 3 层</div><div class="layer-body">2 结构及流程 · 7 激励与约束</div></div>
+    <div class="layer"><div class="layer-tag l4">第 4 层</div><div class="layer-body">1 组织定位 · 5 领导能力 · 9 制度规范</div></div>
+    <p style="margin-bottom:0">原文第 54 页层级排列为 <code class="inline">4 10 8 / 3 6 / 2 7 / 1 5 9</code>。</p></div>
+  <div class="alert alert-green"><strong>结论（第 56 页原文）：</strong>一个组织执行力的提高，从长期性和根本上来说，取决于<strong>战略定位（1）、制度与规范的建设能力（9）和领导者的素质、修养及能力（5）</strong>；从短期性和直接性来说，与<strong>工作计划（4）、有效控制（8）和组织成员间的相互配合与协调能力（10）</strong>等要素直接相关，而<strong>组织文化与成员素质（责任心）</strong>则直接影响以上三个要素。据此提出：根据组织战略定位，加强组织文化建设，提高组织成员素质（责任心），优化工作流程，加强工作制度建设，全面提高本部门执行力。</div>
+  <div class="alert alert-gold">另一实例（第 39 页）：以「共产党员应尽的义务」为例演示建模分析过程，8 条概括标签为：讲学习、讲一流、讲奉献、讲组织、讲团结、讲原则、讲群众、讲道德。</div></div>
+<h2 class="tab-head">📐 ISM 规范方法</h2>
+<div class="section"><div class="sec-title">总纲（第 57 页）</div>
+  <div class="alert alert-blue">建立反映系统问题要素间层次关系的递阶结构模型，可在可达矩阵 M 的基础上进行，一般要经过<strong>区域划分、级位划分、骨架矩阵提取和多级递阶有向图绘制</strong>等四个阶段。</div>
+  <div class="card"><div class="card-title">统一例题（第 58 页，完整题干与数据）</div>
+    <p>某系统由七个要素（S1，S2，…，S7）组成。经过两两判断认为：S2 影响 S1，S3 影响 S4，S4 影响 S5，S7 影响 S2，S4 和 S6 相互影响。</p>
+    <pre class="eq">S  = {S1，S2，S3，S4，S5，S6，S7}
+Rb = {(S2，S1), (S3，S4), (S4，S5)，(S7，S2), (S4，S6), (S6，S4)}</pre></div>
+  <div class="sec-title">（1）区域划分 ∏(S)（第 59–64 页）</div>
+  <p>定义：将系统的构成要素集合 S 分割成关于给定二元关系 R 的<strong>相互独立的区域</strong>的过程。首先以可达矩阵 M 为基础，划分与要素 Si 相关联的系统要素的类型，并找出在整个系统中有明显特征的要素。</p>
+  <table><tr><th>集合</th><th>定义</th><th>定义式</th><th>看法</th></tr>
+    <tr><td>可达集 R(Si)</td><td>由 Si <strong>可到达</strong>的诸要素构成的集合</td><td>R(Si) = { Sj | Sj∈S, mij = 1, j=1..n }</td><td><strong>看行</strong>，可以达到哪些点</td></tr>
+    <tr><td>先行集 A(Si)</td><td><strong>可到达 Si</strong> 的诸要素构成的集合</td><td>A(Si) = { Sj | Sj∈S, mji = 1, j=1..n }</td><td><strong>看列</strong>，可以被谁到达</td></tr>
+    <tr><td>共同集 C(Si)</td><td>Si 在可达集和先行集的共同部分，即交集</td><td>C(Si) = { Sj | Sj∈S, mij = 1, mji = 1 }</td><td>交集</td></tr>
+    <tr><td>起始集 B(S)</td><td>只影响（到达）其他要素而不受其他要素影响的要素集合；在有向图中<strong>只有箭线流出、无箭线流入，是系统的输入要素</strong></td><td>B(S) = { Si | Si∈S, C(Si) = B(Si) }<span class="badge badge-gold">原式照抄</span></td><td>原文给出 B(S) = {S3，S7}</td></tr>
+  </table>
+  <div class="sub-title">判定规则（第 62 页，重点）</div>
+  <div class="card"><ul class="styled">
+    <li>在 B(S) 中任取两个要素 bu、bv：若 <code class="inline">R(bu) ∩ R(bv) ≠ ψ</code>（ψ 为空集），则 bu、bv 及 R(bu)、R(bv) 中的要素<strong>属同一区域</strong>；若对所有 u、v 均不为空集，则<strong>区域不可分</strong>。</li>
+    <li>若 <code class="inline">R(bu) ∩ R(bv) = ψ</code>，则它们<strong>不属同一区域</strong>，系统要素集合 S <strong>至少可划分为两个相对独立的区域</strong>。</li>
+    <li>用终止集 E(S) 判断时，只需判定 <code class="inline">A(eu) ∩ A(ev)</code> 是否为空集。</li>
+    <li>结果记法 <code class="inline">∏(S) = P1, P2, …, Pm</code>；<strong>区域划分后的可达矩阵为块对角矩阵 M(P)</strong>。</li>
+  </ul></div>
+  <div class="formula-box"><div class="formula-name">原题计算结果（第 64 页，完整原文）</div>
+    <div class="formula-body">B(S) = {S3，S7}
+R(S3) ∩ R(S7) = {S3，S4，S5，S6} ∩ {S1，S2，S7} = ψ
+∴ S3 及 S4，S5，S6，S7 与 S1，S2 分属两个相对独立的区域
+∏(S) = P1，P2 = {S3，S4，S5，S6} ∩ {S1，S2，S7}</div>
+    <div class="formula-note">实际含义为 P1、P2 两个区域。M(P) 标号顺序为 3 4 5 6 1 2 7（子系统 I = P1，子系统 II = P2，O 为零块）。</div>
+  </div>
+  <div class="sec-title">（2）级位划分 ∏(P)（第 65–68 页）</div>
+  <div class="card"><p><strong>定义：</strong>区域内的级位划分即确定某区域内各要素所处<strong>层次地位</strong>的过程，<strong>这是建立多级递阶结构模型的关键工作</strong>。设 P 是区域划分得到的某区域要素集合，用 L1…Ll 表示<strong>从高到低</strong>的各级要素集合，则 <code class="inline">∏(P) = L1, L2, …, Ll</code>；<strong>某系统要素集合的最高级要素即该系统的终止集要素</strong>。</p>
+    <p><strong>基本做法：</strong>找出最高级要素后去掉，再求剩余要素集合（部分图）的最高级要素，依次类推，直到确定出最低一级 Ll。</p></div>
+  <div class="formula-box"><div class="formula-name">级位划分公式（第 66 页）</div>
+    <div class="formula-body">令 L0 = ψ（最高级要素集合为 L1，没有零级要素）
+L1 = { Si | Si∈P−L0，C0(Si) = R0(Si) }
+L2 = { Si | Si∈P−L0−L1，C1(Si) = R1(Si) }
+Lk = { Si | Si∈P−L0−L1−…−Lk−1，Ck−1(Si) = Rk−1(Si) }   (*)</div>
+    <div class="formula-note">(*) 中 Ck−1(Si)、Rk−1(Si) 由集合 P−L0−…−Lk−1 中的要素形成的<strong>子矩阵</strong>求得。判定规则：<strong>C(Si) = R(Si)</strong> 的要素即当前最高级要素。<strong>级位划分后可达矩阵变为区域块三角矩阵 M(L)</strong>。</div>
+  </div>
+  <div class="card"><div class="card-title">原题级位划分结果（第 67–68 页）</div>
+    <p>P1 = {S3,S4,S5,S6} 三轮迭代：L1 = {S5} → L2 = {S4，S6} → L3 = {S3}。</p>
+    <pre class="eq">∏(P1) = L1，L2，L3 = {S5}，{S4，S6}，{S3}
+∏(P)  = L1，L2，L3 = {S1}，{S2}，{S7}     （对 P2 = {S1，S2，S7}）</pre>
+    <p style="margin-bottom:0">M(L) 标号顺序：5 4 6 3 1 2 7。</p></div>
+  <div class="sec-title">（3）提取骨架矩阵 A′（第 69–71 页，三步）</div>
+  <div class="steps">
+    <div class="step"><strong>检查各层次中的强连接要素，建立缩减矩阵 M′(L)</strong>：对原例 M(L) 中的强连接要素集合 <strong>{S4，S6}</strong> 作缩减处理（<strong>把 S4 作为代表要素，去掉 S6</strong>），标号 5 4 3 1 2 7。</div>
+    <div class="step"><strong>去掉已具有邻接二元关系的要素间的超级二元关系，得 M″(L)</strong>：原文推理——M′(L) 中已有第二级要素 (S4，S2) 到第一级要素 (S5，S1) 和第三级要素 (S3，S7) 到第二级要素的邻接二元关系，即 <strong>S4RS5、S2RS1 和 S3RS4、S7RS2</strong>，故可去掉第三级到第一级的超级二元关系 <strong>「S3R²S5」和「S7R²S1」</strong>，即将 M′(L) 中 <strong>3→5 和 7→1 的「1」改为「0」</strong>。</div>
+    <div class="step"><strong>去掉自身到达的二元关系，即减去单位矩阵</strong>：将 M″(L) 主对角线上的「1」全变为「0」，得到具有最小二元关系个数的骨架矩阵 <code class="inline">A′ = M″(L) − I</code>。</div>
+  </div>
+  <div class="sec-title">（4）绘制多级递阶有向图 D(A′)（第 72–73 页）</div>
+  <div class="steps">
+    <div class="step">分区域<strong>从上到下</strong>逐级排列系统构成要素。</div>
+    <div class="step">同级加入被删除的与某要素（如 S4）有强连接关系的要素（如 S6），及表征它们相互关系的有向弧。</div>
+    <div class="step">按 A′ 所示的邻接二元关系，用<strong>级间有向弧</strong>连接成有向图 D(A′)。</div>
+  </div>
+  <div class="card"><div class="card-title">递阶结构模型结果（第 73 页，完整分级）</div>
+    <div class="layer"><div class="layer-tag">第 1 级</div><div class="layer-body">S1、S5</div></div>
+    <div class="layer"><div class="layer-tag l2">第 2 级</div><div class="layer-body">S2、S4、S6</div></div>
+    <div class="layer"><div class="layer-tag l3">第 3 级</div><div class="layer-body">S7、S3</div></div>
+    <p style="margin-bottom:0"><strong>总流程：</strong><code class="inline">M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)</code></p></div></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">邻接矩阵、可达矩阵、缩减可达矩阵、骨架矩阵有什么区别？</div><div class="qa-a">邻接矩阵 A：表示要素间<strong>基本二元关系或直接联系</strong>，行影响列，1 的个数等于有向边数。可达矩阵 M：表示<strong>任意次传递性二元关系</strong>（任意长路径可到达），含直接与间接关系，由 M=(A+I)ʳ 求得。缩减可达矩阵 M′：可达矩阵中行列元素值分别完全相同的两个节点构成回路集，只保留一个代表节点后得到的简化矩阵。骨架矩阵 A′：M 的<strong>最小实现多级递阶结构矩阵</strong>，由 M(L) 经强连接缩减、剔除超级二元关系、减单位矩阵三步得到。四者都是布尔矩阵。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 实用化方法的六步是什么？</div><div class="qa-a">①方格图判断直接影响关系，找出主要因素；②考虑传递性建立可达矩阵（布尔矩阵）；③考虑强连接关系，仅保留代表要素形成缩减矩阵；④层次化处理（按每行 1 的个数由少到多重排成严格下三角矩阵；从左上到右下依次找出最大单位矩阵）；⑤作多级递阶有向图（按层次分布、同级补入被缩减要素、从下到上有向弧、补充必要越级关系）；⑥经直接转换建立解释结构模型。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 规范方法的四个阶段各做什么？矩阵如何变化？</div><div class="qa-a">①<strong>区域划分</strong>：用可达集 R(Si)（看行）、先行集 A(Si)（看列）、共同集 C(Si) 与起始集 B(S) 判断区域是否可分，得 ∏(S)，可达矩阵变为<strong>块对角矩阵 M(P)</strong>。②<strong>级位划分</strong>：反复用 C(Si)=R(Si) 找出当前最高级要素并去掉，得 ∏(P)，矩阵变为<strong>区域块三角矩阵 M(L)</strong>。③<strong>提取骨架矩阵</strong>：强连接要素缩减 → 去掉超级二元关系 → 减单位矩阵，得 A′=M″(L)−I。④<strong>绘制多级递阶有向图 D(A′)</strong>。主线：M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">统一例题的最终分级结果是什么？区域划分结论如何得到？</div><div class="qa-a">区域划分：B(S)={S3，S7}，R(S3)∩R(S7)={S3，S4，S5，S6}∩{S1，S2，S7}=ψ（空集），故分属两个相对独立区域。级位划分：∏(P1)={S5}，{S4，S6}，{S3}；∏(P)={S1}，{S2}，{S7}。最终递阶结构：<strong>第 1 级 S1、S5；第 2 级 S2、S4、S6；第 3 级 S7、S3</strong>。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">V、A、X 与加括号的 (V)(A)(X) 分别代表什么？</div><div class="qa-a">V：行要素直接影响列要素；A：列要素直接影响行要素；X：行列要素互相影响；加括号的标识符表示要素间的<strong>递推二元关系</strong>。注意此处的 A 是方格图符号，不要与邻接矩阵 A、先行集 A(Si)、骨架矩阵 A′ 混淆。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 有哪些优点和不足？</div><div class="qa-a"><strong>优点：</strong>可把模糊不清的思想、看法转化为直观的具有良好结构关系的模型；特别适用于变量众多、关系复杂而结构不明晰的系统分析；也可用于方案排序。<strong>缺点：</strong>级与级间不存在反馈回路；要素间逻辑关系在一定程度上依赖人们的经验；能够胜任协调人角色的人员目前尚不多见。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「影响部门执行力」案例的结论是什么？</div><div class="qa-a">长期性、根本性取决于战略定位（1）、制度与规范的建设能力（9）、领导者的素质修养及能力（5）；短期性、直接性与工作计划（4）、有效控制（8）、组织成员间相互配合与协调能力（10）直接相关；组织文化与成员素质（责任心）直接影响以上三个要素。据此提出：根据组织战略定位，加强组织文化建设，提高成员素质（责任心），优化工作流程，加强工作制度建设，全面提高本部门执行力。层级排列为 4 10 8 / 3 6 / 2 7 / 1 5 9。</div></div></div>
+<h2 class="tab-head">✏️ 练习题</h2>
+<div class="section"><div class="sec-title">一、课堂例题（讲义给出完整答案）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>【例 1】某系统由七个要素组成，S2 影响 S1，S3 影响 S4，S4 影响 S5，S7 影响 S2，S4 和 S6 相互影响。请用 S 和 Rb 表示基本结构。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>S = { S1, S2, S3, S4, S5, S6, S7 }；Rb = { (S2,S1), (S3,S4), (S4,S5), (S7,S2), (S4,S6), (S6,S4) }。（第 12 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>【例 2】按 S = (S1…S6)、Rb = {(S2,S3),(S3,S1),(S3,S2),(S3,S4),(S4,S5),(S4,S6),(S5,S1),(S6,S1)} 画有向连接图，节点数与有向边数各为多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>节点数 = 要素个数 = 6；有向边数 = 二元关系数 = 8。（第 20 页；图形见原 PDF）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出可达矩阵的求法与布尔代数法则。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M = (A+I)ʳ；令 A1=(A+I)，A2=(A+I)²=A1²，…；若 A1≠A2≠…≠Ar−1=Ar（r&lt;n−1），则 Ar−1=M。布尔法则：1+1=1，1+0=0+1=1，1×1=1，1×0=0×1=0。（第 26、28 页）</div></div>
+  <div class="sec-title">二、简答与辨析</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出 R(Si)、A(Si)、C(Si) 的定义，并说明「看行」还是「看列」。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>R(Si)={Sj|Sj∈S, mij=1}，由 Si 可到达的要素，<strong>看行</strong>；A(Si)={Sj|Sj∈S, mji=1}，可到达 Si 的要素，<strong>看列</strong>；C(Si)={Sj|mij=1 且 mji=1}，二者交集。（第 59 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>区域划分的判定规则是什么？级位划分的判定规则是什么？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>区域划分：在起始集 B(S) 中任取 bu、bv，R(bu)∩R(bv)≠ψ 则属同一区域；若等于 ψ 则至少可划分为两个相对独立区域（用终止集则判 A(eu)∩A(ev)）。级位划分：满足 <strong>C(Si)=R(Si)</strong> 的要素为当前最高级要素，去掉后重复直至最低一级。（第 62、65–66 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>提取骨架矩阵的三步是什么？写出 A′ 的表达式。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①检查各层次强连接要素，建立缩减矩阵 M′(L)（本例去掉 S6、以 S4 为代表）；②去掉已具有邻接二元关系的要素间的超级二元关系得 M″(L)（本例把 3→5 和 7→1 的 1 改为 0）；③减去单位矩阵去掉自身到达关系，A′ = M″(L) − I。（第 69–71 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>默写矩阵变换主线 M → … → D(A′)。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)；对应区域划分 → 级位划分 → 强连接要素缩减 → 剔除超级关系 → 去掉自身关系 → 绘图。（第 73 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">8</div><div>填空题：回路是 ______；环是 ______；树是 ______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>从某节点出发沿有向边通过其它某些节点各一次可回到该节点形成的闭合路径；一个节点的有向边直接与该节点相连接构成的环；图中只有一个源点或一个汇点、且没有回路和环。</div></div>
+  <div class="sec-title">三、讨论/作业题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">9</div><div>第 74 页：「各小组可结合自己所提出的系统分析问题，来理解和掌握 ISM 实用化方法与规范性方法的过程。」</div></div><div class="pq-a"><span class="ans-tag">要点</span>可按「第 1–6 步方法小结」完成本组的方格图、可达矩阵、缩减矩阵、层次化与递阶图；参考第 9 单元「ISM 课堂讨论」的六个分组题与建模约定。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">10</div><div>用「影响人口的问题」11 个要素或「一个孩子的学习问题」11 个要素写出 S 与 Rb。</div></div><div class="pq-a"><span class="ans-tag">要点</span>要素清单见「结构的表达与矩阵」标签；</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>四个矩阵的定义与区别</strong>（A / M / M′ / A′）+ 布尔代数法则 + M=(A+I)ʳ 的收敛判定。这是计算题的地基。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>规范方法四阶段</strong>：三个集合 + 起始集/终止集、两条判定规则、级位划分公式、骨架矩阵三步、绘图三步、矩阵变换主线，必须能连贯复述。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>统一例题</strong>（七个要素）贯穿全讲：S、Rb、B(S)={S3,S7}、∏(P1)、∏(P)、最终三级分层，务必记牢数字。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>实用方法六步</strong>与 V/A/X 方格图；部门执行力案例的层级与结论是典型的「给出递阶图写解释」题型。</div></div>
+  <div class="sec-title">易混点辨析</div>
+  <table><tr><th>易混</th><th>辨析</th></tr>
+    <tr><td>传递性 vs 强连接</td><td>传递性＝间接联系（SiRSj、SjRSk ⇒ SiRSk），记 Rᵗ；强连接＝互相影响，要素之间存在<strong>替换性</strong>。</td></tr>
+    <tr><td>回路 vs 环</td><td>回路经其它节点各一次回到该节点；环是有向边直接连回本节点。</td></tr>
+    <tr><td>可达集 vs 先行集</td><td>可达集看<strong>行</strong>（mij=1）；先行集看<strong>列</strong>（mji=1）。</td></tr>
+    <tr><td>起始集 vs 终止集</td><td>起始集只影响别人、是输入要素；终止集要素即最高级要素。</td></tr>
+    <tr><td>M(P) vs M(L)</td><td>区域划分后为<strong>块对角</strong>矩阵；级位划分后为<strong>区域块三角</strong>矩阵。</td></tr>
+    <tr><td>实用方法 vs 规范方法</td><td>方格图 + V/A/X + 每行 1 的个数排序 + 最大单位矩阵 vs 区域划分 → 级位划分 → 骨架矩阵 → 绘图。</td></tr>
+    <tr><td>符号 A 的多义</td><td>方格图的 A（列影响行）、邻接矩阵 A、先行集 A(Si)、骨架矩阵 A′ 是四个不同概念。</td></tr>
+  </table></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">第六讲 系统动力学模型</h1>
+<div class="chapter-sub">系统仿真 · SD 结构模型化原理 · 因果关系图与流图 · DYNAMO 仿真分析</div>
+<h2 class="tab-head">📋 知识框架</h2>
+<div class="section"><div class="sec-title">本讲知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">第六讲 · 系统动力学模型</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、系统仿真及 SD 概述</div><ul class="branch-body">
+        <li>系统仿真概念与实质（三条）</li><li>仿真的作用（四条）</li>
+        <li>连续系统仿真 / 离散（事件）系统仿真</li>
+        <li>特殊有效方法：系统动力学、蒙特卡洛</li>
+        <li>Forrester 与 SD 发展脉络、彼得·圣吉</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、SD 结构模型化原理</div><ul class="branch-body">
+        <li>四个基本要素：状态、信息、决策、行动</li>
+        <li>两个基本变量：L 水准变量、R 速率变量</li>
+        <li>一个基本思想：反馈控制</li>
+        <li>因果关系图：因果箭 → 因果链 → 因果反馈回路</li>
+        <li>流图七类符号与绘制程序四条原则</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、DYNAMO 仿真分析</div><ul class="branch-body">
+        <li>五类方程：L / R / A / C / N</li>
+        <li>一阶正反馈：简单人口问题</li>
+        <li>一阶负反馈：简单库存控制</li>
+        <li>二阶负反馈：库存系统扩展</li>
+        <li>测试函数：Step / Ramp / Pulse / Sin / Noise 等</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">与前序讲的联系</div><ul class="branch-body">
+        <li>第 9 页 SD 工作程序复用系统分析程序图</li>
+        <li>第 10 页回忆 ISM 实用化方法原理图</li>
+        <li>社会经济系统五特点中的多重反馈、时滞在此落地</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="alert alert-blue">第 9 页 SD 工作程序：<strong>认识问题 → 界定系统 → 要素及其因果关系分析 → 建立结构模型（流图）→ 建立量化分析模型（DYNAMO 方程）→ 仿真分析 → 比较与评价 / 政策分析 → 优化或决策</strong>，仍按「初步 SA / 规范分析 / 综合分析」三段组织，带 Y/N 反馈。第 10 页并列给出「ISM 实用化方法原理图」供对照。</div></div>
+<h2 class="tab-head">📖 核心概念</h2>
+<div class="section"><div class="sec-title">一、系统仿真（第 2–4 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">系统仿真（概念）</div><div class="def">根据系统分析的目的，在分析系统各要素性质及其相互关系的基础上，建立能描述系统结构或行为过程的、且具有一定逻辑关系或数量关系的<em>仿真模型</em>，据此进行试验或定量分析，以获得正确决策所需的各种信息。</div></div>
+    <div class="concept-item"><div class="term">实质 (1)</div><div class="def">它是一种对系统问题<em>求数值解的计算技术</em>。尤其当系统无法通过建立数学模型求解时，仿真技术能有效处理。</div></div>
+    <div class="concept-item"><div class="term">实质 (2)</div><div class="def">仿真是一种<em>人为的试验手段</em>。与现实系统实验的差别在于：仿真实验不依据实际环境，而是作为实际系统映像的系统模型以及相应的「人造」环境下进行。<em>这是仿真的主要功能</em>。</div></div>
+    <div class="concept-item"><div class="term">实质 (3)</div><div class="def">仿真可以比较真实地描述系统的<em>运行、演变及其发展过程</em>。</div></div>
+  </div>
+  <div class="card"><div class="card-title">系统仿真的四条作用（第 4 页）</div><ol class="styled">
+    <li>仿真的过程也是实验的过程，还是系统地收集和积累信息的过程；对一些复杂的随机问题，应用仿真技术常常是提供所需信息的唯一令人满意的方法。</li>
+    <li>对一些难以建立物理模型和数学模型的对象系统，可通过仿真模型顺利解决预测、分析和评价等系统问题。</li>
+    <li>通过系统仿真，可以把一个复杂系统分解成若干子系统以便于分析。</li>
+    <li>通过系统仿真，能启发新的思想或产生新的策略，还能暴露出原系统中隐藏着的一些问题，以便及时解决。</li>
+  </ol></div>
+  <div class="sec-title">二、仿真方法分类（第 5–6 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">基本方法</div><div class="def">建立系统的<em>结构模型和量化分析模型</em>，并将其转换（或作为）适合在计算机上编程的<em>仿真模型</em>，然后对模型进行仿真实验。</div></div>
+    <div class="concept-item"><div class="term">两大类</div><div class="def">由于<em>连续系统</em>和<em>离散（事件）系统</em>的数学模型有很大差别，系统仿真方法基本分为<strong>连续系统仿真方法</strong>与<strong>离散系统仿真方法</strong>。</div></div>
+    <div class="concept-item"><div class="term">特殊而有效的方法</div><div class="def">在两类基本方法基础上，还有用于系统（特别是社会经济和管理系统）仿真的特殊有效方法，如<em>系统动力学方法、蒙特卡洛方法</em>等。</div></div>
+    <div class="concept-item"><div class="term">系统动力学方法</div><div class="def">通过建立系统动力学模型（<em>流图</em>等）、利用 <em>DYNAMO 仿真语言</em>在计算机上实现对真实系统的仿真实验，从而研究系统<em>结构、功能和行为之间的动态关系</em>。</div></div>
+  </div>
+  <div class="sec-title">三、SD 的发展、研究对象与结构特点（第 7–8 页）</div>
+  <div class="card"><div class="card-title">由来与发展（原文年表）</div>
+    <pre class="eq">System Dynamics, SD / J.W. Forrester (MIT)
+Industrial Dynamics (ID), 1959
+Principles of Systems, 1968
+Urban Dynamics (UD), 1969
+World Dynamics (WD), 1971
+SD, 1972</pre>
+    <p style="margin-bottom:0">［美］彼得·圣吉（Peter M. Senge）《第五项修炼——学习型组织的艺术与实务》，上海三联书店，1998。原文简介：1970 年从斯坦福大学获工学学士后进入 MIT 攻读管理硕士，被 Forrester 教授的 SD 整体动态搭配的管理新理念吸引；1978 年获博士学位后，一直与 MIT 工作伙伴及企业界人士一道，致力于将 SD 与组织学习、创造原理、认知科学等融合，发展出「学习型组织」这一组织蓝图。</p></div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">研究对象</div><div class="def"><em>社会系统</em>。</div></div>
+    <div class="concept-item"><div class="term">① 抉择性</div><div class="def">具有<em>决策环节</em>（人、信息）。</div></div>
+    <div class="concept-item"><div class="term">② 自律性</div><div class="def">具有<em>反馈环节</em>。</div></div>
+    <div class="concept-item"><div class="term">③ 非线性</div><div class="def">具有<em>延迟环节</em>。</div></div>
+  </div>
+  <div class="alert alert-green"><strong>核心判断（第 8 页）：</strong>SD 将社会系统当作<strong>非线性（多重）信息反馈系统</strong>来研究。这与第三讲「社会经济系统具有多重反馈、反直观性、时滞效应、不适合直接试验」直接呼应。</div></div>
+<h2 class="tab-head">🔁 SD 结构模型化原理</h2>
+<div class="section"><div class="sec-title">一、基本原理（第 11 页）</div>
+  <div class="compare-grid">
+    <div class="compare-card"><div class="compare-head b">四个基本要素</div><ul class="compare-body"><li>状态</li><li>信息</li><li>决策</li><li>行动</li></ul></div>
+    <div class="compare-card"><div class="compare-head g">两个基本变量</div><ul class="compare-body"><li>水准变量 L（Level）</li><li>速率变量 R（Rate）</li></ul></div>
+    <div class="compare-card"><div class="compare-head r">一个基本思想</div><ul class="compare-body"><li>反馈控制</li></ul></div>
+  </div>
+  <div class="alert alert-blue">原图示链路：速率变量（决策/行动，Rate）→ 流 → 水准变量（Level，系统状态）→ 信息 → 回到决策。<strong>信息是反馈的载体，决策把信息转化为行动，行动改变状态。</strong></div>
+  <div class="sec-title">二、因果关系图（第 12–15 页）</div>
+  <div class="flow"><span>因果箭</span><i>→</i><span>因果链</span><i>→</i><span>因果（反馈）回路</span></div>
+  <div class="card"><div class="card-title">原文给出的四个回路示例（图示文字）</div>
+    <table><tr><th>示例</th><th>要素与符号</th></tr>
+      <tr><td>银行利息（第 12 页）</td><td>银行货币、利息（元/年）、利率；标注 + 与 (+) 正反馈回路</td></tr>
+      <tr><td>库存控制（第 13 页）</td><td>库存量、期望库存、库存差额、订货量；标注 + / − 与 (−) 负反馈回路</td></tr>
+      <tr><td>人口（第 14 页）</td><td>人口总量、出生人口、死亡人口、（平均）出生率；含 (+) 与 (−) 回路</td></tr>
+      <tr><td>组织（第 15 页）</td><td>组织绩效、组织改善、组织缺陷；标注 − / + 与 (−) 回路</td></tr>
+    </table>
+    </div>
+  <div class="sec-title">三、流图符号（第 16–17 页，七类）</div>
+  <table><tr><th>序号</th><th>符号</th><th>说明</th></tr>
+    <tr><td>①</td><td>流</td><td>实物流 / 信息流（R1 标注）</td></tr>
+    <tr><td>②</td><td>速率变量</td><td>R1</td></tr>
+    <tr><td>③</td><td>水准变量</td><td>L1</td></tr>
+    <tr><td>④</td><td>辅助变量</td><td>A1（图示含 ( ) 与 。 符号）</td></tr>
+    <tr><td>⑤</td><td>参数（量）</td><td>常量、初值</td></tr>
+    <tr><td>⑥</td><td>源与洞</td><td>流的起点与终点</td></tr>
+    <tr><td>⑦</td><td>信息的取出</td><td>L1、A1 处的小圆点标记</td></tr>
+  </table>
+  <div class="card"><div class="card-title">流图举例（第 18 页，原文标注）</div>
+    </div>
+  <div class="sec-title">四、流图绘制程序和方法（第 19 页，四条，重点）</div>
+  <div class="steps">
+    <div class="step">明确问题及其构成要素。</div>
+    <div class="step">绘制要素间相互作用关系的<strong>因果关系图</strong>。<strong>注意一定要形成回路</strong>。</div>
+    <div class="step">确定变量类型（L 变量、R 变量和 A 变量）。将要素转化为变量，是<strong>建模的关键一步</strong>。具体原则：<br>a. 水准（L）变量是<strong>积累变量，可定义在任何时点</strong>；而速率（R）变量只在一个时段才有意义。<br>b. 决策者最为关注和需要输出的要素一般被处理成 <strong>L 变量</strong>。<br>c. 在反馈控制回路中，<strong>两个 L 变量或两个 R 变量不能直接相连</strong>。<br>d. 为降低系统的阶次，应<strong>尽可能减少回路中 L 变量的个数</strong>；故实际系统描述中辅助（A）变量在数量上一般较多。</div>
+    <div class="step">形成子结构及流图。</div>
+  </div></div>
+<h2 class="tab-head">🧮 DYNAMO 仿真分析</h2>
+<div class="section"><div class="sec-title">一、基本 DYNAMO 方程（第 20 页，五类）</div>
+  <table><tr><th>类型</th><th>代号</th><th>原式</th></tr>
+    <tr><td>水准方程（L 方程）</td><td>L</td><td><code class="inline">L1·K = L1·J + DT*(RI·JK − RO·JK)</code></td></tr>
+    <tr><td>速率方程（R 方程）</td><td>R</td><td><code class="inline">R1·KL = f ( L1·K, A1·K, … )</code></td></tr>
+    <tr><td>辅助方程（A 方程）</td><td>A</td><td><code class="inline">A1·K = g ( L1·K, A2·K, R1·JK, … )</code></td></tr>
+    <tr><td>常量方程（C 方程）</td><td>C</td><td><code class="inline">C1 = 数值</code></td></tr>
+    <tr><td>赋初值方程（N 方程）</td><td>N</td><td><code class="inline">L1 = 数值</code>，或「L1 = L10，L10 = 数值」</td></tr>
+  </table>
+  <div class="alert alert-blue">时标说明：J 为前一时刻、K 为当前时刻、L 为下一时刻；JK 为 J→K 时段，KL 为 K→L 时段；DT 为仿真步长。</div>
+  <div class="sec-title">二、一阶正反馈回路 · 简单人口问题（第 21 页）</div>
+  <div class="card"><div class="card-title">原文方程组与输出数据</div>
+    <pre class="eq">L   P•K = P•J + DT*PR•JK
+N   P = 100
+R   PR•KL = C1*P•K
+C   C1 = 0.02        （人口年自然增长率 0.02）
+
+P   PR   0   100   2    1   102   2.04   2   104.04   2.0808   ┆</pre>
+    <p style="margin-bottom:0">一阶正反馈（简单人口问题）系统输出特性曲线：人口随时间呈增长（原图示）。</p></div>
+  <div class="sec-title">三、一级负反馈回路 · 简单库存控制（第 22 页）</div>
+  <div class="card"><div class="card-title">原文方程组与输出数据</div>
+    <pre class="eq">L   I•K = I•J + DT*R1•JK
+N   I = 1000
+R   R1•KL = D•K/Z
+A   D•K = Y − I•K
+C   Z = 5          （订货调整时间）
+C   Y = 6000       （期望库存）
+
+I    D     R1
+0   1000   5000   1000
+1   2000   4000   800
+2   2800   3200   640
+┆   ┆     ┆      ┆</pre>
+    <p style="margin-bottom:0">一阶负反馈（简单库存控制）系统输出特性曲线：库存量逐步趋向期望库存 6000（原图示）。</p></div>
+  <div class="sec-title">四、简单库存控制系统的扩展（第 23–24 页，二阶负反馈）</div>
+  <div class="card"><div class="card-title">新增要素与方程组</div>
+    <p>新增：途中存货量 G、入库量 R2、订货量 R1、库存差额 D、期望库存 Y(6000)、Z(5)、W(10)（交货延迟）；原文图示含两个 (−) 负反馈回路。</p>
+    <pre class="eq">L   G•K = G•J + DT*(R1•KL − R2•JK)
+L   I•K = I•J + DT*R2•JK
+R   R1•KL = D/Z
+R   R2•JK = G•K / W
+A   D = Y − I•K
+C   Y = 6000
+C   W = 10, Z = 5
+C   I = 1000
+C   G = 10000</pre>
+    <p style="margin-bottom:0">二阶负反馈系统输出特性曲线（第 24 页图示，标注 6000 与 1000 两条参考线）。</p></div>
+  <div class="sec-title">五、测试函数与其他扩展（第 25 页）</div>
+  <div class="card"><div class="card-title">原文图示出现的函数与要素</div>
+    <div class="flow"><span>Step</span><span>Ramp</span><span>Pulse</span><span>Sin</span><span>Noise</span><span>DELAY</span><span>MAX</span><span>SMOOTH</span></div>
+    <p>要素：正常销售（发货）率、订货率、库存量、交（到）货率、销售（发货）率、库存差额、期望库存、平均销售（发货）率；图示标注 T2、T3 等时间点。</p></div></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统仿真的实质与作用分别是什么？</div><div class="qa-a"><strong>实质三条：</strong>①对系统问题求数值解的计算技术，尤其当无法通过建立数学模型求解时能有效处理；②人为的试验手段，不依据实际环境，而在作为实际系统映像的系统模型及相应「人造」环境下进行（这是仿真的主要功能）；③可以比较真实地描述系统的运行、演变及发展过程。<strong>作用四条：</strong>仿真过程也是实验与系统收集积累信息的过程（复杂随机问题常是唯一令人满意的信息提供方法）；可对难以建立物理/数学模型的对象系统解决预测、分析、评价问题；可把复杂系统分解成若干子系统；能启发新思想或新策略、暴露隐藏问题。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">SD 结构模型化原理的「四二三一」指什么？</div><div class="qa-a"><strong>四个基本要素：</strong>状态、信息、决策、行动；<strong>两个基本变量：</strong>水准变量 L（Level）、速率变量 R（Rate）；<strong>一个基本思想：</strong>反馈控制。（另：研究对象是社会系统，结构特点为抉择性—决策环节、自律性—反馈环节、非线性—延迟环节；SD 把社会系统当作非线性（多重）信息反馈系统来研究。）</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">绘制流图时确定变量类型要遵守哪四条原则？</div><div class="qa-a">a. 水准（L）变量是积累变量，可定义在任何时点；速率（R）变量只在一个时段才有意义。b. 决策者最为关注和需要输出的要素一般处理成 L 变量。c. 反馈控制回路中，两个 L 变量或两个 R 变量不能直接相连。d. 为降低系统阶次，应尽可能减少回路中 L 变量个数，因此辅助（A）变量在数量上一般较多。此外绘图程序要求「明确问题及构成要素 → 绘制因果关系图（<strong>一定要形成回路</strong>）→ 确定变量类型 → 形成子结构及流图」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">写出五类基本 DYNAMO 方程及其形式。</div><div class="qa-a">L 水准方程：L1·K = L1·J + DT*(RI·JK − RO·JK)；R 速率方程：R1·KL = f(L1·K, A1·K, …)；A 辅助方程：A1·K = g(L1·K, A2·K, R1·JK, …)；C 常量方程：C1 = 数值；N 赋初值方程：L1 = 数值，或「L1 = L10，L10 = 数值」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">一阶正反馈（人口）与一阶负反馈（库存）在方程与行为上有何区别？</div><div class="qa-a"><strong>正反馈人口：</strong>N P=100、C C1=0.02、R PR·KL=C1*P·K、L P·K=P·J+DT*PR·JK；增长率与当前人口成正比，输出数据 100 → 102 → 104.04 持续增长，PR 2 → 2.04 → 2.0808。<strong>负反馈库存：</strong>N I=1000、C Y=6000、C Z=5、A D·K=Y−I·K、R R1·KL=D·K/Z、L I·K=I·J+DT*R1·JK；订货量取决于「期望库存与实际的差额」，输出 1000 → 2000 → 2800，差额 5000 → 4000 → 3200、订货 1000 → 800 → 640，逐步趋向目标。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">从一阶库存模型扩展到二阶模型，新增了哪些变量与方程？</div><div class="qa-a">新增途中存货量 G（水准变量）、入库量 R2（速率变量）、交货延迟参数 W=10，初值 C G=10000。方程：L G·K=G·J+DT*(R1·KL−R2·JK)；L I·K=I·J+DT*R2·JK；R R1·KL=D/Z；R R2·JK=G·K/W；A D=Y−I·K；C Y=6000；C W=10, Z=5；C I=1000；C G=10000。系统由一阶变为<strong>二阶负反馈</strong>。</div></div></div>
+<h2 class="tab-head">✏️ 练习题</h2>
+<div class="section"><div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>填空：SD 的四个基本要素是 ______、______、______、______；两个基本变量是 ______ 和 ______；一个基本思想是 ______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>状态、信息、决策、行动；水准变量 L（Level）、速率变量 R（Rate）；反馈控制。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>列举社会系统的三个结构特点及其对应的环节。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>抉择性—具有决策环节（人、信息）；自律性—具有反馈环节；非线性—具有延迟环节。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出五类 DYNAMO 方程的代号与一个例子。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L：L1·K=L1·J+DT*(RI·JK−RO·JK)；R：R1·KL=f(L1·K,A1·K,…)；A：A1·K=g(L1·K,A2·K,R1·JK,…)；C：C1=数值；N：L1=数值。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>默写简单人口问题（一阶正反馈）的完整方程组与前几步输出数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L P·K=P·J+DT*PR·JK；N P=100；R PR·KL=C1*P·K；C C1=0.02。输出：0 时刻 P=100、PR=2；1 时刻 P=102、PR=2.04；2 时刻 P=104.04、PR=2.0808。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>默写简单库存控制（一阶负反馈）的完整方程组与前三步数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L I·K=I·J+DT*R1·JK；N I=1000；R R1·KL=D·K/Z；A D·K=Y−I·K；C Z=5；C Y=6000。数据：0 时刻 I=1000、D=5000、R1=1000；1 时刻 I=2000、D=4000、R1=800；2 时刻 I=2800、D=3200、R1=640。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>流图有哪七类符号？流图绘制程序分哪四步？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>七类：①流（实物流/信息流）、②速率变量、③水准变量、④辅助变量、⑤参数（量）（常量/初值）、⑥源与洞、⑦信息的取出。四步：明确问题及其构成要素；绘制因果关系图（一定要形成回路）；确定变量类型（L/R/A，遵守 a–d 四原则）；形成子结构及流图。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>系统仿真方法分哪两大类？社会经济/管理系统仿真还有哪些特殊有效的方法？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>连续系统仿真方法与离散（事件）系统仿真方法；特殊有效方法如系统动力学方法、蒙特卡洛方法等。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">8</div><div>第 25 页出现了哪些测试函数？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>Step、Ramp、Pulse、Sin、Noise，以及 DELAY、MAX、SMOOTH。（原文为图示文字）</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>「四二三一」</strong>：四个基本要素、两个基本变量、三个结构特点、一个基本思想；再加「非线性（多重）信息反馈系统」这一核心判断。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>流图绘制四原则 a–d</strong>，尤其「两个 L 或两个 R 不能直接相连」「尽可能减少 L 变量个数」是判断题常客。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>五类 DYNAMO 方程</strong>要能默写，并能把人口、库存两个例子中的方程对号入座。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>正反馈 vs 负反馈行为差异</strong>：正反馈持续增长（人口 100→102→104.04），负反馈趋向目标（库存 1000→2000→2800，差额递减）。</div></div>
+  <div class="sec-title">易混点辨析</div>
+  <table><tr><th>易混</th><th>辨析</th></tr>
+    <tr><td>L 变量 vs R 变量</td><td>L 是积累变量、可定义在任何时点；R 只在一个时段才有意义。决策者最关注/需输出的要素一般设为 L。</td></tr>
+    <tr><td>因果关系图 vs 流图</td><td>因果图只表达因果箭/链/回路；流图要区分 L/R/A 变量、参数、源与洞、信息取出等七类符号，是可编程仿真的结构模型。</td></tr>
+    <tr><td>一阶 vs 二阶负反馈</td><td>一阶只有一个水准变量 I；二阶扩展增加途中存货量 G 与入库速率 R2、延迟 W，形成两个负反馈回路。</td></tr>
+    <tr><td>连续 vs 离散仿真</td><td>因两类系统数学模型差别大而划分；系统动力学属于在此基础上的特殊有效方法，不等于连续仿真本身。</td></tr>
+  </table></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">案例研讨 · 曼哈顿计划</h1>
+<div class="chapter-sub">并行策略 · 集中决策与分散执行 · 系统集成 · 系统伦理</div>
+<h2 class="tab-head">📋 案例概览</h2>
+<div class="section"><div class="sec-title">一句话定位</div>
+  <div class="lead">曼哈顿计划既是系统工程<strong>「并行策略 + 集中决策、分散执行、科学自主」</strong>的成功典范，也是最具争议的复杂系统案例——它提醒我们：系统工程本身不决定系统建设的目标。</div>
+  <div class="sec-title">案例结构</div>
+  <div class="mindmap"><div class="mindmap-center">曼哈顿计划 · 系统工程解读</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">背景与启动</div><ul class="branch-body">
+        <li>1938 核裂变发现、1939 爱因斯坦致信罗斯福</li>
+        <li>1941.10.9 批准启动，由陆军主导</li>
+        <li>1942.6 项目启动，1945.7 首次核试验，历时约三年</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">规模与布局</div><ul class="branch-body">
+        <li>13 万余人、近 20 亿美元（≈2024 年 302 亿美元）</li>
+        <li>超九成经费用于建厂与生产可裂变物质</li>
+        <li>橡树岭 / 汉福德 / 洛斯阿拉莫斯三地分工</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">方法论启示</div><ul class="branch-body">
+        <li>不可预见的不确定性 → 多方案并行</li>
+        <li>集中决策、分散执行、科学自主</li>
+        <li>知识集成需要物理集中</li>
+        <li>识别系统「重心」：核材料生产而非炸弹设计</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">反思</div><ul class="branch-body">
+        <li>科学家与管理者、工业合作方的协同</li>
+        <li>系统伦理与负责任创新</li>
+        <li>「正确完成任务」vs「完成正确的任务」</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="sec-title">复习抓手</div>
+  <div class="card"><ul class="styled">
+    <li>能把每个关键数字与它支撑的系统工程结论对应起来（不要只背数字）。</li>
+    <li>能解释「为什么由军方而非科学界主导」与「为什么采用并行策略」。</li>
+    <li>能用霍尔 / 切克兰德 / 系统分析的术语复述案例，但注意这些术语是<strong>复习时的对照</strong>，案例原文并未点名引用。</li>
+    
+  </ul></div></div>
+<h2 class="tab-head">📅 时间线与关键事实</h2>
+<div class="section"><div class="sec-title">时间线</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">1938 – 1939</div><div class="tl-body">德国科学家奥托·哈恩与弗里茨·斯特拉斯曼发现核裂变现象；1939 年德国在原子分裂实验领域取得突破，从理论层面证明制造新型核武器具备可行性。大量逃离纳粹德国的科学家移居美国并担忧德国抢先。</div></div>
+    <div class="tl-item"><div class="tl-date">1939</div><div class="tl-body">爱因斯坦在匈牙利物理学家利奥·西拉德劝说下签署致罗斯福总统信件，警示风险并建议启动核研究；罗斯福批准初步研究计划，但进展缓慢。</div></div>
+    <div class="tl-item"><div class="tl-date">1941 年 10 月 9 日</div><div class="tl-body">罗斯福批准启动原子弹开发项目；决定由<strong>陆军主导</strong>，原因是军方拥有大型建设项目管理的成熟经验。</div></div>
+    <div class="tl-item"><div class="tl-date">1942 年 6 月 / 9 月 / 11 月</div><div class="tl-body">6 月项目启动；9 月格罗夫斯被任命为曼哈顿计划主管（刚完成五角大楼建设工程）；11 月格罗夫斯主持决定性会议，确定铀浓缩技术路线，决策<strong>并行推进</strong>气体扩散法、反应堆法、气态扩散法与电磁分离法，直接启动全面规模化建设，跳过中间试验厂。</div></div>
+    <div class="tl-item"><div class="tl-date">1942 年春 / 1944 年 3 月</div><div class="tl-body">奥本海默 1942 年春受邀赴芝加哥大学参与讨论，被任命为「金属计划」理论部主任，经康普顿等推荐任新原子弹实验室主任；1944 年 3 月确定转向内爆式设计。</div></div>
+    <div class="tl-item"><div class="tl-date">1945 年 7 月 16 日 / 8 月</div><div class="tl-body">人类首次核试验「三位一体」在新墨西哥州阿拉莫戈多附近实施，引爆一颗钚弹；同年 8 月两颗原子弹投送至广岛与长崎。1945 年 7 月完成首次核试验，距 1942 年 6 月启动<strong>历时约三年</strong>。</div></div>
+  </div>
+  <div class="sec-title">规模与投入（第 2–3 页）</div>
+  <table><tr><th>项目</th><th>数据</th></tr>
+    <tr><td>人员</td><td>总计雇佣 <strong>13 万余人</strong>；截至 1945 年洛斯阿拉莫斯有 2000 余名文职研究人员、3000 余名军事人员，科学家超 1000 名</td></tr>
+    <tr><td>经费</td><td>总花费接近 <strong>20 亿美元</strong>，折合 2024 年币值约 <strong>302 亿美元</strong>；<strong>超过九成</strong>用于建设工厂与生产可裂变物质，不到一成用于武器研发与生产</td></tr>
+    <tr><td>地点</td><td>分散于美国境内 <strong>10 余处</strong>；橡树岭（田纳西，铀浓缩与钚生产）、汉福德（华盛顿，钚生产反应堆与化学分离厂）、洛斯阿拉莫斯（新墨西哥，理论设计与总装）</td></tr>
+    <tr><td>资源占用</td><td>橡树岭核工厂一度消耗美国全国 <strong>10%</strong> 的电力供应；建成总面积达 <strong>20 万平方米</strong>的工厂</td></tr>
+    <tr><td>技术路线</td><td>铀-235 与钚-239 <strong>两条路线并行</strong>且最终均成功（铀弹「小男孩」用铀-235，钚弹「胖子」用钚-239）；铀-235 分离同步推进电磁分离法、气体扩散法、离心机分离法和热扩散法</td></tr>
+    <tr><td>合作契约</td><td>杜邦公司仅要求结算实际成本并收取 <strong>一美元</strong>报酬，承诺战后退出核武器相关业务、将专利移交美国政府</td></tr>
+  </table>
+  <div class="card"><div class="card-title">人物与选址细节</div><p>格罗夫斯（军方负责人）、奥本海默（科学核心）、费米、泰勒、玻尔、贝特、劳伦斯、杜邦公司。洛斯阿拉莫斯距最近城镇约 48 千米；奥本海默最初估计仅需 6 名物理学家和 100 余名工程技术人员。汉福德因充足水源电力、远离人口密集区，由橡树岭迁来，综合考量安全、资源、运输。</p></div></div>
+<h2 class="tab-head">🔍 系统工程解读</h2>
+<div class="section"><div class="sec-title">一、为什么由军方而非科学界主导（第 2 页）</div>
+  <div class="alert alert-blue">项目涉及<strong>数十万人员、数十亿美元投资、分布于多个地点</strong>，核心是<strong>组织协调与管理能力</strong>而非科研能力。军方拥有大型建设项目管理的成熟经验。</div>
+  <div class="sec-title">二、「不可预见的不确定性」与并行策略（第 6–7、11–12 页）</div>
+  <div class="card"><p>1942 年无人能确认：铀-235 分离能否工业规模实现、钚反应堆能否稳定运行、「枪式」与「内爆式」哪条路径成功。做法是<strong>同时开展多个可行方案，待信息足够再筛选</strong>；且管理者无需「二选一」，可组合方案、纳入新方案。</p>
+    <p style="margin-bottom:0">具体表现：铀-235 与钚-239 两条材料路线并行；四种铀浓缩方法同步推进；跳过中间试验厂直接进入全面工程建设。</p></div>
+  <div class="sec-title">三、组织管理体系三关键词（第 7–8、13 页）</div>
+  <div class="compare-grid">
+    <div class="compare-card"><div class="compare-head b">集中决策</div><div class="compare-body">军方主导重大路线与资源决策，1942 年 11 月一次会议确定并行技术路线。</div></div>
+    <div class="compare-card"><div class="compare-head g">分散执行</div><div class="compare-body">橡树岭、汉福德、洛斯阿拉莫斯三地分工，10 余处地点并行建设。</div></div>
+    <div class="compare-card"><div class="compare-head r">科学自主</div><div class="compare-body">加州大学任洛斯阿拉莫斯名义管理单位以保内部自由讨论；军方仅负责建设、后勤与安保。</div></div>
+  </div>
+  <div class="alert alert-green">形成「<strong>军事管理提供基础保障、科学自治保障创新活力</strong>」「<strong>外部封闭、内部开放</strong>」的模式。</div>
+  <div class="sec-title">四、知识集成与物理集中（第 8–9 页）</div>
+  <div class="card"><p>因不同实验室中子截面测量数值差异显著、条块分割，奥本海默认为须将研究团队集中一处随时校正。启示：<strong>当系统复杂性主要来源于知识集成时，物理层面的集中布局比分散布局更为有效</strong>。</p></div>
+  <div class="sec-title">五、识别系统「重心」（第 2、10–13 页）</div>
+  <div class="card"><p>超九成经费投向工厂与可裂变物质生产，说明<strong>最大挑战不是炸弹设计而是足量核材料生产</strong>；系统集成与规模化生产是最大重心。系统工程师需要识别系统的「重心」——这与第一讲泡茶问题识别「唯一可节约的资源是时间」是同一种能力。</p></div>
+  <div class="sec-title">六、选址的系统性（第 10 页）</div>
+  <div class="card"><p>汉福德因充足水源电力、远离人口密集区，由橡树岭迁来，综合考量<strong>安全、资源、运输</strong>；橡树岭消耗全国 10% 电力，也说明能源供给被纳入系统边界。</p></div>
+  <div class="sec-title">七、科学家与管理者协同（第 13–14 页）</div>
+  <div class="card"><p>科学家明确「<strong>什么是可能实现的</strong>」，管理者推进「<strong>什么是落地可行的</strong>」；工业合作方不仅是执行者，更是<strong>共同设计者</strong>。</p></div></div>
+<h2 class="tab-head">⚖️ 伦理反思</h2>
+<div class="section"><div class="sec-title">双刃剑：系统伦理与负责任创新（第 14–15 页）</div>
+  <div class="alert alert-red"><strong>核心命题：</strong>系统工程本身<strong>不决定系统建设目标</strong>；追求「<strong>正确完成任务</strong>」不能忽视「<strong>完成正确的任务</strong>」。</div>
+  <div class="card"><div class="card-title">原文强调的三层反思</div><ul class="styled">
+    <li>强调「<strong>系统伦理</strong>」与「<strong>负责任创新</strong>」。</li>
+    <li>复杂系统决策涉及<strong>科学家、军方、政治家、普通民众</strong>的多方价值冲突。</li>
+    <li>曼哈顿计划既是成功典范又最具争议——作为系统工程专业的学习者，应当如何看待这一问题（原文第 14 页设问）。</li>
+  </ul></div>
+  <div class="card"><div class="card-title">与其他单元的联系</div>
+    <p>①第三讲「系统中的人是最重要的要素，强调以人为中心」；②第三讲「整体最优化要处理眼前与长远关系」，并给出前苏联开荒、我国过量采伐的反面案例；③第四讲切克兰德软系统方法论强调「比较学习」而非最优化，适用于价值冲突难以量化的情境；④第九单元港珠澳大桥讨论中的「权衡（Trade-off）」与「可行且满意」。</p></div></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">曼哈顿计划为什么选择军方而非科学界主导？</div><div class="qa-a">项目涉及数十万人员、数十亿美元投资、分布于多个地点，核心是<strong>组织协调与管理能力</strong>而非科研能力；军方拥有大型建设项目管理的成熟经验，罗斯福因此决定由陆军主导。格罗夫斯刚完成五角大楼建设工程即被任命为主管。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">什么是「不可预见的不确定性」？曼哈顿计划如何应对？</div><div class="qa-a"><strong>是什么：</strong>1942 年无人能确认铀-235 分离能否工业规模实现、钚反应堆能否稳定运行、枪式与内爆式哪条路径成功。<strong>怎么做：</strong>同时开展多个可行方案，待信息足够再筛选；管理者无需二选一，可组合方案、纳入新方案。具体为铀-235 与钚-239 两条路线并行，四种铀浓缩方法同步推进，并跳过中间试验厂直接进入全面工程建设。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「超九成经费用于建厂与生产可裂变物质」说明了什么系统工程道理？</div><div class="qa-a">说明最大挑战不是炸弹设计，而是<strong>足量核材料的生产</strong>；系统集成与规模化生产才是系统重心。系统工程师必须识别系统的「重心」，把资源投向真正的瓶颈，而不是最容易看见的环节。可与第一讲泡茶问题「唯一可节约的资源是时间」对照。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「集中决策、分散执行、科学自主」具体如何落地？</div><div class="qa-a">集中决策：军方主导重大路线与资源决策（1942 年 11 月会议一次确定并行技术路线）；分散执行：橡树岭、汉福德、洛斯阿拉莫斯三地分工，10 余处地点并行建设；科学自主：加州大学任洛斯阿拉莫斯名义管理单位以保内部自由讨论，军方仅负责建设、后勤与安保。由此形成「军事管理提供基础保障、科学自治保障创新活力」「外部封闭、内部开放」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么奥本海默坚持把研究团队集中到一处？</div><div class="qa-a">不同实验室的中子截面测量数值差异显著、条块分割，需要把团队集中一处随时校正。启示：<strong>当系统复杂性主要来源于知识集成时，物理层面的集中布局比分散布局更为有效</strong>。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">曼哈顿计划带来的系统伦理反思是什么？</div><div class="qa-a">系统工程本身不决定系统建设目标；追求「正确完成任务」不能忽视「完成正确的任务」；强调「系统伦理」与「负责任创新」；复杂系统决策涉及科学家、军方、政治家、普通民众的多方价值冲突。</div></div></div>
+<h2 class="tab-head">✏️ 讨论题</h2>
+<div class="section"><div class="sec-title">（一）讨论问题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>如果曼哈顿计划没有采取并行策略，而是集中资源仅推进一种铀浓缩方法，结果会如何？</div></div><div class="pq-a"><span class="ans-tag">要点</span>第 6–7、11–12 页：1942 年三条技术不确定性均无法预判；并行策略的作用是待信息足够再筛选、可组合方案、可纳入新方案；1942 年 11 月跳过中间试验厂直接全面建设。另可引用「铀-235 与钚-239 两条路线最终均成功」。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>曼哈顿计划中「军方管理提供保障、科学自治保证创新」的模式，对当代大型科研项目的组织有何启示？</div></div><div class="pq-a"><span class="ans-tag">要点</span>第 7–8、13–14 页：三关键词、加州大学名义管理单位、「外部封闭、内部开放」、科学家明确「什么是可能实现的」/管理者推进「什么是落地可行的」、工业合作方是共同设计者。</div></div>
+  <div class="sec-title">（二）延伸思考</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>当代人工智能大模型研发能否借鉴曼哈顿计划的并行策略？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照「不可预见的不确定性」的适用条件：当技术路线结果不可预判、且资源允许同时试错时，并行策略更有价值。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>选取一个你所熟悉的现代复杂系统（例如芯片制造、新药研发等），分析其当前面临的不确定性类型，以及应当采用何种系统工程策略。</div></div><div class="pq-a"><span class="ans-tag">要点</span>建议按「不确定性类型 → 并行/集中/知识集成/识别重心」四步组织。</div></div>
+  <div class="sec-title">补充设问（原文正文中的提问）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>为何选择军方而非科学界主导该项目？（第 2 页）</div></div><div class="pq-a"><span class="ans-tag">要点</span>规模：数十万人员、数十亿美元、多地点；核心是组织协调与管理能力；军方有大型建设项目管理经验。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>作为系统工程专业的学习者，我们应当如何看待这一问题（既是成功典范又最具争议）？（第 14 页）</div></div><div class="pq-a"><span class="ans-tag">要点</span>「正确完成任务」vs「完成正确的任务」、系统伦理、负责任创新、多方价值冲突。</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">必须记住的数字</div>
+  <div class="card"><ul class="styled">
+    <li>13 万余人；近 20 亿美元 ≈ 2024 年 302 亿美元；<strong>超九成</strong>经费用于建厂与生产可裂变物质。</li>
+    <li>1941.10.9 批准、1942.6 启动、1945.7.16 首次核试验，约三年；1942.9 格罗夫斯、1942.11 并行路线会议。</li>
+    <li>10 余处地点；橡树岭耗全国 10% 电力、20 万平方米工厂；洛斯阿拉莫斯距最近城镇约 48 千米。</li>
+    <li>杜邦「一美元报酬」；铀弹「小男孩」/ 钚弹「胖子」。</li>
+  </ul></div>
+  <div class="sec-title">八个方法论要点</div>
+  <div class="steps">
+    <div class="step">军方主导的理由：组织协调与管理能力</div>
+    <div class="step">不可预见的不确定性与并行策略</div>
+    <div class="step">集中决策、分散执行、科学自主</div>
+    <div class="step">知识集成需要物理集中</div>
+    <div class="step">识别系统重心：核材料生产</div>
+    <div class="step">选址的系统性：安全、资源、运输</div>
+    <div class="step">科学家与管理者、工业合作方协同</div>
+    <div class="step">系统伦理与负责任创新</div>
+  </div>
+  <div class="alert alert-red"><strong>易错：</strong>把「并行策略」简单说成「多花钱」——原文强调的是在结果不可预判时保留选项、待信息足够再筛选，且可组合方案、纳入新方案。<br><strong>易错：</strong>把「九成经费」记成用于武器研发——恰恰相反，用于<strong>建厂与生产可裂变物质</strong>。</div></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">案例研讨 · 贝尔电话实验室</h1>
+<div class="chapter-sub">基础研究 · 系统工程部门 · 创新生态 · 系统环境的变迁</div>
+<h2 class="tab-head">📋 案例概览</h2>
+<div class="section"><div class="sec-title">一句话定位</div>
+  <div class="lead">贝尔电话实验室把「<strong>将各项技术集成为一套可靠运行的系统</strong>」提升到与新技术原始发现同等重要，是「基础科研—技术开发—产业落地」协同的系统工程创新典范；其衰落则说明<strong>创新系统嵌入更大规模的经济、政策与产业系统</strong>。</div>
+  <div class="sec-title">案例结构</div>
+  <div class="mindmap"><div class="mindmap-center">贝尔电话实验室 · 系统工程解读</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">为什么成立</div><ul class="branch-body">
+        <li>电话网络扩张带来的长距离传输、衰减噪声、海底电缆、交换、可靠性问题</li>
+        <li>涉及物理、数学、材料、电子、声学、统计、机械与制造</li>
+        <li>1925 年成立，使命是持续研究、开发与技术支援</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">制度设计</div><ul class="branch-body">
+        <li>基础研究 / 系统工程 / 应用开发三类并行</li>
+        <li>系统工程部由一名副总裁直接管辖</li>
+        <li>「繁荣期不扩张、萧条期不削减」</li>
+        <li>研究资源仅受研究构想约束</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">成果链</div><ul class="branch-body">
+        <li>1947 晶体管、1948 信息论、激光、太阳能电池</li>
+        <li>Telstar1、射电天文学、宇宙微波背景辐射</li>
+        <li>UNIX / C / C++、CCD、光纤</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">兴衰与反思</div><ul class="branch-body">
+        <li>1984 拆分 AT&T、1995–96 朗讯、2006 阿尔卡特合并</li>
+        <li>困境源于更大系统的结构性变迁</li>
+        <li>组织架构与外部环境的适配性</li>
+      </ul></div>
+    </div>
+  </div></div>
+<h2 class="tab-head">🔬 成果年表与关键数字</h2>
+<div class="section"><div class="sec-title">成立与组织（第 1–3、13 页）</div>
+  <div class="card"><p>19 世纪末至 20 世纪初电话网络快速扩张，长距离传输清晰度、信号衰减与噪声、海底电缆铺设、交换系统设计、网络可靠性、百万级用户接入等问题涉及物理学、数学、材料科学、电子工程、声学、统计学、机械工程与制造技术——<strong>电话网络本身是一套庞大复杂系统</strong>。AT&T 及其制造部门 Western Electric 需设立专门机构长期处理整个通信系统的科学与工程问题；<strong>1925 年贝尔电话实验室正式成立</strong>，使命不是单一短期项目，而是为整个贝尔电话系统提供持续研究、开发与技术支援。</p>
+    <p>首任总裁 F.B. 尤厄特发现信号衰减、噪声干扰、信息泄露源于电子管固有缺陷，须从基础研究颠覆创新。研究分<strong>基础研究、系统工程、应用开发</strong>三类；系统工程设为独立部门、由一名副总裁直接管辖，与另两类平行；应用开发部门规模最大。<strong>1950 年约 30% 专业人员任职于研究与基础发展部门</strong>。「系统工程」这一术语<strong>最早由贝尔实验室启用</strong>，最初用于二战期间大型项目（多数为盟军战争工作提供支持），统计学家还参与弹药与材料抽样工作。</p></div>
+  <div class="sec-title">重大成果时间线</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">1933</div><div class="tl-body">卡尔·央斯基通过长途通讯静电噪声研究发现银河中心持续发射无线电波，<strong>射电天文学由此创立</strong>。</div></div>
+    <div class="tl-item"><div class="tl-date">1941 – 1948</div><div class="tl-body">香农 1941 年以数学研究员身份加入，工作至 1972 年共 <strong>31 年</strong>（24 岁至 55 岁）；1948 年完成《通信的数学理论》开创信息论；MIT 硕士论文从理论上证明二进制电路可实现逻辑运算；将信息从语义剥离、抽象为比特集合。</div></div>
+    <div class="tl-item"><div class="tl-date">1945 秋 – 1947 年 12 月 – 1956</div><div class="tl-body">1945 年秋成立以肖克利为负责人的半导体研究小组（核心成员布拉顿、巴丁等），聚焦硅、锗；布拉顿实验发现放大效应，巴丁与布拉顿最初制备的固体器件放大倍数约 <strong>50</strong>；后以间距 <strong>0.05 毫米</strong>的两个触须接点替代金箔接点制出「点接触型晶体管」；<strong>1947 年 12 月</strong>世界首款实用化半导体器件问世，首次测试实现音频信号 <strong>100 倍</strong>放大。1948 年 7 月 1 日《纽约时报》仅以 8 句话公布；<strong>1956 年</strong>巴丁、布拉顿、肖克利共获诺贝尔物理学奖。</div></div>
+    <div class="tl-item"><div class="tl-date">1954 / 1962 / 1964</div><div class="tl-body">1954 年首个具备实际应用价值的太阳能电池；1962 年世界第一颗通信卫星 <strong>Telstar1</strong> 发射成功并首次实现跨大西洋电视实时直播；Charles Townes 与 Arthur Schawlow 提出激光概念，1964 年研制出连续波二氧化碳激光器（激光器与原子能、半导体、计算机并称 20 世纪四大发明）；1964 年阿诺·彭齐亚斯与罗伯特·威尔逊发现宇宙微波背景辐射（最初归因于鸽子粪便，清理后噪声未消），获 <strong>1978 年</strong>诺贝尔物理学奖。</div></div>
+    <div class="tl-item"><div class="tl-date">1969 – 1973 / 1980 年代</div><div class="tl-body">1969 年丹尼斯·里奇与肯·汤普生研发 <strong>UNIX 系统与 C 语言</strong>；1973 年用 C 重写 Unix 大部分内容；20 世纪 80 年代比加尼·斯楚士舒普在 C 基础上发展出 <strong>C++</strong>；Linux、macOS、iOS、Android 设计思想可追溯至 Unix。1969 年乔治·埃尔伍德·史密斯与威拉德·博伊尔发明 <strong>CCD</strong>，获 2009 年诺贝尔物理学奖。</div></div>
+    <div class="tl-item"><div class="tl-date">1966 / 1973 / 2009</div><div class="tl-body">1966 年英籍华人高锟提出石英玻璃丝可实现损耗低至 <strong>20 dB/km</strong> 的大容量光纤通信，2009 年获诺贝尔物理学奖；1973 年贝尔实验室发明 <strong>MCVD 法</strong>制备光纤，将损耗降至 <strong>2.5 dB/km</strong>。</div></div>
+  </div>
+  <div class="sec-title">兴衰时间线（第 10–11 页）</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">1984</div><div class="tl-body">美国司法部依据《反托拉斯法》拆分 AT&T。</div></div>
+    <div class="tl-item"><div class="tl-date">1995 – 1996</div><div class="tl-body">新一轮拆分，贝尔实验室与设备制造部门分离组建<strong>朗讯科技</strong>。</div></div>
+    <div class="tl-item"><div class="tl-date">2000 / 2002</div><div class="tl-body">2000 年起全球电信设备市场需求大幅下滑；2002 年行业声誉受冲击。</div></div>
+    <div class="tl-item"><div class="tl-date">2006</div><div class="tl-body">朗讯与法国阿尔卡特完成总额 <strong>134 亿美元</strong>合并，贝尔实验室被整合为阿尔卡特-朗讯旗下业务部门，甚至被迫出售标志性大楼。</div></div>
+  </div></div>
+<h2 class="tab-head">🔍 系统工程解读</h2>
+<div class="section"><div class="sec-title">一、定位：整个通信网络的认知核心（第 2 页）</div>
+  <div class="alert alert-blue">面向持续扩张的复杂系统，贝尔实验室是「<strong>整个通信网络的认知核心</strong>」，连接现实工程需求与基础科学研究。</div>
+  <div class="sec-title">二、制度设计：把「系统集成」提到与「原始发现」同等重要（第 3、13 页）</div>
+  <div class="card"><p>研究分基础研究、系统工程、应用开发三类，<strong>系统工程设为独立部门并由一名副总裁直接管辖</strong>，与另两类平行。系统工程部门是「<strong>枢纽桥梁</strong>」：主动把工程问题反馈研究部门、评估新发现能否落地为实际系统。「系统工程」这一术语最早由贝尔实验室启用。</p></div>
+  <div class="sec-title">三、经费原则与研究文化（第 4、14 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">「繁荣期不扩张、萧条期不削减」</div><div class="def">研究资源<em>仅受研究构想约束、不受经费限制</em>；以实际问题为导向；支持跨学科融合。</div></div>
+    <div class="concept-item"><div class="term">「开放中保留独立、协作中给予自由」</div><div class="def">跨学科团队与开放文化；原文以<em>香农常年关闭的办公室</em>为例。</div></div>
+    <div class="concept-item"><div class="term">创新链良性循环</div><div class="def">「<em>稳定垄断利润 → 持续基础研究投入 → 长期创新产出 → 系统能力提升</em>」；基础科研、技术开发、产业落地协同。</div></div>
+    <div class="concept-item"><div class="term">晶体管的完整链条</div><div class="def">1945 半导体小组（基础研究）→ 1947 点接触型晶体管（技术开发）→ 通信系统器件（产业落地与系统集成），完整覆盖「<em>从研究到开发再到系统集成</em>」。</div></div>
+  </div>
+  <div class="sec-title">四、方法论启示五条（第 16–17 页）</div>
+  <div class="steps">
+    <div class="step">需求驱动的研究管理</div>
+    <div class="step">稳定的资源保障与长期投入</div>
+    <div class="step">跨学科团队与开放文化</div>
+    <div class="step">从研究到系统的完整链条</div>
+    <div class="step">组织架构对创新的支撑</div>
+  </div></div>
+<h2 class="tab-head">📉 兴衰与系统性反思</h2>
+<div class="section"><div class="sec-title">困境不是自身运营失败（第 11–12 页）</div>
+  <div class="alert alert-red">贝尔实验室的困境<strong>并非自身运营失败</strong>，而是所处的更大系统（美国电信产业）<strong>结构性变迁</strong>的结果。<strong>创新系统嵌入更大规模的经济、政策与产业系统，必须考量组织与外部环境的适配性</strong>。</div>
+  <div class="card"><div class="card-title">原文的两处设问</div><ul class="styled">
+    <li>第 11 页：「当支撑创新系统的外部环境发生根本性改变时，创新系统本身应当如何实现适应性调整？」</li>
+    <li>第 12 页：「为何诸多改变世界的发明集中诞生于同一机构？」</li>
+  </ul>
+    </div>
+  <div class="sec-title">与课程知识点的对照</div>
+  <table><tr><th>案例事实</th><th>可对照的课程概念</th></tr>
+    <tr><td>电话网络是庞大复杂系统，问题横跨 8 个学科</td><td>第三讲「应用知识综合性」「多学科综合运用、多方面专家协调配合」；第二讲「复杂巨系统」</td></tr>
+    <tr><td>系统工程部门独立于基础研究与应用开发</td><td>第四讲「方法论层次 vs 技术层次」；系统分析的模型化与评价</td></tr>
+    <tr><td>稳定垄断利润支撑长期基础研究</td><td>第三讲「整体最优化要处理眼前与长远关系」</td></tr>
+    <tr><td>外部环境结构变迁导致衰落</td><td>第二讲「环境适应性」；第三讲「系统的开放性」</td></tr>
+  </table></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">贝尔实验室为什么会成立？它的使命是什么？</div><div class="qa-a">19 世纪末至 20 世纪初电话网络快速扩张带来的长距离传输、信号衰减与噪声、海底电缆、交换系统、可靠性、百万级用户接入等问题横跨物理学、数学、材料、电子、声学、统计、机械与制造，电话网络本身是一套庞大复杂系统。AT&T 及 Western Electric 需设立专门机构长期处理整个通信系统的科学与工程问题；1925 年正式成立，使命不是单一短期项目，而是为整个贝尔电话系统提供持续研究、开发与技术支援。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">贝尔实验室的组织架构有何特别之处？</div><div class="qa-a">研究分基础研究、系统工程、应用开发三类；<strong>系统工程设为独立部门、由一名副总裁直接管辖</strong>，与另两类平行；应用开发部门规模最大；1950 年约 30% 专业人员在研究与基础发展部门。「系统工程」这一术语最早由贝尔实验室启用。系统工程部门是枢纽桥梁：把工程问题反馈研究部门、评估新发现能否落地为实际系统。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「繁荣期不扩张、萧条期不削减」反映了什么？</div><div class="qa-a">反映研究资源的稳定性与长期主义：研究资源<strong>仅受研究构想约束、不受经费限制</strong>，以实际问题为导向，支持跨学科融合。它与「稳定垄断利润—持续基础研究投入—长期创新产出—系统能力提升」的良性循环互为因果，也是「跨学科团队与开放文化」得以维持的前提。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么说贝尔实验室的衰落是「系统性」的？</div><div class="qa-a">1984 年反托拉斯法拆分 AT&T、1995–96 年拆分组建朗讯、2000 年起全球电信设备市场需求大幅下滑、2006 年 134 亿美元合并并整合为业务部门——链条上的关键变化都来自<strong>外部法律、产业与市场结构</strong>，而非实验室自身运营。结论：创新系统嵌入更大规模的经济、政策与产业系统，须考量组织与外部环境的适配性；当支撑创新系统的外部环境根本改变时，创新系统本身必须适应性调整。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">列举晶体管案例中的关键数字，并说明它如何体现「从研究到系统」的链条。</div><div class="qa-a">1945 年秋成立肖克利负责的半导体小组（布拉顿、巴丁等），聚焦硅、锗；最初固体器件放大倍数约 50；以间距 0.05 毫米的两个触须接点替代金箔接点制成点接触型晶体管；1947 年 12 月世界首款实用化半导体器件问世，首次测试实现音频信号 100 倍放大；1948 年 7 月 1 日《纽约时报》仅 8 句话公布；1956 年三人共获诺贝尔物理学奖。链条：基础研究（半导体小组）→ 技术开发（点接触型晶体管）→ 产业落地与系统集成（通信器件）。</div></div></div>
+<h2 class="tab-head">✏️ 讨论题</h2>
+<div class="section"><div class="sec-title">（一）讨论问题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>贝尔实验室的成功是否可复制？如果当前企业计划建立同类研究机构，需要满足哪些条件？</div></div><div class="pq-a"><span class="ans-tag">要点</span>第 16–17 页五条方法论启示：需求驱动的研究管理、稳定的资源保障与长期投入、跨学科团队与开放文化、从研究到系统的完整链条、组织架构对创新的支撑；另可引用「繁荣期不扩张、萧条期不削减」。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>贝尔实验室的衰落，多大程度上源于外部环境变化，多大程度上源于自身管理模式存在的问题？</div></div><div class="pq-a"><span class="ans-tag">要点</span>第 11–12 页：原文倾向认为「并非自身运营失败，而是所处的更大系统结构性变迁的结果」；可对照 1984 / 1995–96 / 2000 / 2006 四个节点与第 12 页「组织架构对创新的支撑」。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>如果由你为 XX 科技企业设计研究组织架构，你会从贝尔实验室的经验中借鉴哪些内容？又会做出哪些调整？</div></div><div class="pq-a"><span class="ans-tag">要点</span>三类研究并行、系统工程部独立并由副总裁直辖、创新链闭环、开放文化；调整方向可结合「垄断利润模式在竞争性市场是否可行」（延伸思考第 1 题）。</div></div>
+  <div class="sec-title">（二）延伸思考</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>贝尔实验室依托垄断利润支撑基础研究的模式，在当前竞争性市场环境下是否仍具备可行性？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照「稳定垄断利润—持续基础研究投入—长期创新产出—系统能力提升」循环的前提条件。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>在贝尔实验室从晶体管到 Unix 的发明链条中，哪些属于「计划内」成果，哪些属于「意外」发现？系统工程如何为「意外发现」创造有利条件？</div></div><div class="pq-a"><span class="ans-tag">要点</span>典型「意外」：1933 央斯基由静电噪声发现射电天文学、1964 彭齐亚斯与威尔逊由「鸽子粪便」噪声发现宇宙微波背景辐射。条件可对照「研究资源仅受构想约束」「开放中保留独立」。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>选取一个你熟悉的现代研究机构或企业实验室，分析其是否具备贝尔实验室式的创新生态？</div></div><div class="pq-a"><span class="ans-tag">要点</span>按五条方法论启示逐项分析。</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">必须记住的数字与年份</div>
+  <div class="card"><ul class="styled">
+    <li>1925 成立；1947.12 晶体管；1948 信息论；1954 太阳能电池；1962 Telstar1；1964 连续波 CO₂ 激光器与宇宙微波背景辐射；1969 UNIX/C 与 CCD；1973 MCVD 光纤与 C 重写 Unix。</li>
+    <li>放大倍数约 50 → 首次测试 100 倍；触须接点间距 0.05 毫米；香农任职 31 年（24→55 岁）。</li>
+    <li>1950 年约 30% 专业人员在研究与基础发展部门；光纤 20 dB/km → 2.5 dB/km；2006 年合并额 134 亿美元。</li>
+    <li>诺奖：1956 巴丁/布拉顿/肖克利；1978 彭齐亚斯/威尔逊；2009 史密斯/博伊尔与高锟。</li>
+  </ul></div>
+  <div class="sec-title">两条主线</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>制度主线</strong>：三类研究并行、系统工程部独立直辖、经费稳定、开放文化 → 创新链闭环 → 成果集中爆发。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>环境主线</strong>：反托拉斯拆分 → 朗讯 → 市场下滑 → 合并整合，说明创新系统的外部环境适配性。</div></div>
+  <div class="alert alert-red"><strong>易错：</strong>把「系统工程部」说成隶属于应用开发部门——原文明确它<strong>独立且与另两类平行</strong>；把「意外发现」全部归入「计划内成果」也不符合原文（央斯基、宇宙微波背景辐射均为意外）。</div></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">课堂讨论课与分组作业</h1>
+<div class="chapter-sub">青城山与都江堰 · 港珠澳大桥 · ISM 分组建模</div>
+<h2 class="tab-head">📋 讨论课总览</h2>
+<div class="section"><div class="sec-title">三份讨论材料的组织方式</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">讨论课 1 · 青城山与都江堰</div><div class="def">以央视纪录片《青城山—都江堰》（《人类的记忆——中国的世界遗产》系列）为素材；上集围绕都江堰的科学构成、建造过程、管理维护、拓展及影响，下集聚焦青城山的道教文化由来、传承与保护。采用「<em>观影 + 分组研讨 + 集中汇报 + 提问、补充</em>」模式；每组聚焦一个主题，派代表汇报（<em>每组 5—8 分钟</em>），其余组提问或补充。共 <strong>5 个主题、19 道题</strong>。</div></div>
+    <div class="concept-item"><div class="term">港珠澳大桥讨论</div><div class="def">PPT 单页，4 组「背景 + 讨论问题」，分别对应<em>权衡（Trade-off）、切克兰德根定义/概念模型、冗余设计与风险管理、霍尔时间维与运维 KPI</em>。</div></div>
+    <div class="concept-item"><div class="term">ISM 课堂讨论</div><div class="def">给出建模约定与 <strong>6 个分组题目</strong>；原文注明「<em>课上只写讨论关系，间接关系课后完成作业时继续讨论</em>」。</div></div>
+    <div class="concept-item"><div class="term">三个石匠（第二讲第 27 页）</div><div class="def">角色扮演题：每小组 2 个人扮演石匠和领导，回答「哪一个石匠最让你放心？哪一个最让你担心？」详见第 2 单元。</div></div>
+  </div>
+  <div class="sec-title">都江堰关键数字（第 1、2、4 页）</div>
+  <table><tr><th>项目</th><th>数据 / 内容</th></tr>
+    <tr><td>始建与存续</td><td>公元前 256 年，距今已有 <strong>2281 年</strong>，是<strong>全世界迄今唯一仍在使用的古代水利工程</strong>；有学者称其为「系统工程的伟大典范」</td></tr>
+    <tr><td>三大主体工程</td><td><strong>鱼嘴、飞沙堰、宝瓶口</strong></td></tr>
+    <tr><td>附属工程</td><td><strong>120 多个</strong>附属渠堰工程</td></tr>
+    <tr><td>今日规模</td><td>覆盖 <strong>8 市 41 县</strong>、服务超 <strong>3000 万人口</strong>的综合性灌区</td></tr>
+    <tr><td>原文关键词</td><td>无坝引水、自动调控；分流、排沙、控流；乘势利导、因时制宜；深淘滩、低作堰；遇湾截角、逢正抽心；分四六，平潦旱；1+1+1&gt;3</td></tr>
+  </table></div>
+<h2 class="tab-head">🏞 都江堰与青城山</h2>
+<div class="section"><div class="sec-title">导入问题（第 1 页，原文照抄）</div>
+  <div class="lead">「今天我们从系统工程视角来审视：一座两千多年前的工程，如何用『无坝引水、自动调控』的方式，实现了分流、排沙、控流三大功能？它的设计思想对今天的系统工程有何启示？」</div>
+  <div class="sec-title">主题一 · 都江堰的系统结构与功能分析（第 1–2 页）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>系统要素识别：都江堰由哪些子系统或组成部分构成？鱼嘴、飞沙堰、宝瓶口三大主体工程各自承担什么功能？120 多个附属渠堰工程与主体工程之间是什么关系？</div></div><div class="pq-a"><span class="ans-tag">要点</span>对应第二讲「系统的定义与属性」「结构与功能」「层次性」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>系统层次结构：能否建立都江堰的层次结构模型（如「渠首工程—干渠—支渠—田间工程」）？各层次之间的接口与交互是什么？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第五讲 ISM 多级递阶结构模型的层次化思路；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>系统功能涌现：三大工程「相互承接、浑然一体」后，产生了哪些单个工程无法实现的新功能？如何理解「1+1+1&gt;3」的系统效应？</div></div><div class="pq-a"><span class="ans-tag">要点</span>对应第二讲「整体性」「层次性是涌现等级」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>系统边界与环境：都江堰系统的边界在哪里？它如何与岷江的自然水文环境进行物质、能量、信息的交换？</div></div><div class="pq-a"><span class="ans-tag">要点</span>对应第二讲「开放系统」「环境适应性」、第四讲「环境分析贯穿 SA 全过程」；</div></div>
+  <div class="sec-title">主题二 · 都江堰的系统设计哲学（第 2 页）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>「无坝引水」的设计理念：李冰为何选择「不筑高坝」而采用「无坝引水」的方案？这与现代水利工程「筑坝拦水」的思维有何本质区别？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第三讲「整体最优化 / 满意性」与「眼前和长远的关系」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>「乘势利导、因时制宜」的方法论：纪录片中提到的这一设计哲学，如何体现在工程选址、结构设计和运行管理中？这对应系统工程的什么原则？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第三讲「实践性观点」、第二讲「环境适应性」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>「深淘滩、低作堰」的维护策略：六字诀和「遇湾截角、逢正抽心」八字格言，反映了怎样的系统维护思想？如何理解「系统不仅要设计好，还要管好」？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照霍尔时间维「运行阶段 / 更新阶段」与系统生命周期；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">8</div><div>反馈与控制机制：都江堰如何实现「自动调控」？系统中是否存在类似现代控制理论中的反馈回路？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第六讲 SD「因果反馈回路」「自律性—反馈环节」；</div></div>
+  <div class="sec-title">主题三 · 都江堰的系统工程方法论启示（第 3 页）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">9</div><div>需求分析：都江堰要解决的核心问题是什么（防洪？灌溉？航运？）？李冰如何进行「需求定义」？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第四讲 SA「认识问题」「5W1H」与第一讲「确定问题 → 目标分析 → 需求分析」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">10</div><div>约束条件与资源利用：当时的约束条件有哪些（技术、材料、人力、资金）？李冰如何「因地制宜」地利用自然地形和水流规律来化解约束？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第一讲泡茶问题「资源需求分析」与产品结构优化「约束条件」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">11</div><div>系统生命周期：从规划、设计、建造到运行维护、持续改进，都江堰走过了怎样的系统生命周期？两千多年的持续运行说明了什么？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照霍尔时间维七阶段；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">12</div><div>风险管理：都江堰在设计上如何应对洪水、泥沙淤积等风险？鱼嘴的「分四六，平潦旱」动态平衡和飞沙堰的排沙功能体现了怎样的风险防控思想？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照港珠澳大桥「冗余设计」讨论题；</div></div>
+  <div class="sec-title">主题四 · 青城山：文化系统的视角（第 3–4 页）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">13</div><div>文化系统的构成：青城山作为道教发源地，其文化系统包含哪些要素（教义、建筑、仪式、传承人等）？这些要素如何构成一个有机整体？</div></div><div class="pq-a"><span class="ans-tag">要点</span>对应第二讲「概念（抽象）系统」「集合性、相关性、整体性」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">14</div><div>「道法自然」与系统工程：道教「道法自然」的思想，与都江堰「顺势而为、天人合一」的工程理念有何内在联系？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第二讲「古代朴素唯物主义—把自然界当作统一整体」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">15</div><div>「山」与「堰」的系统关联：青城山—都江堰作为世界文化遗产，「相生相伴、相得益彰」体现在哪些方面？自然系统、工程系统与文化系统如何互动？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第二讲系统分类（自然系统 / 人工系统 / 复合系统）与「开放性」；</div></div>
+  <div class="sec-title">主题五 · 从都江堰看现代系统工程（第 4 页）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">16</div><div>复杂系统 vs 精妙简约：都江堰「极简与高效」的设计风格，对今天日益复杂的系统设计有何启示？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第三讲「系统中的人是最重要的要素」、第二讲「复杂巨系统的最大特点是复杂性」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">17</div><div>可持续性：一个运行两千多年的系统，其「可持续设计」的密码是什么？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第三讲「眼前与长远的关系」两个反面案例；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">18</div><div>系统演进：今日的都江堰已发展为覆盖 8 市 41 县、服务超 3000 万人口的综合性灌区。一个系统如何在保持核心功能的同时实现规模扩展和能力升级？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照霍尔时间维「更新阶段」与第三讲「系统工程的产生—应用范围不断扩大」；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">19</div><div>反面思考：如果让现代工程师用今天的技术重新设计都江堰，可能会做出哪些不同的选择？这些选择一定更好吗？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第三讲「满意性观点」与案例 1 曼哈顿计划「完成正确的任务」；</div></div></div>
+<h2 class="tab-head">🌉 港珠澳大桥</h2>
+<div class="section"><div class="sec-title">讨论课题一 · 极限环境下的系统权衡与替代方案</div>
+  <div class="card"><div class="card-title">背景</div><p>工程团队为了满足航空限高和保护白海豚，放弃了全桥方案，多花了几十亿元采用海底隧道方案。在实施过程中，面对沉管隧道基槽回淤问题，曾有过是否改用「浮桥」方案的争论。</p></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>如果你是总工程师，在面临「环保要求、通航安全、技术难度、预算超支」这四者冲突时，你如何用系统工程的「权衡（Trade-off）」思想来做决策？请列出你的优先级和决策逻辑。</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第三讲「整体最优化 / 满意性观点」、第四讲 SA「评价（费用和效益、评价标准）」与火电厂四方案比较；</div></div>
+  <div class="sec-title">讨论课题二 ·「一国两制」下的软系统协同</div>
+  <div class="card"><div class="card-title">背景</div><p>港珠澳大桥涉及粤港澳三地，法律、标准、制度均不同。例如，大桥主体工程采用内地标准，但香港连接线采用香港标准，两地车辆的保险、救援方案也大不相同。</p></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>运用切克兰德「软系统方法论」，你认为在解决三地制度摩擦时，应该如何进行「根定义（Root Definition）」和「概念模型构建」？如何让各方放下争议，达成「可行且满意」的共识？</div></div><div class="pq-a"><span class="ans-tag">要点</span>对照第四讲切克兰德：核心不是最优化而是「调查、比较 / 学习」；流程「问题及其环境的识别与表达 → 建立概念模型/根底定义 → 比较 → 寻求改善途径 → 选择 → 设计 → 实施 → 评估」；</div></div>
+  <div class="sec-title">讨论课题三 · 超大项目的风险管理与冗余设计</div>
+  <div class="card"><div class="card-title">背景</div><p>在海底沉管隧道安装中，面临台风、波浪、突风等不可控因素。为了确保安装顺利，项目团队在珠海牛头岛建设了世界最大的沉管预制工厂，并对沉管进行了严密的密封测试。</p></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>我们在讲阿波罗计划时强调过「冗余设计」。请结合纪录片中的细节，分析港珠澳大桥在管理流程和物理设施上，是如何体现风险防范和冗余设计的？你认为这种超大型项目的「容错率」应该如何设定？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照第三讲「阿波罗计划」数据、案例 1 曼哈顿计划「不可预见的不确定性与并行策略」；</div></div>
+  <div class="sec-title">讨论课题四 · 从「建造」到「运维」的系统生命周期延伸</div>
+  <div class="card"><div class="card-title">背景</div><p>大桥建成通车只是第一步。如何确保这座造价上千亿的超级工程在 <strong>120 年</strong>寿命里安全运行？视频中提到，大桥全线设有<strong>上万个传感器</strong>，构建了数字化监控体系。</p></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>运用霍尔三维结构的时间维，讨论大桥从「建设期」转入「运营维护期」后，管理系统的核心任务发生了怎样的转变？系统工程师应该建立什么样的评价指标体系（KPI）来评估大桥的运维效益？</div></div><div class="pq-a"><span class="ans-tag">要点</span>对照第四讲霍尔时间维七阶段（规划、拟定方案、系统研制、生产、安装、运行、更新）与知识维；</div></div>
+  <div class="alert alert-blue">关键数字：多花几十亿元、造价上千亿、120 年寿命、上万个传感器。</div></div>
+<h2 class="tab-head">🧩 ISM 分组建模</h2>
+<div class="section"><div class="sec-title">建模约定（ISM课堂讨论.pdf，原文照抄）</div>
+  <div class="formula-box"><div class="formula-name">要素与关系集合</div>
+    <div class="formula-body">1. 要素集合：用 S = {S₁, S₂, …, Sₙ} 表示，其中 Sᵢ 代表具体的要素。
+2. 关系集合：用有向对的集合 R = { (Sᵢ, Sⱼ) | Sᵢ 直接影响 Sⱼ } 表示。</div>
+    <div class="formula-note">原文注：<strong>课上只写讨论关系，间接关系课后完成作业时继续讨论</strong>。</div>
+  </div>
+  <div class="sec-title">六个分组题目（原文照抄）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">一组</div><div>大学生「期末学业拖延与焦虑」的成因分析。情境：每到期末，很多同学都会陷入「越焦虑越刷手机，越刷手机越焦虑」的恶性循环，导致复习效率低下。</div></div><div class="pq-a"><span class="ans-tag">要点</span>写出 S 与直接关系 R，课后补全间接关系；可对照第六讲「因果反馈回路」理解「恶性循环」。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">二组</div><div>大学生就业焦虑的驱动因素。情境：面临秋招和春招，很多同学感到前途迷茫，甚至产生严重的心理焦虑。</div></div><div class="pq-a"><span class="ans-tag">要点</span>写出 S 与直接关系 R，课后补全间接关系。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">三组</div><div>大学生「创新竞赛参与度低」的阻碍因素。情境：学校鼓励大家参加学科竞赛，但很多同学觉得门槛太高，不敢报名。</div></div><div class="pq-a"><span class="ans-tag">要点</span>写出 S 与直接关系 R，课后补全间接关系。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">四组</div><div>大学生「深夜手机依赖（报复性熬夜）」的成因。情境：白天上课太忙，到了半夜反而舍不得睡觉，一直刷手机。</div></div><div class="pq-a"><span class="ans-tag">要点</span>写出 S 与直接关系 R，课后补全间接关系。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">五组</div><div>大学生「考研/保研信息焦虑」的成因分析。情境：备考期间频繁查看群聊和社交软件，生怕错过信息，导致复习效率低下。</div></div><div class="pq-a"><span class="ans-tag">要点</span>写出 S 与直接关系 R，课后补全间接关系。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">六组</div><div>大学生「宿舍人际关系冲突」的成因分析。情境：宿舍因作息、卫生、性格等问题爆发冷战甚至激烈争吵。</div></div><div class="pq-a"><span class="ans-tag">要点</span>写出 S 与直接关系 R，课后补全间接关系。</div></div>
+  <div class="sec-title">完成作业的流程</div>
+  <div class="steps">
+    <div class="step">小组讨论列出 8–12 个主要要素，编号 S₁…Sₙ，写清每个要素的含义。</div>
+    <div class="step">用方格图逐对判断<strong>直接</strong>影响关系，按第五讲 V / A / X 记号填写。</div>
+    <div class="step">课上先写直接关系 R；课后按<strong>传递性</strong>补全间接关系，构造邻接矩阵 A 并加入单位矩阵求可达矩阵 M。</div>
+    <div class="step">检查强连接要素，仅保留代表要素形成缩减矩阵 M′。</div>
+    <div class="step">按每行「1」的个数重排、分解最大单位矩阵划分层次，补回被缩减要素，绘制多级递阶有向图。</div>
+    <div class="step">写成解释结构模型并给出结论与对策（参考第 5 单元「部门执行力」案例与第 10 单元应用文献）。</div>
+  </div></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">都江堰的「无坝引水、自动调控」可以对应哪些课程知识点？</div><div class="qa-a">①第二讲：开放系统与环境适应性、结构与功能、整体性与涌现（「1+1+1&gt;3」）；②第三讲：整体最优化与满意性、眼前与长远关系；③第四讲：霍尔时间维（运行、更新阶段）、环境分析贯穿 SA 全过程、切克兰德「比较学习」；④第六讲：因果反馈回路、自律性—反馈环节、非线性—延迟环节。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「根定义」与「概念模型构建」在切克兰德方法论中处于什么位置？</div><div class="qa-a">第四讲第 11 页流程：问题及其环境的识别与表达 → 建立概念模型（目标系统概念化）／根底定义（原文如此） → 比较 → 寻求改善途径 → 选择 → 设计 → 实施 → 评估。核心不是寻求最优化，而是「调查、比较」或学习，从模型和现状比较中寻求改善现存系统的途径，达成「可行且满意」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">霍尔时间维七阶段中，「建设期 → 运营维护期」对应哪一段转变？</div><div class="qa-a">七阶段为规划阶段、拟定方案、系统研制、生产阶段、安装阶段、运行阶段、更新阶段。建设期大致覆盖前五阶段，运营维护期对应运行阶段与更新阶段；知识维要求相应切换专业知识，逻辑维在每一阶段都要重新走一遍思维步骤。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 分组作业中，「直接关系」与「间接关系」如何区分？</div><div class="qa-a">直接关系 R = {(Sᵢ, Sⱼ) | Sᵢ 直接影响 Sⱼ}，由方格图 V/A/X 判定；间接关系由第五讲的<strong>传递性</strong>产生（SiRSj、SjRSk ⇒ SiRSk），在可达矩阵 M=(A+I)ʳ 中体现为原本为 0 的元素变为 1。原文注明「课上只写讨论关系，间接关系课后完成作业时继续讨论」。</div></div></div>
+<h2 class="tab-head">✏️ 作业清单</h2>
+<div class="section"><div class="sec-title">按材料归集的任务</div>
+  <table><tr><th>材料</th><th>任务</th><th>数量</th><th>原文是否给答案</th></tr>
+    <tr><td>课堂讨论课 1《青城山与都江堰》</td><td>5 个主题分组研讨，每组代表汇报 5—8 分钟，其余组提问或补充</td><td>19 题</td><td><strong>否</strong></td></tr>
+    <tr><td>港珠澳大桥讨论</td><td>4 组背景 + 讨论问题（权衡 / 软系统 / 冗余 / 时间维）</td><td>4 题</td><td><strong>否</strong></td></tr>
+    <tr><td>ISM 课堂讨论</td><td>6 个分组建模题，课上写直接关系、课后补间接关系</td><td>6 题</td><td><strong>否</strong></td></tr>
+    <tr><td>第二讲 第 27 页</td><td>三个石匠角色扮演（每组 2 人）</td><td>1 题</td><td><strong>否</strong></td></tr>
+    <tr><td>曼哈顿计划 / 贝尔实验室</td><td>讨论问题 + 延伸思考</td><td>4 + 6 题</td><td><strong>否</strong></td></tr>
+  </table>
+  <div class="sec-title">可改造成填空题的原始数据</div>
+  <div class="card"><ul class="styled">
+    <li>都江堰：公元前 256 年、距今 2281 年、120 多个附属渠堰、8 市 41 县、超 3000 万人口、三大主体工程鱼嘴/飞沙堰/宝瓶口。</li>
+    <li>港珠澳大桥：多花几十亿元、造价上千亿、120 年寿命、上万个传感器。</li>
+    <li>都江堰原文关键词：深淘滩、低作堰；遇湾截角、逢正抽心；分四六，平潦旱；乘势利导、因时制宜。</li>
+  </ul></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">讨论题与知识点的对应表</div>
+  <table><tr><th>讨论主题</th><th>主要调用的知识</th></tr>
+    <tr><td>都江堰 主题一（结构功能、涌现、边界）</td><td>第二讲：系统定义、六大属性、结构与功能、开放系统、复杂巨系统</td></tr>
+    <tr><td>都江堰 主题二（设计哲学、反馈）</td><td>第三讲整体最优化/满意性；第六讲因果反馈回路、负反馈、延迟</td></tr>
+    <tr><td>都江堰 主题三（需求、约束、生命周期、风险）</td><td>第一讲两个引题；第四讲霍尔时间维、SA 程序与 5W1H</td></tr>
+    <tr><td>都江堰 主题四、五（文化系统、简约、可持续、演进）</td><td>第二讲系统分类与系统思想三阶段；第三讲应用领域与学科性质</td></tr>
+    <tr><td>港珠澳大桥 课题一、二</td><td>第三讲满意性；第四讲 SA 评价、切克兰德根定义与概念模型</td></tr>
+    <tr><td>港珠澳大桥 课题三、四</td><td>第三讲阿波罗计划；第四讲霍尔三维结构</td></tr>
+    <tr><td>ISM 六组题</td><td>第五讲 ISM 实用/规范方法；第六讲因果回路（恶性循环）</td></tr>
+  </table></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">ISM 应用案例与课程论文</h1>
+<div class="chapter-sub">翻转课堂汇报范例 · 五篇应用文献 · 建模流程与层级结果对照</div>
+<h2 class="tab-head">📋 文献总览</h2>
+<div class="section"><div class="sec-title">ISM 方法要点</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">① 作业范例</div><div class="def">翻转课堂论文 + PPT 演示了「选题 → 要素体系表 → 邻接矩阵 → 可达矩阵 → 级间分解 → 递阶图 → 分析 → 结论与建议」的<em>完整课程论文结构</em>，可直接对照第 9 单元 ISM 分组作业。</div></div>
+    <div class="concept-item"><div class="term">② 方法变体</div><div class="def">各文求可达矩阵的幂次不同：<code class="inline">(A+I)ʳ=(A+I)ʳ⁻¹</code>、<code class="inline">A+I≠(A+I)²=(A+I)³</code>、<code class="inline">M=(R+I)⁷</code>、<code class="inline">(A+I)²≠(A+I)³=(A+I)⁴</code>，可用来检验对布尔运算的理解。</div></div>
+    <div class="concept-item"><div class="term">③ 结论写法</div><div class="def">「表层 / 中层 / 深层因素」的表述方式，以及由递阶结构反推<em>管理对策</em>的论证链条。</div></div>
+    <div class="concept-item"><div class="term">④ 方法局限</div><div class="def">城轨论文指出 ISM「<em>最大的问题是推移律的假定</em>」，关系松紧由专家小组主观讨论确定，有时会造成客观结果很大偏差。</div></div>
+  </div></div>
+<h2 class="tab-head">⭐ 翻转课堂汇报范例</h2>
+<div class="section"><div class="sec-title">课题与问题</div>
+  <p class="lead">课题名称：「基于 ISM 模型的翻转课堂教学效果影响因素分析」。翻转课堂通过信息化技术与学习理论、教学实践深度融合，将传统课堂和网络教学有机结合，实现「先学后教」；实践中存在课堂活跃度差、知识技能提升不明显、流于形式等问题。小组「选取了最主要的 <strong>9 个因素</strong>」，运用 ISM「建立了系统问题的<strong>四层递阶结构</strong>，得出影响翻转课堂教学效果的表层、中层及深层影响因素」。</p>
+  <div class="card"><div class="card-title">PPT 第 3–4 页：定义与存在的问题</div>
+    <p><strong>定义：</strong>学生首先在课外接触课程即将学习的新材料（通常是阅读文献和观看视频讲座），然后在课堂时间通过问题解决、讨论或辩论等方式完成知识的内化……把被动接受式学习和主动建构式学习的优点有机结合，做到输入输出双高效，在班级管理背景下实现个性化学习。</p>
+    <p style="margin-bottom:0"><strong>存在的问题（教学效果不佳）：</strong>①课堂活跃度差——「有调查显示<strong>仅有 28.6% 的学生认为翻转课堂上气氛活跃</strong>」；②知识、技能提升不明显——通过考试分数、作品等考评结果与传统课堂学生对比没有明显提升；③流于形式——「形似」而非「神似」。原文说明一般影响因素从<strong>环境、教学策略、教师、学生自身、学习资源、教学评价</strong>六个维度分析。</p></div>
+  <div class="sec-title">要素表 A · 论文表 1「影响翻转课堂教学效果的因素体系表」</div>
+  <table><tr><th>代号</th><th>影响因素</th><th>涵义（原文摘要）</th></tr>
+    <tr><td>S1</td><td>学习能力</td><td>树立正确的学习观，具有实践管理能力、自主学习能力、自我监督管理能力、协作学习能力、知识迁移能力、成果展示能力等</td></tr>
+    <tr><td>S2</td><td>学习态度</td><td>学生主动学习并在学习过程中投入积极情感，产生强烈内在动力获得积极情感体验</td></tr>
+    <tr><td>S3</td><td>翻转课堂教学能力</td><td>教师从传统课堂的讲授者变成翻转课堂的促进者和设计者</td></tr>
+    <tr><td>S4</td><td>师生关系</td><td>师生在课内、课外互动中形成良好关系，会影响学生的学习成绩</td></tr>
+    <tr><td>S5</td><td>信息技术</td><td>实现翻转课堂的信息化物质环境总和，包括硬件（网络、多媒体、教具）、软件（学科软件、微课录播软件）与网络学习平台</td></tr>
+    <tr><td>S6</td><td>政策制度</td><td>学校管理者树立翻转课堂理念、成为引领者，鼓励教师信息素养培训，组织参与各类信息教育化会议</td></tr>
+    <tr><td>S7</td><td>教学视频</td><td>适合翻转课堂使用、能高效完成知识传授的视频</td></tr>
+    <tr><td>S8</td><td>学习任务</td><td>教师根据学生学习情况，对课堂活动进行科学设计和管理</td></tr>
+    <tr><td>S9</td><td>评价与反馈</td><td>由多个评价主体从多个维度对学生的多元智能进行立体化评价；教师据反馈信息调整教学方案，有针对性地实现个性化教学</td></tr>
+  </table>
+  <div class="sec-title">要素表 B · PPT 第 5 页与论文第 8 页结论所用编号</div>
+  <table><tr><th>代号</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th><th>S7</th><th>S8</th><th>S9</th></tr>
+    <tr><td><strong>因素</strong></td><td>信息技术</td><td>政策制度</td><td>师生关系</td><td>教学能力</td><td>学习态度</td><td>学习能力</td><td>教学视频</td><td>学习任务</td><td>评价与反馈</td></tr>
+    <tr><td><strong>维度</strong></td><td>环境</td><td>环境</td><td>教学策略</td><td>教师</td><td>学生</td><td>学生</td><td>学习资源</td><td>学习资源</td><td>教学评价</td></tr>
+  </table>
+  <div class="alert alert-red"><strong>两套编号说明：</strong>论文表 1（S1=学习能力……S6=政策制度）与 PPT 第 5 页 / 论文第 8 页结论（S1=信息技术、S2=政策制度、S3=师生关系、S4=教学能力、S5=学习态度、S6=学习能力）是<strong>两套不同编号</strong>；两套 S7/S8/S9 恰好一致。论文第 8 页结论用的是<strong>表 B 编号</strong>，而表 4 分级用的是<strong>表 A 或另一套编号</strong>，两者不可混用。</div>
+  <div class="sec-title">规范方法 5 步（论文第 3–5 页）</div>
+  <div class="steps">
+    <div class="step">确定系统要素：通过查阅文献、征询专家意见，确定 9 个主要因素，要素集 {Sᵢ | i=1,2,3,…,9}。</div>
+    <div class="step">确定各相关因素关联性，构建 9 阶邻接矩阵 A（aᵢⱼ=1 表示 Sᵢ 直接影响 Sⱼ，否则为 0）。</div>
+    <div class="step">求可达矩阵 M：构造 9 阶单位矩阵 I，不断计算 (A+I) 的幂，当 <code class="inline">(A+I)ʳ = (A+I)ʳ⁻¹</code> 时 <code class="inline">(A+I)ʳ⁻¹</code> 即 M；利用 MATLAB 编程计算（程序见论文第 10 页、PPT 第 8 页附录）。</div>
+    <div class="step">求可达集、先行集和共同集，划分要素层次级别（表 2 定义式、表 3 与表 4）。区域判定：因 B(S)={S1,S4,S6} 且 R(S1)∩R(S4)∩R(S6)≠∅，「因此 9 个元素属于同一个区域」。</div>
+    <div class="step">绘制翻转课堂教学效果多级递阶有向图（图 1）。</div>
+  </div>
+  <div class="sec-title">表 3 · 可行集 / 先行集 / 共同集（论文第 5 页，数字照抄）</div>
+  <table><tr><th>Sᵢ</th><th>R(Sᵢ)</th><th>A(Sᵢ)</th><th>C(Sᵢ)</th><th>B(S)</th></tr>
+    <tr><td>1</td><td>1,2,7,8</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>2</td><td>2,7,8</td><td>1,2</td><td>2</td><td></td></tr>
+    <tr><td>3</td><td>3,5,7,8,9</td><td>3,9</td><td>3,9</td><td></td></tr>
+    <tr><td>4</td><td>4,7,8</td><td>4</td><td>4</td><td>4</td></tr>
+    <tr><td>5</td><td>5,7,8</td><td>3,5,9</td><td>5</td><td></td></tr>
+    <tr><td>6</td><td>6,7,8</td><td>6</td><td>6</td><td>6</td></tr>
+    <tr><td>7</td><td>7,8</td><td>1,3,4,5,6,7,8,9</td><td>7,8</td><td></td></tr>
+    <tr><td>8</td><td>7,8</td><td>1,3,4,5,6,7,8,9</td><td>7,8</td><td></td></tr>
+    <tr><td>9</td><td>3,5,7,8,9</td><td>3,9</td><td>3,9</td><td></td></tr>
+  </table>
+  <div class="sec-title">表 4 · 级间分解结果（四层）与实用方法对照</div>
+  <div class="layer"><div class="layer-tag">第 1 层</div><div class="layer-body">7, 8</div></div>
+  <div class="layer"><div class="layer-tag l2">第 2 层</div><div class="layer-body">2, 4, 5, 6</div></div>
+  <div class="layer"><div class="layer-tag l3">第 3 层</div><div class="layer-body">3, 9</div></div>
+  <div class="layer"><div class="layer-tag l4">第 4 层</div><div class="layer-body">1</div></div>
+  <div class="card"><p>PPT 第 10 页多级递阶有向图文字（自上而下）：<code class="inline">8 7 / 6 5 4 2 / 3 9 / 1</code>，与表 4 数字一致（顺序不同）。</p>
+    <p style="margin-bottom:0">论文第 7 页实用方法层次化原文：「该系统中的要素可以分为<strong>三个层次</strong>：S7,S8 为第一层次，S2,S4,S5,S6,S9 属于第二层次，S3 属于第三层次，S1 为第四层次。与前面使用规范方法得到的多级低阶有向图对比，发现结果一致。」</p></div>
+  <div class="sec-title">实用方法 3 步（论文第 6–8 页）</div>
+  <ol class="styled">
+    <li>判定二元关系，建立可达矩阵及其缩减矩阵：方格图用 V / A / X 标识（V 行要素直接影响列要素，A 列要素对行要素有直接影响，X 行列互相影响），加单位矩阵得可达矩阵。</li>
+    <li>对缩减矩阵层次化处理：「在具有强连接关系的要素（S7 与 S8，S5 与 S9）中去除 S8 和 S9，得到缩减可达矩阵 M′」；再按每行「1」的多少由少到多排列，从左上到右下依次分解最大单位矩阵，得 M″。</li>
+    <li>建立解释结构模型（图 3）。</li>
+  </ol>
+  <div class="sec-title">分析结论（论文第 8 页，5 点，采用 PPT 编号体系）</div>
+  <div class="card"><ol class="styled">
+    <li>表层影响因素是教学视频 (S7) 和学习任务 (S8)。中层是信息技术 (S1)、教学能力 (S4)、学习态度 (S5) 和自主学习能力 (S6)。深层又分两个层次三个因素：评价与反馈 (S9)、师生关系 (S3) 和政策制度 (S2)。</li>
+    <li>直接因素是教学视频 (S7) 和学习任务 (S8)，是翻转课堂课程体系的两大重要组成部分；另有信息技术 (S1) 也会对教学效果产生直接影响。</li>
+    <li>老师的教学能力 (S4) 决定教学视频 (S7) 和学习任务 (S8) 的质量；老师应根据学生的学习态度 (S5) 和自主学习能力 (S6) 及时调整二者。</li>
+    <li>融洽的师生关系 (S3) 与学习态度 (S5) 紧密相关；老师最终确定的评价考核 (S9) 形式与指标（考试难度、作品完成周期）会一定程度上影响学习态度 (S5) 和师生关系 (S3)。</li>
+    <li>最底层（深层）的影响因素是政策制度 (S2)，指学校树立翻转课堂的规范标准和国家的推动性政策（影响信息技术 S1 的发展）；评价与反馈 (S9) 用于考察是否达成了政策制度的标准。</li>
+  </ol>
+    </div>
+  <div class="sec-title">结论与建议（论文第 9 页 / PPT 第 12 页，4 条）</div>
+  <div class="steps">
+    <div class="step"><strong>重新构建教师角色</strong>：教师 + 视频研发者 + 沙龙/实践引导者 + 辅导者，对教学能力、时间精力要求更高。</div>
+    <div class="step"><strong>重视视频和学习任务的设计</strong>：视频要结构合理、条理清晰、声画清晰、互动性强、有吸引力、能引导思考（巧用停顿）；提供引导性强、结构清晰的视频副本；学习任务要尊重学生个性、认知及情感需求，创造性设计探究活动和交流活动；教师要成为课堂中的组织者、参与者和对话者。</div>
+    <div class="step"><strong>改变（重视）师生关系</strong>：从传统的「控制」「对立」走向「交往」「对话」。</div>
+    <div class="step"><strong>政策制度的持续支持</strong>：主流教室设计不适合交流沟通（讲台立于教室前方且高于学生座位、学生座位不可移动等是待改善的硬件阻力）；国内高校普遍重科研轻教学，可考虑推广名师视频、标化设计流程实现课程可复制性，甚至将翻转课堂教学效果纳入考核、评优体系。</div>
+  </div></div>
+<h2 class="tab-head">📚 五篇应用文献</h2>
+<div class="section"><div class="sec-title">① 医院经营效益的解释结构模型（2 页）</div>
+  <div class="card"><div class="card-title">研究对象与要素</div><p>期刊栏目「经济论丛」，作者◆李红（保定市第三医院）。关键问题：<strong>医院经营效益欠佳 S0</strong>。表 1「主要导致因素」：1 总体服务质量不佳、患者数量少 S1；2 高精尖的医疗技术和医疗设备缺乏 S2；3 服务态度等医疗服务软件有待提高 S3；4 关键人才缺乏 S4；5 薪酬激励等管理制度体系欠缺 S5；6 医疗服务监督不力 S6；7 医院信息化水平不足 S7；8 医院各科室间协调配合不力 S8；9 医院资源配置不当 S9；10 医院发展规划不明确 S10；11 医院组织结构及职能划分混乱 S11。</p>
+    <p style="margin-bottom:0"> 原文称「影响医院经营效益的主要导致要素有 10 个」，但表内列出 S0 及 1–11 共 11 个因素；表 2 说明写「i，j = 0，1，2，……7」与 12×12 矩阵不符。</p></div>
+  <div class="card"><div class="card-title">方法特点与分级结果</div>
+    <p>「由于医院经营效益的各个影响因素间存在关系的复杂性和非直接性，要直接得出系统各因素的邻接矩阵比较困难……可以根据可达矩阵系统因素的关联情况，<strong>直接由系统因素的关系得出可达矩阵</strong>，这在面向社会经济系统的因素关系分析中更为可行」；填影响关系表（Si 对 Sj 有影响填 1，无影响填 0；对有相互影响的因素取影响大的一方），计算 R(Sᵢ)、A(Sᵢ)、R∩A，再做区域划分、级间划分和强连通块划分。</p>
+    <div class="layer"><div class="layer-tag">L1</div><div class="layer-body">{S0}</div></div>
+    <div class="layer"><div class="layer-tag l2">L2</div><div class="layer-body">{S1}</div></div>
+    <div class="layer"><div class="layer-tag l2">L3</div><div class="layer-body">{S2，S3，S4}</div></div>
+    <div class="layer"><div class="layer-tag l3">L4</div><div class="layer-body">{S7，S8}</div></div>
+    <div class="layer"><div class="layer-tag l3">L5</div><div class="layer-body">{S6，S9，S10}</div></div>
+    <div class="layer"><div class="layer-tag l4">L6</div><div class="layer-body">{S5，S11}</div></div>
+    <p style="margin-bottom:0"><strong>四个最低一级导致因素与对策：</strong>①医院发展规划不合理（人才规划、信息化规划、高精尖技术设备规划缺失）；②薪酬激励等制度不健全；③资源配置不当；④组织结构和职能配置混乱。原文对策：「关键是要做好科学合理的中远期发展规划，加强薪酬激励等制度体系建设。厘清组织结构和职能配置，优化配置医院各种资源……必须从以上的几个方面同时着手。」</p></div>
+  
+  <div class="sec-title">② 基于解释结构模型的城市轨道交通系统优化（7 页）</div>
+  <div class="card"><p>《北京交通大学学报》第 35 卷第 5 期，2011 年 10 月，作者李春。目标：用 ISM 对城市轨道交通系统体系结构框架进行优化分析，搭建基本顶层框架模型。引言数据：「据国家统计局最近数据, 我国目前设市的城市达 650 余个, 其中百万人口以上的特大城市 120 多个」。表 1 给出 <strong>15 个功能要素 S1–S15</strong>：S1 列车运行安全防护系统(ATP)、S2 列车定位与自动跟踪系统、S3 列车操纵与速度控制系统(ATO)、S4 紧急事故处置及救援系统、S5 突发公共事件应急处置系统、S6 突发灾害应急处置系统、S7 旅客乘车服务系统、S8 运营设备与设施综合监控系统(ISCS)、S9 自动售检票系统、S10 客流信息实时预报与分流提示系统、S11 列车运行调度系统、S12 营运管理信息系统、S13 运营企业资源管理信息系统、S14 业务办公自动化系统、S15 运营经济成本核算系统。服务目标为「安全、优质、高效、经济」。</p></div>
+  <div class="card"><div class="card-title">建模与分级结果（数字照抄）</div>
+    <p>结构建模：专家分析法构建邻接矩阵 A → 按布尔算法由 <code class="inline">A+I ≠ (A+I)² = (A+I)³</code> 求可达矩阵 → 计算 R、A → 区域划分 → 级间划分（依据 <code class="inline">R(nᵢ)=R(nᵢ)∩A(nᵢ)</code>）→ 强连通块划分。共同集 <code class="inline">T = {2, 6, 9, 12, 13}</code>，「整个城市轨道交通系统可划分为 5 个连通域」：{1,2,3,4,5,7,11}、{1,3,4,5,6,7,8,10,11}、{12,14}、{7,8,9,10,15}、{13,14,15}。</p>
+    <div class="layer"><div class="layer-tag">最上级 L1</div><div class="layer-body">{1, 7, 8, 14}</div></div>
+    <div class="layer"><div class="layer-tag l2">L2</div><div class="layer-body">{5, 10, 12, 15}</div></div>
+    <div class="layer"><div class="layer-tag l3">L3</div><div class="layer-body">{3, 4, 9, 13}</div></div>
+    <div class="layer"><div class="layer-tag l4">L4</div><div class="layer-body">{11}</div></div>
+    <div class="layer"><div class="layer-tag l4">L5</div><div class="layer-body">{2, 6}</div></div>
+    <p style="margin-bottom:0">「以上要素 3 和 4 的行和列完全相同，是强连通块，取一个代表即可。」表 3 把 15 个子系统归为 4 大类：行车安全保障系统、旅客服务保障系统、公共安全保障系统、运营资源保障及管理信息系统。</p></div>
+  <div class="alert alert-blue"><strong>方法批评（第 6–7 页）：</strong>采用 ISM「最大的问题是<strong>推移律的假定</strong>」，实际要素间有时有反馈关系、有时仅是信号关联，「关系」的松紧耦合由专家小组主观讨论确定，有时会造成客观结果很大偏差；可用「模糊偏好」「模糊聚类」优化，但会增加客观上的复杂性。数学计算得出的结构模型仅提供参考，须「再次回到专家系统，进行实际环境的模拟和优化」。</div>
+  <div class="sec-title">③ 基于解释结构模型的煤矿安全主要影响因素分析（3 页）</div>
+  <div class="card"><p>《统计与决策》2010 年第 19 期（总第 319 期）178–180 页，作者关维娟、何刚、陈清华、唐明云（安徽理工大学）。摘要：「筛选并确定了煤矿安全的 <strong>48 个主要影响因素</strong>……<strong>员工自主管理、安全素质等 26 个因素</strong>对煤矿安全产生直接影响，是表层直接影响因素；<strong>从业年限、人力资源管理等 18 个因素</strong>为中间层间接影响因素；<strong>安全文化、国家行业法律法规等 4 个因素</strong>为深层根本影响因素。」正文「本文建立了解释结构模型的 <strong>49 个要素</strong>」，S49 为「煤矿安全水平」，影响因素为 S1–S48。</p>
+    <p>要素按人的层面、自然条件层面、安全管理层面、装备水平层面、法制监管层面、经济利益层面、安全科技层面分类；举例：S1 安全素质、S3 自主管理、S17 安全文化、S18 瓦斯及煤尘、S27 通风系统、S38 国家法律法规、S44 国家宏观调控、S47 超产、S48 开采设计、S49 煤矿安全水平。</p></div>
+  <div class="card"><div class="card-title">建模与结论</div>
+    <p>建立 49 阶关联矩阵 R（「1」有直接影响，「0」无直接影响），<code class="inline">M=(R+I)⁽ⁿ⁺¹⁾=(R+I)ⁿ</code>，通过 Matlab 得 <code class="inline">M=(R+I)⁷</code>；用 <code class="inline">R(Sᵢ)∩A(Sᵢ)=R(Sᵢ)</code> 判高层级。结果：「煤矿安全系统是一个具有 <strong>10 级的多层级递阶结构</strong>」——第二级因素为表层直接影响因素；第三至七级为中层间接影响因素；第八至十级（国家行业法律法规、政府安全监察体系、煤矿自身安全监管体系、安全文化等）为深层根本因素。</p>
+    <p style="margin-bottom:0"><strong>对策：</strong>「要根本性提高煤矿安全水平，需要从制定完善的国家法律法规、规范政府监察体系、提高煤矿自身监管水平和加强煤矿企业安全文化建设入手」。</p></div>
+  
+  <div class="sec-title">④ 基于解释结构模型的电子商务项目风险分析（3 页）</div>
+  <div class="card"><p>《中国管理信息化》2010 年 12 月第 13 卷第 24 期，69–71 页，作者费小燕（佛山职业技术学院）。「将影响电子商务项目成功的风险分成 <strong>12 种</strong>」：S1 项目团队、S2 物理风险、S3 信息传达风险、S4 技术风险、S5 项目规模风险、S6 商业风险、S7 客户相关风险、S8 管理风险、S9 人员风险、S10 安全与信誉风险、S11 市场环境、S12 需求不明确。</p></div>
+  <div class="card"><div class="card-title">建模与三层结果</div>
+    <p>二元关系图符号：∨ 上位因素影响下位因素，∧ 下位因素影响上位因素，× 相互影响，O 无关系。关联矩阵 A 取值原则 4 条。布尔运算得 <code class="inline">(A+I)² ≠ (A+I)³ = (A+I)⁴</code>，故 <code class="inline">M = (A+I)³</code>。划去行列完全相同的 S1、S3、S4、S5、S8、S9、S10 得缩减矩阵 M′；M\* 行列顺序为 S2、S6、S12、S7、S11。</p>
+    <div class="layer"><div class="layer-tag">第一层</div><div class="layer-body">S2 物理风险、S6 商业风险（表层 / 直接风险，可控性最强）</div></div>
+    <div class="layer"><div class="layer-tag l2">第二层</div><div class="layer-body">S1、S3、S4、S5、S8、S9、S10、S12（中层，可控性较强，应着重分析和控制）</div></div>
+    <div class="layer"><div class="layer-tag l3">第三层</div><div class="layer-body">S7 客户相关风险、S11 市场环境风险（深层，决定项目能否成功实施；对实施者不可控，须全过程密切关注并适应）</div></div>
+    <p style="margin-bottom:0"><strong>4 结论：</strong>ISM 是结构模型化技术的一种，以定性分析为主、属于概念模型，可把模糊不清的思想看法转化为直观的具有良好结构关系的模型；运用 ISM 找出递阶层次关系，使管理者在不能全面兼顾时抓住主要矛盾和根本矛盾，寻找合理措施，提高管理效率。</p></div></div>
+<h2 class="tab-head">🧭 各文共用的 ISM 方法要点</h2>
+<div class="section"><div class="sec-title">定义与起源</div>
+  <div class="card"><p>解释结构模型法 Interpretative Structural Modeling（ISM）是<strong>结构模型化技术的一种</strong>，<strong>1973 年由美国 J·华费尔教授</strong>（城轨作「J. 华费尔特教授」，电商作「Warfield 教授」）为分析复杂的社会经济系统有关问题而开发；特点是将复杂系统分解为若干系统要素，利用实践经验、知识及计算机帮助，最终构成一个<strong>多级递阶的结构模型</strong>；属于<strong>概念模型</strong>，以定性分析为主，可把模糊不清的思想、看法转化为直观的具有良好结构关系的模型。</p></div>
+  <div class="sec-title">两套工作程序表述</div>
+  <div class="compare-grid">
+    <div class="compare-card"><div class="compare-head b">医院论文 · 6 步</div><ul class="compare-body"><li>1 组织实施 ISM 小组（成员一般 <strong>10 人左右</strong>为宜）</li><li>2 设定关键问题（须以文字形式作出规定）</li><li>3 选择构成系统的要素（制定要素明细表备用）</li><li>4 例举各导致因素的相关性，建立可达矩阵</li><li>5 对可达矩阵分解后建立结构模型</li><li>6 根据结构模型建立解释结构模型，并对层次陈列结果进行相关分析</li></ul></div>
+    <div class="compare-card"><div class="compare-head g">城轨论文 · 6 步</div><ul class="compare-body"><li>¹ 实施 ISM 小组（<strong>技术专家、协调人、参与者</strong>三方面人员）</li><li>º 设定关键问题，选择导致因素，建立系统要素关系表</li><li>» 列举各导致因素的相关性</li><li>¼ 按关联强度建立<strong>邻接矩阵</strong></li><li>½ 通过矩阵运算求出<strong>可达矩阵</strong></li><li>¾ 对可达矩阵分解后建立结构模型</li></ul></div>
+    <div class="compare-card"><div class="compare-head r">集合与判定</div><ul class="compare-body"><li>可达集 R(Sᵢ)：由 Sᵢ 到达的诸要素</li><li>先行集/前因集 A(Sᵢ)：可到达 Sᵢ 的诸要素</li><li>共同集 C 或 T = R∩A</li><li>满足 <strong>R(Sᵢ)∩A(Sᵢ)=R(Sᵢ)</strong> 者为最高级/高层级要素</li><li>去掉最高级要素后重复，即可分层</li></ul></div>
+  </div>
+  <div class="sec-title">各文求可达矩阵的幂次对照</div>
+  <table><tr><th>文献</th><th>布尔运算式</th><th>可达矩阵</th></tr>
+    <tr><td>翻转课堂论文</td><td>(A+I)ʳ = (A+I)ʳ⁻¹ 时收敛（MATLAB 编程，附录给出程序）</td><td>M = (A+I)ʳ⁻¹</td></tr>
+    <tr><td>医院论文</td><td>不由邻接矩阵推算，「直接由系统因素的关系得出可达矩阵」</td><td>影响关系表（取影响大的一方）</td></tr>
+    <tr><td>城轨论文</td><td>A+I ≠ (A+I)² = (A+I)³</td><td>M = (A+I)²（原文称按布尔算法计算）</td></tr>
+    <tr><td>煤矿论文</td><td>M=(R+I)⁽ⁿ⁺¹⁾=(R+I)ⁿ ≠ … ≠ (R+I)</td><td>M = (R+I)⁷</td></tr>
+    <tr><td>电商论文</td><td>(A+I)² ≠ (A+I)³ = (A+I)⁴</td><td>M = (A+I)³</td></tr>
+  </table>
+  <div class="alert alert-blue"><strong>共同后续步骤：</strong>区域划分 → 级间划分 → 强连通块划分；缩减矩阵 M′ 与层次化处理矩阵 M\*（按每行「1」的个数由少到多排列，从左上到右下分解最大单位矩阵）；最后绘制递阶有向图并写成解释结构模型与对策。</div>
+  <div class="sec-title">与讲义口径的对照</div>
+  <table><tr><th>项目</th><th>第五讲讲义</th><th>应用文献</th></tr>
+    <tr><td>提出者与年份</td><td>美国华费尔特教授，1973</td><td>J·华费尔 / J. 华费尔特 / Warfield，1973</td></tr>
+    <tr><td>可达矩阵</td><td>M=(A+I)ʳ，Ar−1=Ar 时 Ar−1=M</td><td>各文收敛幂次不同，均按布尔代数</td></tr>
+    <tr><td>分层依据</td><td>规范方法 C(Si)=R(Si)；实用方法按每行 1 的个数重排并分解最大单位矩阵</td><td>R(Sᵢ)∩A(Sᵢ)=R(Sᵢ)；M\* 分解最大单位矩阵</td></tr>
+    <tr><td>缩减</td><td>强连接要素只保留代表要素</td><td>划去行列完全相同的节点（电商划去 7 个）</td></tr>
+    <tr><td>局限</td><td>级与级间不存在反馈回路；逻辑关系依赖经验</td><td>城轨：最大的问题是「推移律的假定」</td></tr>
+  </table></div>
+<h2 class="tab-head">❓ 重点问答</h2>
+<div class="section"><div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">翻转课堂汇报范例的完整结构是什么？为什么它适合作为课程论文模板？</div><div class="qa-a">结构：选题与问题（翻转课堂定义、3 个问题、28.6% 数据）→ 要素体系表（9 个因素、6 个维度）→ 邻接矩阵 A → 可达矩阵 M（MATLAB）→ 可达集/先行集/共同集与区域判定 → 表 4 级间分解（4 层）→ 多级递阶有向图 → 基于模型的 5 点分析 → 4 条结论与建议 → 附录程序。它同时演示了规范方法与实用方法，并给出「表层/中层/深层」的结论写法与由结构反推对策的论证链条，正好覆盖第 9 单元 ISM 分组作业的全部要求。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">翻转课堂案例的表 4 四级分解结果是什么？</div><div class="qa-a">第 1 层：7, 8；第 2 层：2, 4, 5, 6；第 3 层：3, 9；第 4 层：1。PPT 第 10 页递阶图文字自上而下为 8 7 / 6 5 4 2 / 3 9 / 1，与表 4 数字一致。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">电子商务项目风险的三层结果与管理对策是什么？</div><div class="qa-a">第一层 S2 物理风险、S6 商业风险——最直接、最易发生作用但可控性最强，细致分析严格控制即可把不确定性降到最低；第二层 S1、S3、S4、S5、S8、S9、S10、S12——受第三层影响又直接作用于第一层，可控性较强，管理者应着重分析和控制；第三层 S7 客户相关风险、S11 市场环境风险——最深层、决定项目能否成功实施，对实施者不可控，但可全过程密切关注并努力适应其变化。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">城市轨道交通文献如何批评 ISM 方法？</div><div class="qa-a">「采用 ISM 最大的问题是<strong>推移律的假定</strong>」：实际要素间有时有反馈关系、有时仅是信号关联；「关系」的松紧耦合由专家小组主观讨论确定，有时会造成客观结果很大偏差；可用「模糊偏好」和「模糊聚类」优化，但会增加客观上的复杂性。因此数学计算得出的结构模型仅提供参考依据，须「再次回到专家系统，进行实际环境的模拟和优化，才能得到最终的解释结构模型」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">医院经营效益文献为什么不从邻接矩阵推算可达矩阵？</div><div class="qa-a">因为「医院经营效益的各个影响因素间存在关系的复杂性和非直接性，要直接得出系统各因素的邻接矩阵比较困难」，所以根据可达矩阵系统因素的关联情况，<strong>直接由系统因素的关系得出可达矩阵</strong>；原文认为这在面向社会经济系统的因素关系分析中更为可行。做法是填影响关系表：Si 对 Sj 有影响填 1，无影响填 0；对有相互影响的因素取影响大的一方。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">煤矿安全文献给出的分层计数与结论是什么？</div><div class="qa-a">摘要：48 个主要影响因素中，26 个（员工自主管理、安全素质等）为表层直接影响因素，18 个（从业年限、人力资源管理等）为中层间接影响因素，4 个（安全文化、国家行业法律法规等）为深层根本影响因素。正文：49 个要素（S49 为煤矿安全水平）、10 级多层级递阶结构，第二级为表层，第三至七级为中层，第八至十级为深层。对策：从完善国家法律法规、规范政府监察体系、提高煤矿自身监管水平、加强安全文化建设入手。</div></div></div>
+<h2 class="tab-head">✏️ 自测题</h2>
+<div class="section"><div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>写出翻转课堂案例表 4 的四层分解结果，以及 PPT 第 4 页的调查数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>第 1 层 7,8；第 2 层 2,4,5,6；第 3 层 3,9；第 4 层 1。调查数据：仅有 <strong>28.6%</strong> 的学生认为翻转课堂上气氛活跃。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出医院经营效益文献 L1–L6 的分级结果。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L1={S0}；L2={S1}；L3={S2,S3,S4}；L4={S7,S8}；L5={S6,S9,S10}；L6={S5,S11}。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出城市轨道交通文献的 5 级划分与共同集 T。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>T={2,6,9,12,13}；L1={1,7,8,14}；L2={5,10,12,15}；L3={3,4,9,13}；L4={11}；L5={2,6}。要素 3 和 4 的行列完全相同，是强连通块，取一个代表即可。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出电子商务项目风险文献的三层结果与可达矩阵表达式。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>(A+I)²≠(A+I)³=(A+I)⁴，故 M=(A+I)³。第一层 S2、S6；第二层 S1、S3、S4、S5、S8、S9、S10、S12；第三层 S7、S11。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>填空：煤矿安全文献共 ______ 个要素、______ 个主要影响因素，表层/中层/深层分别为 ______ / ______ / ______ 个，可达矩阵 M=______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>49；48；26；18；4；M=(R+I)⁷。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>把五篇文献的可达矩阵求法各写一句。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>翻转课堂：(A+I)ʳ=(A+I)ʳ⁻¹ 收敛（MATLAB）；医院：直接由因素关系得出可达矩阵；城轨：A+I≠(A+I)²=(A+I)³；煤矿：M=(R+I)⁷；电商：(A+I)²≠(A+I)³=(A+I)⁴，M=(A+I)³。</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">核心记忆点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>翻转课堂范例</strong>：9 要素、两套编号、表 3、表 4 四层、5 点分析、4 条建议、28.6%。最可能作为「给出一个 ISM 应用，请说明其建模流程与结论」的题型。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>四组分级数字</strong>：翻转课堂 7,8 / 2,4,5,6 / 3,9 / 1；医院 L1–L6；城轨 L1–L5；电商三层。数字不要串。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>方法变体</strong>：可达矩阵的四种幂次写法与「医院直接写可达矩阵」的特殊做法；城轨对「推移律假定」的批评。</div></div></div>
+</div>
+<div class="chapter">
+<h1 class="chapter-h1">名词 · 公式 · 模型速查</h1>
+<div class="chapter-sub">全书术语、公式、模型流程、年份人物、关键数字一页速查</div>
+<h2 class="tab-head">📋 速查索引</h2>
+<div class="section"><div class="sec-title">全书单元地图</div>
+  <div class="mindmap"><div class="mindmap-center">管理系统工程 · 全书速查</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">课程讲义 1–3</div><ul class="branch-body">
+        <li>1 绪论：泡茶问题、线性规划引题</li>
+        <li>2 系统与系统思想：属性、分类、结构功能、思想演变</li>
+        <li>3 系统工程概述：三论、三阶段、定义、基本观点</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">课程讲义 4–6</div><ul class="branch-body">
+        <li>4 方法论：霍尔 / 切克兰德 / SA / 七步成诗</li>
+        <li>5 结构化模型：ISM 实用与规范方法</li>
+        <li>6 系统动力学：流图与 DYNAMO 方程</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">案例与讨论</div><ul class="branch-body">
+        <li>7 曼哈顿计划、8 贝尔电话实验室</li>
+        <li>9 都江堰 / 港珠澳大桥 / ISM 分组讨论</li>
+        <li>10 ISM 应用文献与课程论文范例</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">六个速查表</div><ul class="branch-body">
+        <li>名词与缩写 · 公式与规则</li><li>模型流程主线 · 年份与人物</li>
+        <li>关键数字 · 自测题</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="sec-title">一条贯穿全书的逻辑链</div>
+  <div class="flow"><span>系统是什么（第 2 讲）</span><i>→</i><span>系统工程是什么（第 3 讲）</span><i>→</i><span>怎么按程序做（第 4 讲）</span><i>→</i><span>怎么把结构建出来（第 5 讲 ISM）</span><i>→</i><span>怎么把动态行为仿出来（第 6 讲 SD）</span><i>→</i><span>在真实复杂系统中验证（第 7–10 单元）</span></div>
+  <div class="alert alert-blue">两条常考对照：<strong>ISM = 静态的层次结构（无反馈回路）</strong> vs <strong>SD = 动态的多重信息反馈（有时滞、反直观）</strong>；<strong>霍尔 = 优化分析 / 定量 / 硬系统</strong> vs <strong>切克兰德 = 比较学习 / 定性定量结合 / 软系统</strong>。</div></div>
+<h2 class="tab-head">📖 名词与缩写</h2>
+<div class="section"><div class="sec-title">方法与模型缩写</div>
+  <table><tr><th>缩写 / 术语</th><th>含义</th><th>出处</th></tr>
+    <tr><td>SE</td><td>系统工程：开发、运行、革新大规模复杂系统所需思想、程序、方法的总和</td><td>第 3、4 讲</td></tr>
+    <tr><td>SA</td><td>系统分析：为决策者选择满意的系统方案提供决策依据的分析研究过程；SE 的核心内容</td><td>第 4 讲</td></tr>
+    <tr><td>ISM</td><td>解释结构模型（原文括注 Interactive Structure Modeling），1973 年美国华费尔特教授提出</td><td>第 5 讲</td></tr>
+    <tr><td>SD</td><td>System Dynamics 系统动力学，J.W. Forrester（MIT）</td><td>第 6 讲</td></tr>
+    <tr><td>DYNAMO</td><td>SD 使用的仿真语言，含 L / R / A / C / N 五类方程</td><td>第 6 讲</td></tr>
+    <tr><td>L / R / A</td><td>水准变量（Level）/ 速率变量（Rate）/ 辅助变量</td><td>第 6 讲</td></tr>
+    <tr><td>PERT / PPBS</td><td>计划评审技术（1958 北极星导弹）/ 规划、计划、预算系统（1962 美国国防部）</td><td>第 3 讲</td></tr>
+    <tr><td>JIS</td><td>日本工业标准，给出系统工程的定义之一</td><td>第 3 讲</td></tr>
+    <tr><td>IIASA</td><td>国际应用系统分析研究所，1972 年由 17 国在维也纳成立</td><td>第 3 讲</td></tr>
+    <tr><td>5W1H</td><td>What / Why / Who / Where / When / How，做好初步 SA 的基本线索</td><td>第 4 讲</td></tr>
+    <tr><td>80/20</td><td>麦肯锡第 3 步「淘汰非关键问题」与工作计划里程碑的思考方式</td><td>第 4 讲</td></tr>
+    <tr><td>ATP / ATO / ISCS / PIS / FAS</td><td>列车运行安全防护 / 列车操纵与速度控制 / 综合监控 / 旅客信息 / 火灾自动报警系统</td><td>第 10 单元（城轨文献）</td></tr>
+  </table>
+  <div class="sec-title">矩阵与集合符号</div>
+  <table><tr><th>符号</th><th>含义</th></tr>
+    <tr><td>S / Rb</td><td>要素集合 / 二元关系集合；S = &lt;A, R&gt; 为系统形式化描述（第 2 讲）</td></tr>
+    <tr><td>A（邻接矩阵）</td><td>表示直接联系；行影响列；1 的个数 = 有向边数</td></tr>
+    <tr><td>A（方格图符号）</td><td>列要素直接影响行要素；与邻接矩阵 A 不同</td></tr>
+    <tr><td>A(Sᵢ)（先行集）</td><td>可到达 Si 的诸要素，看列（mji=1）</td></tr>
+    <tr><td>R(Sᵢ)（可达集）</td><td>由 Si 可到达的诸要素，看行（mij=1）</td></tr>
+    <tr><td>C(Sᵢ) / T（共同集）</td><td>R∩A，即交集</td></tr>
+    <tr><td>B(S) / E(S)</td><td>起始集（只影响别人、输入要素）/ 终止集（最高级要素）</td></tr>
+    <tr><td>M / M′</td><td>可达矩阵 / 缩减可达矩阵</td></tr>
+    <tr><td>M(P) / M(L)</td><td>区域划分后的块对角矩阵 / 级位划分后的区域块三角矩阵</td></tr>
+    <tr><td>M′(L) / M″(L) / A′</td><td>强连接缩减矩阵 / 剔除超级关系后的矩阵 / 骨架矩阵（= M″(L) − I）</td></tr>
+    <tr><td>∏(S) / ∏(P)</td><td>区域划分结果 P1…Pm / 级位划分结果 L1…Ll</td></tr>
+    <tr><td>V / X（方格图）</td><td>行要素直接影响列要素 / 行列要素互相影响；加括号表示递推二元关系</td></tr>
+    <tr><td>ψ / ∅ / Φ</td><td>空集（不同文献记法不同）</td></tr>
+    <tr><td>Rᵗ</td><td>传递 t 次的间接联系</td></tr>
+  </table>
+  <div class="sec-title">易混术语速辨</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">结构 vs 功能</div><div class="def">内在组织方式（内部秩序） vs 同环境联系的外在活动形式（外部秩序）。</div></div>
+    <div class="concept-item"><div class="term">回路 vs 环</div><div class="def">经其它节点各一次回到该节点 vs 有向边直接连回本节点。</div></div>
+    <div class="concept-item"><div class="term">传递性 vs 强连接</div><div class="def">间接联系（SiRSj、SjRSk ⇒ SiRSk） vs 互相影响（要素间存在替换性）。</div></div>
+    <div class="concept-item"><div class="term">最优 vs 满意</div><div class="def">整体最优化是目标导向；满意性是多目标冲突下的现实取舍。</div></div>
+    <div class="concept-item"><div class="term">硬系统 vs 软系统</div><div class="def">物理型、机理明显、可定量、良好结构 vs 生物型/社会型、机理不清、较难定量、不良结构。</div></div>
+    <div class="concept-item"><div class="term">方法论层次 vs 技术层次</div><div class="def">思想、程序、基本原则（霍尔、切克兰德） vs 具体方法（模型化、SA、评价、仿真）。</div></div>
+  </div></div>
+<h2 class="tab-head">🧮 公式与规则</h2>
+<div class="section"><div class="sec-title">一、第一讲 · 两个引题</div>
+  <div class="formula-box"><div class="formula-name">泡茶问题总时间</div>
+    <div class="formula-body">甲 = 1 + 0.5 + 0.3 + 15 + 2 + 2.2 = 21
+乙 = 1 + 1 + 1 + 0.5 + 0.3 + 15 + 2.2 = 21
+丙 = 1 + 0.5 + (0.3 + 15) + 2.2 = 19   ← 最优</div></div>
+  <div class="formula-box"><div class="formula-name">产品结构优化（线性规划）</div>
+    <div class="formula-body">max  10x₁ + 18x₂
+s.t. 5x₁ + 2x₂ ≤ 170   （B1 储量）
+     2x₁ + 3x₂ ≤ 100   （B2 储量）
+     x₁  + 5x₂ ≤ 150   （B3 储量）
+     x₁ ≥ 0，x₂ ≥ 0</div>
+    </div>
+  <div class="sec-title">二、第二讲 · 系统形式化</div>
+  <div class="formula-box"><div class="formula-name">系统的形式化描述</div><div class="formula-body">S = &lt;A, R&gt;</div>
+    <div class="formula-note">A 为全部元素构成的集合，r 记元素间关系，R 为所有关系的集合；A 中不存在相对于 R 的孤立的元。</div></div>
+  <div class="sec-title">三、第五讲 · ISM 核心公式</div>
+  <div class="formula-box"><div class="formula-name">二元关系集合与可达矩阵</div>
+    <div class="formula-body">Rb = { (Si, Sj) | Si、Sj ∈ S，SiRSj，i、j = 1,2,…,n }
+M = (A + I)ʳ
+A1 = (A+I)，A2 = (A+I)² = A1²，…，Ar−1 = (A+I)ʳ⁻¹
+若 A1 ≠ A2 ≠ … ≠ Ar−1 = Ar（r &lt; n−1），则 Ar−1 = M</div>
+    <div class="formula-note">布尔代数法则：1+1=1，1+0=0+1=1，1×1=1，1×0=0×1=0。</div></div>
+  <div class="formula-box"><div class="formula-name">三个集合与两条判定规则</div>
+    <div class="formula-body">R(Si) = { Sj | Sj∈S，mij = 1 }              （看行）
+A(Si) = { Sj | Sj∈S，mji = 1 }              （看列）
+C(Si) = { Sj | Sj∈S，mij = 1 且 mji = 1 }   （交集）
+
+区域划分：R(bu) ∩ R(bv) ≠ ψ → 同一区域；= ψ → 至少两个区域
+级位划分：C(Si) = R(Si) → 当前最高级要素
+骨架矩阵：A′ = M″(L) − I</div></div>
+  <div class="formula-box"><div class="formula-name">矩阵变换主线（必背）</div>
+    <div class="formula-body">M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)</div>
+    <div class="formula-note">区域划分 → 级位划分 → 强连接缩减 → 剔除超级二元关系 → 去掉自身关系 → 绘图。</div></div>
+  <div class="sec-title">四、第六讲 · DYNAMO 五类方程</div>
+  <div class="formula-box"><div class="formula-name">基本方程</div>
+    <div class="formula-body">L   L1·K = L1·J + DT*(RI·JK − RO·JK)
+R   R1·KL = f ( L1·K, A1·K, … )
+A   A1·K = g ( L1·K, A2·K, R1·JK, … )
+C   C1 = 数值
+N   L1 = 数值   或「L1 = L10，L10 = 数值」</div></div>
+  <div class="formula-box"><div class="formula-name">一阶正反馈（人口）/ 一阶负反馈（库存）</div>
+    <div class="formula-body">人口：L P·K=P·J+DT*PR·JK；N P=100；R PR·KL=C1*P·K；C C1=0.02
+库存：L I·K=I·J+DT*R1·JK；N I=1000；R R1·KL=D·K/Z；A D·K=Y−I·K；C Z=5；C Y=6000</div></div>
+  <div class="sec-title">五、流程类「公式」</div>
+  <table><tr><th>流程</th><th>步骤链</th></tr>
+    <tr><td>泡茶工程经验总结 7 步</td><td>确定问题 → 目标分析 → 需求分析 → 方案策划 → 系统分析 → 决策建议 → 方案实施</td></tr>
+    <tr><td>SA 基本过程</td><td>认识问题 → 探寻目标 → 综合方案 → 模型化 → 仿真分析 → 系统评价 → 优化或决策</td></tr>
+    <tr><td>方案状态演化</td><td>可行方案 → 非劣方案 → 经排序的非劣方案</td></tr>
+    <tr><td>麦肯锡七步成诗</td><td>陈述问题 → 分解问题 → 淘汰非关键 → 工作计划 → 关键分析 → 综合论证 → 讲述来龙去脉</td></tr>
+    <tr><td>ISM 实用化 6 步</td><td>方格图定关系 → 可达矩阵 → 缩减矩阵 → 层次化 → 多级递阶有向图 → 解释结构模型</td></tr>
+    <tr><td>ISM 规范方法 4 阶段</td><td>区域划分 → 级位划分 → 骨架矩阵 → 多级递阶有向图</td></tr>
+    <tr><td>SD 流图绘制 4 步</td><td>明确问题与要素 → 因果回路图 → 确定 L/R/A 变量 → 形成子结构及流图</td></tr>
+    <tr><td>霍尔时间维 7 阶段</td><td>规划 → 拟定方案 → 系统研制 → 生产 → 安装 → 运行 → 更新</td></tr>
+  </table></div>
+<h2 class="tab-head">🗓 年份与人物</h2>
+<div class="section"><div class="sec-title">系统工程发展年表</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">1940</div><div class="tl-body">美国贝尔电话实验室首次提出「系统工程」名称（第三讲第 4 页）。</div></div>
+    <div class="tl-item"><div class="tl-date">1940 – 1945</div><div class="tl-body">二战期间产生运筹学；美国提出「曼哈顿」计划。</div></div>
+    <div class="tl-item"><div class="tl-date">1945 / 1950</div><div class="tl-body">美国兰德公司发明系统分析方法；麻省理工学院开设系统工程——运用数学方法研究管理问题。</div></div>
+    <div class="tl-item"><div class="tl-date">1948</div><div class="tl-body">维纳《控制论》、香农「A Mathematical Theory of Communication」、贝塔朗菲开始讲授 General System Theory——「三论」同年。</div></div>
+    <div class="tl-item"><div class="tl-date">1957 / 1958 / 1962 / 1963</div><div class="tl-body">哥德与麦克霍尔《系统工程》；北极星导弹 PERT；美国国防部 PPBS；美国大学设系/专业与学科委员会（1964 起年会）。</div></div>
+    <div class="tl-item"><div class="tl-date">1965 / 1969</div><div class="tl-body">《系统工程手册》出版（成熟标志）；阿波罗 11 号登月成功；霍尔三维结构（1969）；贝尔实验室 UNIX / C / CCD。</div></div>
+    <div class="tl-item"><div class="tl-date">1972 / 1973 / 1978 / 1980</div><div class="tl-body">17 国在维也纳成立国际应用系统分析研究所；华费尔特提出 ISM（1973）；钱学森发表《一门组织管理的技术——系统工程》（1978）；中国系统工程学会成立（1980）。</div></div>
+  </div>
+  <div class="sec-title">系统动力学脉络（第 6 讲第 7 页）</div>
+  <div class="flow"><span>1959 Industrial Dynamics</span><i>→</i><span>1968 Principles of Systems</span><i>→</i><span>1969 Urban Dynamics</span><i>→</i><span>1971 World Dynamics</span><i>→</i><span>1972 SD</span></div>
+  <div class="sec-title">人物速查</div>
+  <table><tr><th>人物</th><th>关联知识点</th></tr>
+    <tr><td>钱学森</td><td>系统的定义；「系统工程是组织管理的技术」；1978 年发文</td></tr>
+    <tr><td>贝塔朗菲</td><td>系统是「相互作用的多元素的复合体」；1948 系统论、整体观念</td></tr>
+    <tr><td>维纳 / 香农</td><td>1948 控制论（信息与反馈的普遍性）/ 信息论（信源编码定理等三个定律）；香农 1941–1972 任职贝尔实验室 31 年</td></tr>
+    <tr><td>霍尔 / 切克兰德</td><td>1969 三维结构 / 20 世纪 70 年代中期软系统方法论（英国兰卡斯特大学）</td></tr>
+    <tr><td>笛卡儿</td><td>1637《方法论》四步骤与「怀疑一切」</td></tr>
+    <tr><td>华罗庚 / 李冰 / 丁渭 / 田忌</td><td>泡茶问题 / 都江堰、无坝引水 / 北宋皇宫修复「一举三役济」/ 赛马变阵</td></tr>
+    <tr><td>J.W. Forrester / 彼得·圣吉</td><td>SD 创立（MIT）/《第五项修炼》学习型组织</td></tr>
+    <tr><td>华费尔特（Warfield）</td><td>1973 年提出 ISM</td></tr>
+    <tr><td>格罗夫斯 / 奥本海默</td><td>曼哈顿计划军方主管 / 科学核心</td></tr>
+    <tr><td>James O'McKensey</td><td>1926 年创建麦肯锡公司，「七步成诗」</td></tr>
+  </table></div>
+<h2 class="tab-head">🔢 关键数字</h2>
+<div class="section"><div class="sec-title">课程与案例数字</div>
+  <table><tr><th>主题</th><th>数字</th></tr>
+    <tr><td>课程组织</td><td>32 学时 / 2 学分；全班分 6 组；闭卷考试；系统分析小组 3 人（第 4 讲第 31 页）</td></tr>
+    <tr><td>泡茶问题</td><td>洗壶 1、灌水 0.5、放壶 0.3、等水开 15、洗杯 1、找茶叶 1、泡茶 2.2（分）；甲 21、乙 21、丙 19</td></tr>
+    <tr><td>产品结构优化</td><td>B1/B2/B3 储量 170/100/150 kg；A1 耗 5/2/1，A2 耗 2/3/5；利润 10 / 18 元</td></tr>
+    <tr><td>阿波罗计划</td><td>11 年、255 亿美元、200 多所大学、80 多个机构、2 万多家企业、超 30 万人、1000 多万件零部件、上万种科学技术</td></tr>
+    <tr><td>火电厂案例</td><td>烟尘超标 4.84 倍、SO₂ 超标 10.84 倍；120 m 烟囱/22 万；除尘效率 93.8%→99%/70 万；换锅炉 200 万/年损失 11.76 万元；优质煤 85.53 kg/h、129.7 kg/h、节约 191.7 万元/年</td></tr>
+    <tr><td>锻造厂案例</td><td>年产 1.8 万根、年产值 130 万元、23 道工序；9 道 120–190 根、6 道 70–90 根、其余 30–45 根；投资上限 20 万元</td></tr>
+    <tr><td>曼哈顿计划</td><td>13 万余人、近 20 亿美元（≈2024 年 302 亿美元）、超九成经费建厂、10 余处地点、橡树岭耗全国 10% 电力、20 万平方米工厂</td></tr>
+    <tr><td>贝尔实验室</td><td>1925 成立、1950 年约 30% 专业人员在研究部门、放大倍数约 50→100、触须间距 0.05 毫米、香农 31 年、光纤 20→2.5 dB/km、2006 年合并 134 亿美元</td></tr>
+    <tr><td>都江堰</td><td>公元前 256 年、距今 2281 年、三大主体工程、120 多个附属渠堰、8 市 41 县、超 3000 万人口</td></tr>
+    <tr><td>港珠澳大桥</td><td>多花几十亿元、造价上千亿、120 年寿命、上万个传感器</td></tr>
+  </table>
+  <div class="sec-title">ISM 应用文献数字</div>
+  <table><tr><th>文献</th><th>数字</th></tr>
+    <tr><td>翻转课堂</td><td>9 个因素、6 个维度、四层递阶、28.6% 气氛活跃、表 4：7,8 / 2,4,5,6 / 3,9 / 1</td></tr>
+    <tr><td>医院</td><td>11 个导致因素（S1–S11）+ 关键问题 S0；6 级 L1–L6；ISM 小组一般 10 人左右</td></tr>
+    <tr><td>城轨</td><td>15 个功能要素、5 个连通域、5 级 L1–L5；设市城市 650 余个、百万人口以上特大城市 120 多个</td></tr>
+    <tr><td>煤矿</td><td>49 个要素（48 个影响因素）、26 / 18 / 4 分层、10 级递阶、M=(R+I)⁷</td></tr>
+    <tr><td>电商</td><td>12 种风险、M=(A+I)³、3 层；划去 7 个强连接节点</td></tr>
+  </table>
+  <div class="sec-title">均匀分布的高频填空点</div>
+  <div class="card"><ul class="styled">
+    <li>系统六大属性：集合性、目的性、相关性、整体性、层次性、环境适应性。</li>
+    <li>社会经济系统五特点：因果规律、多重反馈、反直观性、时滞、不适合直接试验。</li>
+    <li>系统工程六个基本观点：系统观点、整体最优化、满意性、综合运用技术、定性定量结合、实践性。</li>
+    <li>SD「四二三一」：状态/信息/决策/行动；L/R 变量；抉择性/自律性/非线性；反馈控制。</li>
+    <li>ISM 七要素例题最终分级：第 1 级 S1、S5；第 2 级 S2、S4、S6；第 3 级 S7、S3。</li>
+  </ul></div></div>
+<h2 class="tab-head">✏️ 综合自测</h2>
+<div class="section"><div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>默写 ISM 规范方法的矩阵变换主线，并写出每一步对应的操作。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M → M(P)（区域划分）→ M(L)（级位划分）→ M′(L)（强连接要素缩减）→ M″(L)（剔除超级二元关系）→ A′（减单位矩阵去掉自身关系）→ D(A′)（绘图）。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>对比霍尔三维结构与切克兰德方法论的三点不同，并写出共同前提。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>共同：均为系统工程方法论，都是问题导向，具有相应逻辑过程即注重程序及阶段。不同：领域（工程系统 / 社会经济与经营管理软系统）、核心（优化分析 / 比较学习）、基本方法（更多关注定量 / 定性或定性与定量有机结合）。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出 SA 的必须环节、六要素与五个特点。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>必须环节：认识问题、综合方案、系统评价（环境分析贯穿全过程）。六要素：问题、目的及目标、方案、模型、评价、决策者。五特点：问题导向；以整体为目标；多方案模型分析和选「优」；定量定性结合；多次反复进行。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出 DYNAMO 五类方程的代号，并说明 L 与 R 变量的区别。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L 水准、R 速率、A 辅助、C 常量、N 赋初值。L 是积累变量、可定义在任何时点；R 只在一个时段才有意义；决策者最关注/需输出的要素一般处理成 L；两个 L 或两个 R 不能直接相连。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>综合题：为什么 ISM 与 SD 对「反馈」的处理不同？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>ISM 把要素关系层次化，建立多级递阶结构模型，其缺点之一是「级与级间不存在反馈回路」；SD 则把社会系统当作非线性（多重）信息反馈系统研究，强调抉择性（决策环节）、自律性（反馈环节）、非线性（延迟环节）。城轨文献还指出 ISM「最大的问题是推移律的假定」，实际要素间有时存在反馈关系。</div></div></div>
+<h2 class="tab-head">⭐ 重难点</h2>
+<div class="section"><div class="sec-title">考前最后五分钟</div>
+  <div class="steps">
+    <div class="step">能画出「系统 → 系统工程 → 方法论 → 结构模型 → 仿真 → 应用」的全书地图。</div>
+    <div class="step">能默写 4 条流程链：SA 基本过程、七步成诗、ISM 实用 6 步、ISM 规范 4 阶段 / 矩阵主线。</div>
+    <div class="step">能写出 5 组公式：泡茶时间、线性规划、S=&lt;A,R&gt;、M=(A+I)ʳ 与三个集合、DYNAMO 五类方程。</div>
+    <div class="step">能说清 3 组对比：霍尔/切克兰德、ISM/SD、结构/功能（或最优/满意）。</div>
+    <div class="step">能复述 4 个案例结论：泡茶选丙、产品结构优化化为线性规划、火电厂选优质煤、锻造厂选增加空气锤。</div>
+  </div></div>
+</div>
+</div>
+</body>
+</html>

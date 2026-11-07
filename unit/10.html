@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISM 应用案例与课程论文 · 管理系统工程复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Management Systems Engineering · Papers</div>
+  <h1>ISM 应用案例与课程论文</h1>
+  <div class="subtitle">翻转课堂汇报范例 · 五篇应用文献 · 建模流程与层级结果对照</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 文献总览</div>
+  <div class="nav-tab" data-tab="flipped" onclick="switchTab('flipped')">⭐ 翻转课堂汇报范例</div>
+  <div class="nav-tab" data-tab="papers" onclick="switchTab('papers')">📚 五篇应用文献</div>
+  <div class="nav-tab" data-tab="method" onclick="switchTab('method')">🧭 各文共用的 ISM 方法要点</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 自测题</div>
+  <div class="nav-tab" data-tab="keypoints" onclick="switchTab('keypoints')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">ISM 方法要点</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">① 作业范例</div><div class="def">翻转课堂论文 + PPT 演示了「选题 → 要素体系表 → 邻接矩阵 → 可达矩阵 → 级间分解 → 递阶图 → 分析 → 结论与建议」的<em>完整课程论文结构</em>，可直接对照第 9 单元 ISM 分组作业。</div></div>
+    <div class="concept-item"><div class="term">② 方法变体</div><div class="def">各文求可达矩阵的幂次不同：<code class="inline">(A+I)ʳ=(A+I)ʳ⁻¹</code>、<code class="inline">A+I≠(A+I)²=(A+I)³</code>、<code class="inline">M=(R+I)⁷</code>、<code class="inline">(A+I)²≠(A+I)³=(A+I)⁴</code>，可用来检验对布尔运算的理解。</div></div>
+    <div class="concept-item"><div class="term">③ 结论写法</div><div class="def">「表层 / 中层 / 深层因素」的表述方式，以及由递阶结构反推<em>管理对策</em>的论证链条。</div></div>
+    <div class="concept-item"><div class="term">④ 方法局限</div><div class="def">城轨论文指出 ISM「<em>最大的问题是推移律的假定</em>」，关系松紧由专家小组主观讨论确定，有时会造成客观结果很大偏差。</div></div>
+  </div>
+
+</div>
+
+<div class="section" id="section-flipped">
+
+<div class="sec-title">课题与问题</div>
+  <p class="lead">课题名称：「基于 ISM 模型的翻转课堂教学效果影响因素分析」。翻转课堂通过信息化技术与学习理论、教学实践深度融合，将传统课堂和网络教学有机结合，实现「先学后教」；实践中存在课堂活跃度差、知识技能提升不明显、流于形式等问题。小组「选取了最主要的 <strong>9 个因素</strong>」，运用 ISM「建立了系统问题的<strong>四层递阶结构</strong>，得出影响翻转课堂教学效果的表层、中层及深层影响因素」。</p>
+  <div class="card"><div class="card-title">PPT 第 3–4 页：定义与存在的问题</div>
+    <p><strong>定义：</strong>学生首先在课外接触课程即将学习的新材料（通常是阅读文献和观看视频讲座），然后在课堂时间通过问题解决、讨论或辩论等方式完成知识的内化……把被动接受式学习和主动建构式学习的优点有机结合，做到输入输出双高效，在班级管理背景下实现个性化学习。</p>
+    <p style="margin-bottom:0"><strong>存在的问题（教学效果不佳）：</strong>①课堂活跃度差——「有调查显示<strong>仅有 28.6% 的学生认为翻转课堂上气氛活跃</strong>」；②知识、技能提升不明显——通过考试分数、作品等考评结果与传统课堂学生对比没有明显提升；③流于形式——「形似」而非「神似」。原文说明一般影响因素从<strong>环境、教学策略、教师、学生自身、学习资源、教学评价</strong>六个维度分析。</p></div>
+  <div class="sec-title">要素表 A · 论文表 1「影响翻转课堂教学效果的因素体系表」</div>
+  <table><tr><th>代号</th><th>影响因素</th><th>涵义（原文摘要）</th></tr>
+    <tr><td>S1</td><td>学习能力</td><td>树立正确的学习观，具有实践管理能力、自主学习能力、自我监督管理能力、协作学习能力、知识迁移能力、成果展示能力等</td></tr>
+    <tr><td>S2</td><td>学习态度</td><td>学生主动学习并在学习过程中投入积极情感，产生强烈内在动力获得积极情感体验</td></tr>
+    <tr><td>S3</td><td>翻转课堂教学能力</td><td>教师从传统课堂的讲授者变成翻转课堂的促进者和设计者</td></tr>
+    <tr><td>S4</td><td>师生关系</td><td>师生在课内、课外互动中形成良好关系，会影响学生的学习成绩</td></tr>
+    <tr><td>S5</td><td>信息技术</td><td>实现翻转课堂的信息化物质环境总和，包括硬件（网络、多媒体、教具）、软件（学科软件、微课录播软件）与网络学习平台</td></tr>
+    <tr><td>S6</td><td>政策制度</td><td>学校管理者树立翻转课堂理念、成为引领者，鼓励教师信息素养培训，组织参与各类信息教育化会议</td></tr>
+    <tr><td>S7</td><td>教学视频</td><td>适合翻转课堂使用、能高效完成知识传授的视频</td></tr>
+    <tr><td>S8</td><td>学习任务</td><td>教师根据学生学习情况，对课堂活动进行科学设计和管理</td></tr>
+    <tr><td>S9</td><td>评价与反馈</td><td>由多个评价主体从多个维度对学生的多元智能进行立体化评价；教师据反馈信息调整教学方案，有针对性地实现个性化教学</td></tr>
+  </table>
+  <div class="sec-title">要素表 B · PPT 第 5 页与论文第 8 页结论所用编号</div>
+  <table><tr><th>代号</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th><th>S7</th><th>S8</th><th>S9</th></tr>
+    <tr><td><strong>因素</strong></td><td>信息技术</td><td>政策制度</td><td>师生关系</td><td>教学能力</td><td>学习态度</td><td>学习能力</td><td>教学视频</td><td>学习任务</td><td>评价与反馈</td></tr>
+    <tr><td><strong>维度</strong></td><td>环境</td><td>环境</td><td>教学策略</td><td>教师</td><td>学生</td><td>学生</td><td>学习资源</td><td>学习资源</td><td>教学评价</td></tr>
+  </table>
+  <div class="alert alert-red"><strong>两套编号说明：</strong>论文表 1（S1=学习能力……S6=政策制度）与 PPT 第 5 页 / 论文第 8 页结论（S1=信息技术、S2=政策制度、S3=师生关系、S4=教学能力、S5=学习态度、S6=学习能力）是<strong>两套不同编号</strong>；两套 S7/S8/S9 恰好一致。论文第 8 页结论用的是<strong>表 B 编号</strong>，而表 4 分级用的是<strong>表 A 或另一套编号</strong>，两者不可混用。</div>
+  <div class="sec-title">规范方法 5 步（论文第 3–5 页）</div>
+  <div class="steps">
+    <div class="step">确定系统要素：通过查阅文献、征询专家意见，确定 9 个主要因素，要素集 {Sᵢ | i=1,2,3,…,9}。</div>
+    <div class="step">确定各相关因素关联性，构建 9 阶邻接矩阵 A（aᵢⱼ=1 表示 Sᵢ 直接影响 Sⱼ，否则为 0）。</div>
+    <div class="step">求可达矩阵 M：构造 9 阶单位矩阵 I，不断计算 (A+I) 的幂，当 <code class="inline">(A+I)ʳ = (A+I)ʳ⁻¹</code> 时 <code class="inline">(A+I)ʳ⁻¹</code> 即 M；利用 MATLAB 编程计算（程序见论文第 10 页、PPT 第 8 页附录）。</div>
+    <div class="step">求可达集、先行集和共同集，划分要素层次级别（表 2 定义式、表 3 与表 4）。区域判定：因 B(S)={S1,S4,S6} 且 R(S1)∩R(S4)∩R(S6)≠∅，「因此 9 个元素属于同一个区域」。</div>
+    <div class="step">绘制翻转课堂教学效果多级递阶有向图（图 1）。</div>
+  </div>
+  <div class="sec-title">表 3 · 可行集 / 先行集 / 共同集（论文第 5 页，数字照抄）</div>
+  <table><tr><th>Sᵢ</th><th>R(Sᵢ)</th><th>A(Sᵢ)</th><th>C(Sᵢ)</th><th>B(S)</th></tr>
+    <tr><td>1</td><td>1,2,7,8</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>2</td><td>2,7,8</td><td>1,2</td><td>2</td><td></td></tr>
+    <tr><td>3</td><td>3,5,7,8,9</td><td>3,9</td><td>3,9</td><td></td></tr>
+    <tr><td>4</td><td>4,7,8</td><td>4</td><td>4</td><td>4</td></tr>
+    <tr><td>5</td><td>5,7,8</td><td>3,5,9</td><td>5</td><td></td></tr>
+    <tr><td>6</td><td>6,7,8</td><td>6</td><td>6</td><td>6</td></tr>
+    <tr><td>7</td><td>7,8</td><td>1,3,4,5,6,7,8,9</td><td>7,8</td><td></td></tr>
+    <tr><td>8</td><td>7,8</td><td>1,3,4,5,6,7,8,9</td><td>7,8</td><td></td></tr>
+    <tr><td>9</td><td>3,5,7,8,9</td><td>3,9</td><td>3,9</td><td></td></tr>
+  </table>
+  <div class="sec-title">表 4 · 级间分解结果（四层）与实用方法对照</div>
+  <div class="layer"><div class="layer-tag">第 1 层</div><div class="layer-body">7, 8</div></div>
+  <div class="layer"><div class="layer-tag l2">第 2 层</div><div class="layer-body">2, 4, 5, 6</div></div>
+  <div class="layer"><div class="layer-tag l3">第 3 层</div><div class="layer-body">3, 9</div></div>
+  <div class="layer"><div class="layer-tag l4">第 4 层</div><div class="layer-body">1</div></div>
+  <div class="card"><p>PPT 第 10 页多级递阶有向图文字（自上而下）：<code class="inline">8 7 / 6 5 4 2 / 3 9 / 1</code>，与表 4 数字一致（顺序不同）。</p>
+    <p style="margin-bottom:0">论文第 7 页实用方法层次化原文：「该系统中的要素可以分为<strong>三个层次</strong>：S7,S8 为第一层次，S2,S4,S5,S6,S9 属于第二层次，S3 属于第三层次，S1 为第四层次。与前面使用规范方法得到的多级低阶有向图对比，发现结果一致。」</p></div>
+  <div class="sec-title">实用方法 3 步（论文第 6–8 页）</div>
+  <ol class="styled">
+    <li>判定二元关系，建立可达矩阵及其缩减矩阵：方格图用 V / A / X 标识（V 行要素直接影响列要素，A 列要素对行要素有直接影响，X 行列互相影响），加单位矩阵得可达矩阵。</li>
+    <li>对缩减矩阵层次化处理：「在具有强连接关系的要素（S7 与 S8，S5 与 S9）中去除 S8 和 S9，得到缩减可达矩阵 M′」；再按每行「1」的多少由少到多排列，从左上到右下依次分解最大单位矩阵，得 M″。</li>
+    <li>建立解释结构模型（图 3）。</li>
+  </ol>
+  <div class="sec-title">分析结论（论文第 8 页，5 点，采用 PPT 编号体系）</div>
+  <div class="card"><ol class="styled">
+    <li>表层影响因素是教学视频 (S7) 和学习任务 (S8)。中层是信息技术 (S1)、教学能力 (S4)、学习态度 (S5) 和自主学习能力 (S6)。深层又分两个层次三个因素：评价与反馈 (S9)、师生关系 (S3) 和政策制度 (S2)。</li>
+    <li>直接因素是教学视频 (S7) 和学习任务 (S8)，是翻转课堂课程体系的两大重要组成部分；另有信息技术 (S1) 也会对教学效果产生直接影响。</li>
+    <li>老师的教学能力 (S4) 决定教学视频 (S7) 和学习任务 (S8) 的质量；老师应根据学生的学习态度 (S5) 和自主学习能力 (S6) 及时调整二者。</li>
+    <li>融洽的师生关系 (S3) 与学习态度 (S5) 紧密相关；老师最终确定的评价考核 (S9) 形式与指标（考试难度、作品完成周期）会一定程度上影响学习态度 (S5) 和师生关系 (S3)。</li>
+    <li>最底层（深层）的影响因素是政策制度 (S2)，指学校树立翻转课堂的规范标准和国家的推动性政策（影响信息技术 S1 的发展）；评价与反馈 (S9) 用于考察是否达成了政策制度的标准。</li>
+  </ol>
+    </div>
+  <div class="sec-title">结论与建议（论文第 9 页 / PPT 第 12 页，4 条）</div>
+  <div class="steps">
+    <div class="step"><strong>重新构建教师角色</strong>：教师 + 视频研发者 + 沙龙/实践引导者 + 辅导者，对教学能力、时间精力要求更高。</div>
+    <div class="step"><strong>重视视频和学习任务的设计</strong>：视频要结构合理、条理清晰、声画清晰、互动性强、有吸引力、能引导思考（巧用停顿）；提供引导性强、结构清晰的视频副本；学习任务要尊重学生个性、认知及情感需求，创造性设计探究活动和交流活动；教师要成为课堂中的组织者、参与者和对话者。</div>
+    <div class="step"><strong>改变（重视）师生关系</strong>：从传统的「控制」「对立」走向「交往」「对话」。</div>
+    <div class="step"><strong>政策制度的持续支持</strong>：主流教室设计不适合交流沟通（讲台立于教室前方且高于学生座位、学生座位不可移动等是待改善的硬件阻力）；国内高校普遍重科研轻教学，可考虑推广名师视频、标化设计流程实现课程可复制性，甚至将翻转课堂教学效果纳入考核、评优体系。</div>
+  </div>
+
+</div>
+
+<div class="section" id="section-papers">
+
+<div class="sec-title">① 医院经营效益的解释结构模型（2 页）</div>
+  <div class="card"><div class="card-title">研究对象与要素</div><p>期刊栏目「经济论丛」，作者◆李红（保定市第三医院）。关键问题：<strong>医院经营效益欠佳 S0</strong>。表 1「主要导致因素」：1 总体服务质量不佳、患者数量少 S1；2 高精尖的医疗技术和医疗设备缺乏 S2；3 服务态度等医疗服务软件有待提高 S3；4 关键人才缺乏 S4；5 薪酬激励等管理制度体系欠缺 S5；6 医疗服务监督不力 S6；7 医院信息化水平不足 S7；8 医院各科室间协调配合不力 S8；9 医院资源配置不当 S9；10 医院发展规划不明确 S10；11 医院组织结构及职能划分混乱 S11。</p>
+    <p style="margin-bottom:0"> 原文称「影响医院经营效益的主要导致要素有 10 个」，但表内列出 S0 及 1–11 共 11 个因素；表 2 说明写「i，j = 0，1，2，……7」与 12×12 矩阵不符。</p></div>
+  <div class="card"><div class="card-title">方法特点与分级结果</div>
+    <p>「由于医院经营效益的各个影响因素间存在关系的复杂性和非直接性，要直接得出系统各因素的邻接矩阵比较困难……可以根据可达矩阵系统因素的关联情况，<strong>直接由系统因素的关系得出可达矩阵</strong>，这在面向社会经济系统的因素关系分析中更为可行」；填影响关系表（Si 对 Sj 有影响填 1，无影响填 0；对有相互影响的因素取影响大的一方），计算 R(Sᵢ)、A(Sᵢ)、R∩A，再做区域划分、级间划分和强连通块划分。</p>
+    <div class="layer"><div class="layer-tag">L1</div><div class="layer-body">{S0}</div></div>
+    <div class="layer"><div class="layer-tag l2">L2</div><div class="layer-body">{S1}</div></div>
+    <div class="layer"><div class="layer-tag l2">L3</div><div class="layer-body">{S2，S3，S4}</div></div>
+    <div class="layer"><div class="layer-tag l3">L4</div><div class="layer-body">{S7，S8}</div></div>
+    <div class="layer"><div class="layer-tag l3">L5</div><div class="layer-body">{S6，S9，S10}</div></div>
+    <div class="layer"><div class="layer-tag l4">L6</div><div class="layer-body">{S5，S11}</div></div>
+    <p style="margin-bottom:0"><strong>四个最低一级导致因素与对策：</strong>①医院发展规划不合理（人才规划、信息化规划、高精尖技术设备规划缺失）；②薪酬激励等制度不健全；③资源配置不当；④组织结构和职能配置混乱。原文对策：「关键是要做好科学合理的中远期发展规划，加强薪酬激励等制度体系建设。厘清组织结构和职能配置，优化配置医院各种资源……必须从以上的几个方面同时着手。」</p></div>
+  
+  <div class="sec-title">② 基于解释结构模型的城市轨道交通系统优化（7 页）</div>
+  <div class="card"><p>《北京交通大学学报》第 35 卷第 5 期，2011 年 10 月，作者李春。目标：用 ISM 对城市轨道交通系统体系结构框架进行优化分析，搭建基本顶层框架模型。引言数据：「据国家统计局最近数据, 我国目前设市的城市达 650 余个, 其中百万人口以上的特大城市 120 多个」。表 1 给出 <strong>15 个功能要素 S1–S15</strong>：S1 列车运行安全防护系统(ATP)、S2 列车定位与自动跟踪系统、S3 列车操纵与速度控制系统(ATO)、S4 紧急事故处置及救援系统、S5 突发公共事件应急处置系统、S6 突发灾害应急处置系统、S7 旅客乘车服务系统、S8 运营设备与设施综合监控系统(ISCS)、S9 自动售检票系统、S10 客流信息实时预报与分流提示系统、S11 列车运行调度系统、S12 营运管理信息系统、S13 运营企业资源管理信息系统、S14 业务办公自动化系统、S15 运营经济成本核算系统。服务目标为「安全、优质、高效、经济」。</p></div>
+  <div class="card"><div class="card-title">建模与分级结果（数字照抄）</div>
+    <p>结构建模：专家分析法构建邻接矩阵 A → 按布尔算法由 <code class="inline">A+I ≠ (A+I)² = (A+I)³</code> 求可达矩阵 → 计算 R、A → 区域划分 → 级间划分（依据 <code class="inline">R(nᵢ)=R(nᵢ)∩A(nᵢ)</code>）→ 强连通块划分。共同集 <code class="inline">T = {2, 6, 9, 12, 13}</code>，「整个城市轨道交通系统可划分为 5 个连通域」：{1,2,3,4,5,7,11}、{1,3,4,5,6,7,8,10,11}、{12,14}、{7,8,9,10,15}、{13,14,15}。</p>
+    <div class="layer"><div class="layer-tag">最上级 L1</div><div class="layer-body">{1, 7, 8, 14}</div></div>
+    <div class="layer"><div class="layer-tag l2">L2</div><div class="layer-body">{5, 10, 12, 15}</div></div>
+    <div class="layer"><div class="layer-tag l3">L3</div><div class="layer-body">{3, 4, 9, 13}</div></div>
+    <div class="layer"><div class="layer-tag l4">L4</div><div class="layer-body">{11}</div></div>
+    <div class="layer"><div class="layer-tag l4">L5</div><div class="layer-body">{2, 6}</div></div>
+    <p style="margin-bottom:0">「以上要素 3 和 4 的行和列完全相同，是强连通块，取一个代表即可。」表 3 把 15 个子系统归为 4 大类：行车安全保障系统、旅客服务保障系统、公共安全保障系统、运营资源保障及管理信息系统。</p></div>
+  <div class="alert alert-blue"><strong>方法批评（第 6–7 页）：</strong>采用 ISM「最大的问题是<strong>推移律的假定</strong>」，实际要素间有时有反馈关系、有时仅是信号关联，「关系」的松紧耦合由专家小组主观讨论确定，有时会造成客观结果很大偏差；可用「模糊偏好」「模糊聚类」优化，但会增加客观上的复杂性。数学计算得出的结构模型仅提供参考，须「再次回到专家系统，进行实际环境的模拟和优化」。</div>
+  <div class="sec-title">③ 基于解释结构模型的煤矿安全主要影响因素分析（3 页）</div>
+  <div class="card"><p>《统计与决策》2010 年第 19 期（总第 319 期）178–180 页，作者关维娟、何刚、陈清华、唐明云（安徽理工大学）。摘要：「筛选并确定了煤矿安全的 <strong>48 个主要影响因素</strong>……<strong>员工自主管理、安全素质等 26 个因素</strong>对煤矿安全产生直接影响，是表层直接影响因素；<strong>从业年限、人力资源管理等 18 个因素</strong>为中间层间接影响因素；<strong>安全文化、国家行业法律法规等 4 个因素</strong>为深层根本影响因素。」正文「本文建立了解释结构模型的 <strong>49 个要素</strong>」，S49 为「煤矿安全水平」，影响因素为 S1–S48。</p>
+    <p>要素按人的层面、自然条件层面、安全管理层面、装备水平层面、法制监管层面、经济利益层面、安全科技层面分类；举例：S1 安全素质、S3 自主管理、S17 安全文化、S18 瓦斯及煤尘、S27 通风系统、S38 国家法律法规、S44 国家宏观调控、S47 超产、S48 开采设计、S49 煤矿安全水平。</p></div>
+  <div class="card"><div class="card-title">建模与结论</div>
+    <p>建立 49 阶关联矩阵 R（「1」有直接影响，「0」无直接影响），<code class="inline">M=(R+I)⁽ⁿ⁺¹⁾=(R+I)ⁿ</code>，通过 Matlab 得 <code class="inline">M=(R+I)⁷</code>；用 <code class="inline">R(Sᵢ)∩A(Sᵢ)=R(Sᵢ)</code> 判高层级。结果：「煤矿安全系统是一个具有 <strong>10 级的多层级递阶结构</strong>」——第二级因素为表层直接影响因素；第三至七级为中层间接影响因素；第八至十级（国家行业法律法规、政府安全监察体系、煤矿自身安全监管体系、安全文化等）为深层根本因素。</p>
+    <p style="margin-bottom:0"><strong>对策：</strong>「要根本性提高煤矿安全水平，需要从制定完善的国家法律法规、规范政府监察体系、提高煤矿自身监管水平和加强煤矿企业安全文化建设入手」。</p></div>
+  
+  <div class="sec-title">④ 基于解释结构模型的电子商务项目风险分析（3 页）</div>
+  <div class="card"><p>《中国管理信息化》2010 年 12 月第 13 卷第 24 期，69–71 页，作者费小燕（佛山职业技术学院）。「将影响电子商务项目成功的风险分成 <strong>12 种</strong>」：S1 项目团队、S2 物理风险、S3 信息传达风险、S4 技术风险、S5 项目规模风险、S6 商业风险、S7 客户相关风险、S8 管理风险、S9 人员风险、S10 安全与信誉风险、S11 市场环境、S12 需求不明确。</p></div>
+  <div class="card"><div class="card-title">建模与三层结果</div>
+    <p>二元关系图符号：∨ 上位因素影响下位因素，∧ 下位因素影响上位因素，× 相互影响，O 无关系。关联矩阵 A 取值原则 4 条。布尔运算得 <code class="inline">(A+I)² ≠ (A+I)³ = (A+I)⁴</code>，故 <code class="inline">M = (A+I)³</code>。划去行列完全相同的 S1、S3、S4、S5、S8、S9、S10 得缩减矩阵 M′；M\* 行列顺序为 S2、S6、S12、S7、S11。</p>
+    <div class="layer"><div class="layer-tag">第一层</div><div class="layer-body">S2 物理风险、S6 商业风险（表层 / 直接风险，可控性最强）</div></div>
+    <div class="layer"><div class="layer-tag l2">第二层</div><div class="layer-body">S1、S3、S4、S5、S8、S9、S10、S12（中层，可控性较强，应着重分析和控制）</div></div>
+    <div class="layer"><div class="layer-tag l3">第三层</div><div class="layer-body">S7 客户相关风险、S11 市场环境风险（深层，决定项目能否成功实施；对实施者不可控，须全过程密切关注并适应）</div></div>
+    <p style="margin-bottom:0"><strong>4 结论：</strong>ISM 是结构模型化技术的一种，以定性分析为主、属于概念模型，可把模糊不清的思想看法转化为直观的具有良好结构关系的模型；运用 ISM 找出递阶层次关系，使管理者在不能全面兼顾时抓住主要矛盾和根本矛盾，寻找合理措施，提高管理效率。</p></div>
+
+</div>
+
+<div class="section" id="section-method">
+
+<div class="sec-title">定义与起源</div>
+  <div class="card"><p>解释结构模型法 Interpretative Structural Modeling（ISM）是<strong>结构模型化技术的一种</strong>，<strong>1973 年由美国 J·华费尔教授</strong>（城轨作「J. 华费尔特教授」，电商作「Warfield 教授」）为分析复杂的社会经济系统有关问题而开发；特点是将复杂系统分解为若干系统要素，利用实践经验、知识及计算机帮助，最终构成一个<strong>多级递阶的结构模型</strong>；属于<strong>概念模型</strong>，以定性分析为主，可把模糊不清的思想、看法转化为直观的具有良好结构关系的模型。</p></div>
+  <div class="sec-title">两套工作程序表述</div>
+  <div class="compare-grid">
+    <div class="compare-card"><div class="compare-head b">医院论文 · 6 步</div><ul class="compare-body"><li>1 组织实施 ISM 小组（成员一般 <strong>10 人左右</strong>为宜）</li><li>2 设定关键问题（须以文字形式作出规定）</li><li>3 选择构成系统的要素（制定要素明细表备用）</li><li>4 例举各导致因素的相关性，建立可达矩阵</li><li>5 对可达矩阵分解后建立结构模型</li><li>6 根据结构模型建立解释结构模型，并对层次陈列结果进行相关分析</li></ul></div>
+    <div class="compare-card"><div class="compare-head g">城轨论文 · 6 步</div><ul class="compare-body"><li>¹ 实施 ISM 小组（<strong>技术专家、协调人、参与者</strong>三方面人员）</li><li>º 设定关键问题，选择导致因素，建立系统要素关系表</li><li>» 列举各导致因素的相关性</li><li>¼ 按关联强度建立<strong>邻接矩阵</strong></li><li>½ 通过矩阵运算求出<strong>可达矩阵</strong></li><li>¾ 对可达矩阵分解后建立结构模型</li></ul></div>
+    <div class="compare-card"><div class="compare-head r">集合与判定</div><ul class="compare-body"><li>可达集 R(Sᵢ)：由 Sᵢ 到达的诸要素</li><li>先行集/前因集 A(Sᵢ)：可到达 Sᵢ 的诸要素</li><li>共同集 C 或 T = R∩A</li><li>满足 <strong>R(Sᵢ)∩A(Sᵢ)=R(Sᵢ)</strong> 者为最高级/高层级要素</li><li>去掉最高级要素后重复，即可分层</li></ul></div>
+  </div>
+  <div class="sec-title">各文求可达矩阵的幂次对照</div>
+  <table><tr><th>文献</th><th>布尔运算式</th><th>可达矩阵</th></tr>
+    <tr><td>翻转课堂论文</td><td>(A+I)ʳ = (A+I)ʳ⁻¹ 时收敛（MATLAB 编程，附录给出程序）</td><td>M = (A+I)ʳ⁻¹</td></tr>
+    <tr><td>医院论文</td><td>不由邻接矩阵推算，「直接由系统因素的关系得出可达矩阵」</td><td>影响关系表（取影响大的一方）</td></tr>
+    <tr><td>城轨论文</td><td>A+I ≠ (A+I)² = (A+I)³</td><td>M = (A+I)²（原文称按布尔算法计算）</td></tr>
+    <tr><td>煤矿论文</td><td>M=(R+I)⁽ⁿ⁺¹⁾=(R+I)ⁿ ≠ … ≠ (R+I)</td><td>M = (R+I)⁷</td></tr>
+    <tr><td>电商论文</td><td>(A+I)² ≠ (A+I)³ = (A+I)⁴</td><td>M = (A+I)³</td></tr>
+  </table>
+  <div class="alert alert-blue"><strong>共同后续步骤：</strong>区域划分 → 级间划分 → 强连通块划分；缩减矩阵 M′ 与层次化处理矩阵 M\*（按每行「1」的个数由少到多排列，从左上到右下分解最大单位矩阵）；最后绘制递阶有向图并写成解释结构模型与对策。</div>
+  <div class="sec-title">与讲义口径的对照</div>
+  <table><tr><th>项目</th><th>第五讲讲义</th><th>应用文献</th></tr>
+    <tr><td>提出者与年份</td><td>美国华费尔特教授，1973</td><td>J·华费尔 / J. 华费尔特 / Warfield，1973</td></tr>
+    <tr><td>可达矩阵</td><td>M=(A+I)ʳ，Ar−1=Ar 时 Ar−1=M</td><td>各文收敛幂次不同，均按布尔代数</td></tr>
+    <tr><td>分层依据</td><td>规范方法 C(Si)=R(Si)；实用方法按每行 1 的个数重排并分解最大单位矩阵</td><td>R(Sᵢ)∩A(Sᵢ)=R(Sᵢ)；M\* 分解最大单位矩阵</td></tr>
+    <tr><td>缩减</td><td>强连接要素只保留代表要素</td><td>划去行列完全相同的节点（电商划去 7 个）</td></tr>
+    <tr><td>局限</td><td>级与级间不存在反馈回路；逻辑关系依赖经验</td><td>城轨：最大的问题是「推移律的假定」</td></tr>
+  </table>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">翻转课堂汇报范例的完整结构是什么？为什么它适合作为课程论文模板？</div><div class="qa-a">结构：选题与问题（翻转课堂定义、3 个问题、28.6% 数据）→ 要素体系表（9 个因素、6 个维度）→ 邻接矩阵 A → 可达矩阵 M（MATLAB）→ 可达集/先行集/共同集与区域判定 → 表 4 级间分解（4 层）→ 多级递阶有向图 → 基于模型的 5 点分析 → 4 条结论与建议 → 附录程序。它同时演示了规范方法与实用方法，并给出「表层/中层/深层」的结论写法与由结构反推对策的论证链条，正好覆盖第 9 单元 ISM 分组作业的全部要求。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">翻转课堂案例的表 4 四级分解结果是什么？</div><div class="qa-a">第 1 层：7, 8；第 2 层：2, 4, 5, 6；第 3 层：3, 9；第 4 层：1。PPT 第 10 页递阶图文字自上而下为 8 7 / 6 5 4 2 / 3 9 / 1，与表 4 数字一致。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">电子商务项目风险的三层结果与管理对策是什么？</div><div class="qa-a">第一层 S2 物理风险、S6 商业风险——最直接、最易发生作用但可控性最强，细致分析严格控制即可把不确定性降到最低；第二层 S1、S3、S4、S5、S8、S9、S10、S12——受第三层影响又直接作用于第一层，可控性较强，管理者应着重分析和控制；第三层 S7 客户相关风险、S11 市场环境风险——最深层、决定项目能否成功实施，对实施者不可控，但可全过程密切关注并努力适应其变化。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">城市轨道交通文献如何批评 ISM 方法？</div><div class="qa-a">「采用 ISM 最大的问题是<strong>推移律的假定</strong>」：实际要素间有时有反馈关系、有时仅是信号关联；「关系」的松紧耦合由专家小组主观讨论确定，有时会造成客观结果很大偏差；可用「模糊偏好」和「模糊聚类」优化，但会增加客观上的复杂性。因此数学计算得出的结构模型仅提供参考依据，须「再次回到专家系统，进行实际环境的模拟和优化，才能得到最终的解释结构模型」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">医院经营效益文献为什么不从邻接矩阵推算可达矩阵？</div><div class="qa-a">因为「医院经营效益的各个影响因素间存在关系的复杂性和非直接性，要直接得出系统各因素的邻接矩阵比较困难」，所以根据可达矩阵系统因素的关联情况，<strong>直接由系统因素的关系得出可达矩阵</strong>；原文认为这在面向社会经济系统的因素关系分析中更为可行。做法是填影响关系表：Si 对 Sj 有影响填 1，无影响填 0；对有相互影响的因素取影响大的一方。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">煤矿安全文献给出的分层计数与结论是什么？</div><div class="qa-a">摘要：48 个主要影响因素中，26 个（员工自主管理、安全素质等）为表层直接影响因素，18 个（从业年限、人力资源管理等）为中层间接影响因素，4 个（安全文化、国家行业法律法规等）为深层根本影响因素。正文：49 个要素（S49 为煤矿安全水平）、10 级多层级递阶结构，第二级为表层，第三至七级为中层，第八至十级为深层。对策：从完善国家法律法规、规范政府监察体系、提高煤矿自身监管水平、加强安全文化建设入手。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>写出翻转课堂案例表 4 的四层分解结果，以及 PPT 第 4 页的调查数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>第 1 层 7,8；第 2 层 2,4,5,6；第 3 层 3,9；第 4 层 1。调查数据：仅有 <strong>28.6%</strong> 的学生认为翻转课堂上气氛活跃。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出医院经营效益文献 L1–L6 的分级结果。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L1={S0}；L2={S1}；L3={S2,S3,S4}；L4={S7,S8}；L5={S6,S9,S10}；L6={S5,S11}。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出城市轨道交通文献的 5 级划分与共同集 T。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>T={2,6,9,12,13}；L1={1,7,8,14}；L2={5,10,12,15}；L3={3,4,9,13}；L4={11}；L5={2,6}。要素 3 和 4 的行列完全相同，是强连通块，取一个代表即可。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出电子商务项目风险文献的三层结果与可达矩阵表达式。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>(A+I)²≠(A+I)³=(A+I)⁴，故 M=(A+I)³。第一层 S2、S6；第二层 S1、S3、S4、S5、S8、S9、S10、S12；第三层 S7、S11。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>填空：煤矿安全文献共 ______ 个要素、______ 个主要影响因素，表层/中层/深层分别为 ______ / ______ / ______ 个，可达矩阵 M=______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>49；48；26；18；4；M=(R+I)⁷。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>把五篇文献的可达矩阵求法各写一句。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>翻转课堂：(A+I)ʳ=(A+I)ʳ⁻¹ 收敛（MATLAB）；医院：直接由因素关系得出可达矩阵；城轨：A+I≠(A+I)²=(A+I)³；煤矿：M=(R+I)⁷；电商：(A+I)²≠(A+I)³=(A+I)⁴，M=(A+I)³。</div></div>
+
+</div>
+
+<div class="section" id="section-keypoints">
+
+<div class="sec-title">核心记忆点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>翻转课堂范例</strong>：9 要素、两套编号、表 3、表 4 四层、5 点分析、4 条建议、28.6%。最可能作为「给出一个 ISM 应用，请说明其建模流程与结论」的题型。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>四组分级数字</strong>：翻转课堂 7,8 / 2,4,5,6 / 3,9 / 1；医院 L1–L6；城轨 L1–L5；电商三层。数字不要串。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>方法变体</strong>：可达矩阵的四种幂次写法与「医院直接写可达矩阵」的特殊做法；城轨对「推移律假定」的批评。</div></div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 翻转课堂教学效果影响因素分析（课程论文）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E5%9F%BA%E4%BA%8EISM%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BF%BB%E8%BD%AC%E8%AF%BE%E5%A0%82%E6%95%99%E5%AD%A6%E6%95%88%E6%9E%9C%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E5%88%86%E6%9E%90.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E5%9F%BA%E4%BA%8EISM%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BF%BB%E8%BD%AC%E8%AF%BE%E5%A0%82%E6%95%99%E5%AD%A6%E6%95%88%E6%9E%9C%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E5%88%86%E6%9E%90.pdf" download="基于ISM模型的翻转课堂教学效果影响因素分析.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E5%9F%BA%E4%BA%8EISM%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BF%BB%E8%BD%AC%E8%AF%BE%E5%A0%82%E6%95%99%E5%AD%A6%E6%95%88%E6%9E%9C%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E5%88%86%E6%9E%90.pdf" data-title="翻转课堂教学效果影响因素分析（课程论文）"></div>
+</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 翻转课堂教学效果影响因素分析（PPT 汇报）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E5%9F%BA%E4%BA%8EISM%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BF%BB%E8%BD%AC%E8%AF%BE%E5%A0%82%E6%95%99%E5%AD%A6%E6%95%88%E6%9E%9C%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E5%88%86%E6%9E%90-PPT.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E5%9F%BA%E4%BA%8EISM%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BF%BB%E8%BD%AC%E8%AF%BE%E5%A0%82%E6%95%99%E5%AD%A6%E6%95%88%E6%9E%9C%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E5%88%86%E6%9E%90-PPT.pdf" download="基于ISM模型的翻转课堂教学效果影响因素分析-PPT.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E5%9F%BA%E4%BA%8EISM%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BF%BB%E8%BD%AC%E8%AF%BE%E5%A0%82%E6%95%99%E5%AD%A6%E6%95%88%E6%9E%9C%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E5%88%86%E6%9E%90-PPT.pdf" data-title="翻转课堂教学效果影响因素分析（PPT 汇报）"></div>
+</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 医院经营效益的解释结构模型</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E5%8C%BB%E9%99%A2%E7%BB%8F%E8%90%A5%E6%95%88%E7%9B%8A%E7%9A%84%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E5%8C%BB%E9%99%A2%E7%BB%8F%E8%90%A5%E6%95%88%E7%9B%8A%E7%9A%84%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B.pdf" download="医院经营效益的解释结构模型.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E5%8C%BB%E9%99%A2%E7%BB%8F%E8%90%A5%E6%95%88%E7%9B%8A%E7%9A%84%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B.pdf" data-title="医院经营效益的解释结构模型"></div>
+</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 国际原油价格影响因素解释结构模型分析</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E5%9B%BD%E9%99%85%E5%8E%9F%E6%B2%B9%E4%BB%B7%E6%A0%BC%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E5%88%86%E6%9E%90.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E5%9B%BD%E9%99%85%E5%8E%9F%E6%B2%B9%E4%BB%B7%E6%A0%BC%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E5%88%86%E6%9E%90.pdf" download="国际原油价格影响因素解释结构模型分析.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E5%9B%BD%E9%99%85%E5%8E%9F%E6%B2%B9%E4%BB%B7%E6%A0%BC%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E5%88%86%E6%9E%90.pdf" data-title="国际原油价格影响因素解释结构模型分析"></div>
+</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 基于解释结构模型的城市轨道交通系统优化</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E5%9F%BA%E4%BA%8E%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%9F%8E%E5%B8%82%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E5%9F%BA%E4%BA%8E%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%9F%8E%E5%B8%82%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96.pdf" download="基于解释结构模型的城市轨道交通系统优化.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E5%9F%BA%E4%BA%8E%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%9F%8E%E5%B8%82%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96.pdf" data-title="基于解释结构模型的城市轨道交通系统优化"></div>
+</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 基于解释结构模型的煤矿安全主要影响因素分析</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E5%9F%BA%E4%BA%8E%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%85%A4%E7%9F%BF%E5%AE%89%E5%85%A8%E4%B8%BB%E8%A6%81%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E5%88%86%E6%9E%90.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E5%9F%BA%E4%BA%8E%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%85%A4%E7%9F%BF%E5%AE%89%E5%85%A8%E4%B8%BB%E8%A6%81%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E5%88%86%E6%9E%90.pdf" download="基于解释结构模型的煤矿安全主要影响因素分析.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E5%9F%BA%E4%BA%8E%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%85%A4%E7%9F%BF%E5%AE%89%E5%85%A8%E4%B8%BB%E8%A6%81%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0%E5%88%86%E6%9E%90.pdf" data-title="基于解释结构模型的煤矿安全主要影响因素分析"></div>
+</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 基于解释结构模型的电子商务项目风险分析</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E5%9F%BA%E4%BA%8E%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%94%B5%E5%AD%90%E5%95%86%E5%8A%A1%E9%A1%B9%E7%9B%AE%E9%A3%8E%E9%99%A9%E5%88%86%E6%9E%90.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E5%9F%BA%E4%BA%8E%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%94%B5%E5%AD%90%E5%95%86%E5%8A%A1%E9%A1%B9%E7%9B%AE%E9%A3%8E%E9%99%A9%E5%88%86%E6%9E%90.pdf" download="基于解释结构模型的电子商务项目风险分析.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E5%9F%BA%E4%BA%8E%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%84%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%94%B5%E5%AD%90%E5%95%86%E5%8A%A1%E9%A1%B9%E7%9B%AE%E9%A3%8E%E9%99%A9%E5%88%86%E6%9E%90.pdf" data-title="基于解释结构模型的电子商务项目风险分析"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>
