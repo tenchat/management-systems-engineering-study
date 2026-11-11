@@ -83,7 +83,7 @@ def main():
                  '<div class="chapter-sub">%s</div>' % u['subtitle']]
         for tid, label, content in u['tabs']:
             parts.append('<h2 class="tab-head">%s</h2>' % label)
-            parts.append('<div class="section">%s</div>' % content.strip())
+            parts.append('<div class="section">%s</div>' % build_site.render_topic_stars(u['id'], content.strip()))
         parts.append('</div>')
         body.append('\n'.join(parts))
     out = (HTML.replace('__CSS__', build_site.UNIT_CSS + '\n' + PRINT_CSS)

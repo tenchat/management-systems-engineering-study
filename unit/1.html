@@ -180,6 +180,11 @@
   .star.s3 { color:var(--red); }
   .star.s2 { color:var(--gold); }
   .star.s1 { color:#8a8073; }
+  .topic-star { display:inline-block; padding:0 .45em; border-radius:4px; font-size:.85em; line-height:1.55; }
+  .topic-star.s3 { background:var(--red-light); }
+  .topic-star.s2 { background:var(--gold-light); color:#795b00; }
+  .topic-star.s1 { background:#f0ece6; color:#695e51; }
+  .qa-q > .topic-star { flex-shrink:0; margin-top:2px; }
   .exam-banner { background:var(--red-light); border-left:4px solid var(--red); border-radius:0 6px 6px 0;
     padding:11px 16px; margin:0 0 20px; font-size:13.5px; color:#7a1c12; display:flex; gap:10px;
     flex-wrap:wrap; align-items:center; }
@@ -217,7 +222,7 @@
     <div class="mindmap-center">第一讲 · 绪论</div>
     <div class="mindmap-branches">
       <div class="branch"><div class="branch-head red">一、课程定位</div><ul class="branch-body">
-        <li>工程（军工、航天、大型工程）与管理系统工程的分工</li>
+        <li>工程（军工、航天、大型工程）与管理系统工程的分工 <span class="star topic-star s1" role="img" title="1 星 · 了解" aria-label="1 星 · 了解">★</span></li>
         <li>研究对象：社会、组织、经济、决策类复杂系统</li>
         <li>核心不是造硬件，而是分析管理复杂问题、做决策优化评价</li>
         <li>培养「既见树木、又见森林」的系统思维</li>
@@ -230,11 +235,12 @@
       </ul></div>
       <div class="branch"><div class="branch-head gold">三、引题 1：泡茶问题</div><ul class="branch-body">
         <li>问题描述 → 问题分析 → 任务界定</li>
-        <li>甲乙丙三个备选方案与工序图</li>
-        <li>系统分析：工序、时间、连接关系、总时间、比较结论</li>
+        <li>甲乙丙三个备选方案与工序图 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></li>
+        <li>系统分析：工序、时间、连接关系、总时间、比较结论 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></li>
+        <li>泡茶工程经验总结七步 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></li>
         <li>最优化、并行统筹、工序图法</li>
       </ul></div>
-      <div class="branch"><div class="branch-head green">四、引题 2：产品结构优化</div><ul class="branch-body">
+      <div class="branch"><div class="branch-head green">四、引题 2：产品结构优化 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div><ul class="branch-body">
         <li>3 种原料、2 种产品、单位利润</li>
         <li>确定问题 → 问题分析 → 建立约束</li>
         <li>归结为典型的线性规划问题</li>
@@ -277,16 +283,16 @@
 <tr><td>工程与管理系统工程的区分</td><td><span class="star s1">★</span></td><td>了解</td><td>技术型复杂系统与社会经济系统的对象差异</td></tr>
 </table>
   <div class="sec-title">必考精讲</div>
-<div class="sec-title">泡茶工程经验总结七步</div>
+<div class="sec-title">泡茶工程经验总结七步 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="flow"><span>确定问题</span><i>→</i><span>目标分析</span><i>→</i><span>需求分析</span><i>→</i><span>方案策划</span><i>→</i><span>系统分析</span><i>→</i><span>决策建议</span><i>→</i><span>方案实施</span></div>
   <div class="card"><p>系统原理：最优化、并行统筹、工序图法。七步以最小案例完整演示了「认识问题 → 综合方案 → 系统评价 → 决策」的系统分析主线，第四讲的 SA 程序图是这一主线的展开。</p></div>
-  <div class="formula-box"><div class="formula-name">系统分析五步（方案比较）</div><div class="formula-body">明确问题 → 拟定备选方案 → 统计、计算、比较 → 评价 → 决策建议</div></div>
+  <div class="formula-box"><div class="formula-name">系统分析五步（方案比较） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div><div class="formula-body">明确问题 → 拟定备选方案 → 统计、计算、比较 → 评价 → 决策建议</div></div>
 
 </div>
 
 <div class="section" id="section-concepts">
 
-<div class="sec-title">工程 vs 管理系统工程</div>
+<div class="sec-title">工程 vs 管理系统工程 <span class="star topic-star s1" role="img" title="1 星 · 了解" aria-label="1 星 · 了解">★</span></div>
   <div class="concept-grid">
     <div class="concept-item"><div class="term">（技术型）系统工程</div><div class="def">起源于军工、航天、大型工程，面向复杂技术工程项目。研究怎么把<em>硬件、软件、设备、人员</em>整合，完成实体复杂系统（火箭、高铁、大型装备、信息系统）的全生命周期：需求分析 → 方案设计 → 综合集成 → 仿真验证 → 项目实施 → 运维。核心是<em>构建技术型复杂系统</em>，技术实现 + 工程组织。</div></div>
     <div class="concept-item"><div class="term">管理系统工程</div><div class="def">系统工程思想在管理领域的分支。对象不是硬件设备，而是<em>社会、组织、经济、决策类复杂系统</em>：企业经营、供应链、区域规划、项目决策、风险评估、资源分配。核心是<em>不造硬件系统</em>，而是分析管理复杂问题，做决策、优化、评价。</div></div>
@@ -298,9 +304,9 @@
     <div class="concept-item"><div class="term">目标与条件</div><div class="def">目标：喝到一碗清新的热茶。条件：已有茶壶、一包好茶叶、一个燃着的火炉和可用的凉水水源。其他要求：<em>以最节约资源的方式</em>实现目标。</div></div>
     <div class="concept-item"><div class="term">系统工程研究任务</div><div class="def">为解决喝茶问题设计一个<em>行动计划系统</em>；进一步界定为：合理安排各道工序，最大限度节约时间。</div></div>
     <div class="concept-item"><div class="term">资源分析结论</div><div class="def">凉水、茶壶、茶叶、茶碗、火炉均已齐备，除人外没有限制；茶壶大小、炉火发热量及热效率、茶叶用量均确定，故<em>唯一涉及的节约问题是时间</em>——一种「既无限又有限」的资源。</div></div>
-    <div class="concept-item"><div class="term">系统原理</div><div class="def">最优化、<em>并行统筹</em>、工序图法。</div></div>
+    <div class="concept-item"><div class="term">系统原理 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div><div class="def">最优化、<em>并行统筹</em>、工序图法。</div></div>
   </div>
-  <div class="sec-title">产品结构优化中的核心术语</div>
+  <div class="sec-title">产品结构优化中的核心术语 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <div class="concept-grid">
     <div class="concept-item"><div class="term">确定问题</div><div class="def">实际是公司<em>产品结构的优化</em>问题：如何安排产品结构，使工厂利润最大化。</div></div>
     <div class="concept-item"><div class="term">决策变量</div><div class="def">设 A1、A2 产品的产量分别为 x₁ 千克和 x₂ 千克，总利润为（10x₁ + 18x₂）元。</div></div>
@@ -313,7 +319,7 @@
 
 <div class="section" id="section-cases">
 
-<div class="sec-title">引题 1 · 华罗庚泡茶问题</div>
+<div class="sec-title">引题 1 · 华罗庚泡茶问题 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <p class="lead">「想泡壶茶喝。当时的情况是：开水没有，开水壶要洗，茶壶茶杯要洗，火已升了，茶叶也有了，怎么办？」——华罗庚先生泡茶（讲义第 8 页，工序图见原 PDF）</p>
   <div class="sub-title">一、工序列表（讲义第 15 页）</div>
   <table><tr><th>序号</th><th>名称</th><th>紧前工序</th><th>工序时间（分）</th></tr>
@@ -333,7 +339,7 @@
     <p>⑴洗净水壶；⑵洗茶杯；⑶找好茶叶；⑷灌凉水；⑸壶放火上；⑹等水开；⑺水开后，用准备好的茶杯、茶叶泡茶；⑻等待茶泡好；⑼喝茶。</p></div>
   <div class="card"><div class="card-title">丙 <span class="badge badge-green">并行统筹 · 最优</span></div>
     <p>⑴洗净水壶；⑵灌凉水；⑶壶放火上；⑷洗茶杯；⑸拿茶叶；⑹水开之前，可干一些其他事；⑺水开，泡茶；⑻喝茶。</p></div>
-  <div class="sub-title">三、方案分析与比较（系统分析五步，第 14 页）</div>
+  <div class="sub-title">三、方案分析与比较（系统分析五步，第 14 页） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="steps">
     <div class="step">列出泡茶所需的全部工序</div>
     <div class="step">确定每道工序所需的时间</div>
@@ -341,16 +347,16 @@
     <div class="step">分析计算每种方案所需的总时间</div>
     <div class="step">做出比较结论</div>
   </div>
-  <div class="formula-box"><div class="formula-name">总时间计算（讲义第 17 页）</div>
+  <div class="formula-box"><div class="formula-name">总时间计算（讲义第 17 页） <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
     <div class="formula-body">甲方案总时间 = 1 + 0.5 + 0.3 + 15 + 2 + 2.2 = 21
 乙方案总时间 = 1 + 1 + 1 + 0.5 + 0.3 + 15 + 2.2 = 21
 丙方案总时间 = 1 + 0.5 + (0.3 + 15) + 2.2 = 19</div>
     <div class="formula-note">分析结果：丙方案最节约时间；方案建议：丙。关键差别在于把「洗杯、拿茶叶」与「等水开」并行处理。</div>
   </div>
-  <div class="sub-title">四、泡茶工程经验总结（第 18 页）</div>
+  <div class="sub-title">四、泡茶工程经验总结（第 18 页） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="flow"><span>确定问题</span><i>→</i><span>目标分析</span><i>→</i><span>需求分析</span><i>→</i><span>方案策划</span><i>→</i><span>系统分析</span><i>→</i><span>决策建议</span><i>→</i><span>方案实施</span></div>
   <div class="alert alert-green">系统分析 = 统计、计算、比较；系统原理 = 最优化、并行统筹、工序图法。这七步是后续霍尔逻辑维、系统分析程序的「雏形」。</div>
-  <div class="sec-title">引题 2 · 产品结构优化</div>
+  <div class="sec-title">引题 2 · 产品结构优化 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <p class="lead">某工厂有 3 种原料 B1、B2、B3，储量分别为 170 kg、100 kg、150 kg。用此 3 种原料生产 A1、A2 两种产品。每生产 1 kg A1 需 5 kg B1、2 kg B2、1 kg B3；每生产 1 kg A2 需 2 kg B1、3 kg B2、5 kg B3。每千克 A1 利润 10 元，A2 利润 18 元。问：如何安排生产可使利润最大？</p>
   <div class="sub-title">建模推导（第 21–22 页）</div>
   <ul class="styled">
@@ -359,7 +365,7 @@
     <li>同理按 B2、B3 储量限制：2x₁ + 3x₂ ≤ 100；x₁ + 5x₂ ≤ 150。</li>
     <li>x₁、x₂ 为实际产量，不能为负：x₁ ≥ 0，x₂ ≥ 0。</li>
   </ul>
-  <div class="formula-box"><div class="formula-name">数学模型（线性规划）</div>
+  <div class="formula-box"><div class="formula-name">数学模型（线性规划） <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
     <div class="formula-body">目标        max  10x₁ + 18x₂
 约束条件    5x₁ + 2x₂ ≤ 170
             2x₁ + 3x₂ ≤ 100
@@ -378,11 +384,11 @@
 
 <div class="section" id="section-qa">
 
-<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">管理系统工程与（技术型）系统工程有什么不同？</div><div class="qa-a"><strong>是什么：</strong>技术型系统工程面向复杂技术工程项目，把硬件、软件、设备、人员整合为实体复杂系统，覆盖全生命周期；管理系统工程是系统工程思想在管理领域的分支。<br><strong>对象：</strong>前者是火箭、高铁、大型装备、信息系统；后者是社会、组织、经济、决策类复杂系统（企业经营、供应链、区域规划、项目决策、风险评估、资源分配）。<br><strong>核心：</strong>前者构建技术型复杂系统，技术实现 + 工程组织；后者不造硬件系统，而是分析管理复杂问题，做决策、优化、评价。</div></div>
+<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">管理系统工程与（技术型）系统工程有什么不同？ <span class="star topic-star s1" role="img" title="1 星 · 了解" aria-label="1 星 · 了解">★</span></div><div class="qa-a"><strong>是什么：</strong>技术型系统工程面向复杂技术工程项目，把硬件、软件、设备、人员整合为实体复杂系统，覆盖全生命周期；管理系统工程是系统工程思想在管理领域的分支。<br><strong>对象：</strong>前者是火箭、高铁、大型装备、信息系统；后者是社会、组织、经济、决策类复杂系统（企业经营、供应链、区域规划、项目决策、风险评估、资源分配）。<br><strong>核心：</strong>前者构建技术型复杂系统，技术实现 + 工程组织；后者不造硬件系统，而是分析管理复杂问题，做决策、优化、评价。</div></div>
   <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么泡茶问题中「唯一涉及的节约问题是时间」？</div><div class="qa-a">资源需求为凉水、茶壶、茶叶、茶碗、火炉，均已齐备且除人外没有限制。茶壶大小确定 → 用水量确定；炉火发热量及热效率确定 → 装满水的茶壶消耗的能源确定；茶叶使用量有定额。因此除随机干扰外，各项物质资源不存在节约问题，只剩时间——一种「既无限又有限」的资源需要节约。系统工程任务由此被界定为「合理安排各道工序，最大限度节约时间」。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">三个泡茶方案为什么丙最优？体现了什么系统原理？</div><div class="qa-a"><strong>计算：</strong>甲 21 分、乙 21 分、丙 19 分（见「引题精解」）。<strong>原因：</strong>丙把「洗杯、拿茶叶」安排在「等水开」的 15 分钟等待期内并行完成，消除了串行等待的浪费；甲在等水开后才准备茶具，乙把准备工作全部前移到烧水之前，两者都把 2 分钟准备时间计入了关键路径。<strong>原理：</strong>最优化、并行统筹、工序图法。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「泡茶工程经验总结」的七步与本课程方法论有什么关系？</div><div class="qa-a">七步为：确定问题 → 目标分析 → 需求分析 → 方案策划 → 系统分析（统计、计算、比较）→ 决策建议 → 方案实施。它以最小案例完整演示了「认识问题、综合方案、系统评价、决策」的系统分析主线，后续第三讲的系统工程定义、第四讲的霍尔逻辑维与系统分析程序（认识问题 → 探寻目标 → 综合方案 → 模型化 → 仿真分析 → 系统评价 → 优化或决策）都是这一主线的展开。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">产品结构优化问题是如何一步步化为线性规划的？</div><div class="qa-a"><strong>确定问题：</strong>公司产品结构优化，即如何安排产品结构使利润最大。<strong>设变量：</strong>x₁、x₂ 为 A1、A2 产量，利润 10x₁ + 18x₂。<strong>找约束：</strong>产量越大利润越高，但受 B1/B2/B3 储量 170/100/150 kg 限制，逐条写出 5x₁+2x₂≤170、2x₁+3x₂≤100、x₁+5x₂≤150；再加非负约束 x₁≥0、x₂≥0。<strong>成模型：</strong>目标函数取 max，即典型线性规划问题。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">三个泡茶方案为什么丙最优？体现了什么系统原理？ <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div><div class="qa-a"><strong>计算：</strong>甲 21 分、乙 21 分、丙 19 分（见「引题精解」）。<strong>原因：</strong>丙把「洗杯、拿茶叶」安排在「等水开」的 15 分钟等待期内并行完成，消除了串行等待的浪费；甲在等水开后才准备茶具，乙把准备工作全部前移到烧水之前，两者都把 2 分钟准备时间计入了关键路径。<strong>原理：</strong>最优化、并行统筹、工序图法。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「泡茶工程经验总结」的七步与本课程方法论有什么关系？ <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div><div class="qa-a">七步为：确定问题 → 目标分析 → 需求分析 → 方案策划 → 系统分析（统计、计算、比较）→ 决策建议 → 方案实施。它以最小案例完整演示了「认识问题、综合方案、系统评价、决策」的系统分析主线，后续第三讲的系统工程定义、第四讲的霍尔逻辑维与系统分析程序（认识问题 → 探寻目标 → 综合方案 → 模型化 → 仿真分析 → 系统评价 → 优化或决策）都是这一主线的展开。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">产品结构优化问题是如何一步步化为线性规划的？ <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div><div class="qa-a"><strong>确定问题：</strong>公司产品结构优化，即如何安排产品结构使利润最大。<strong>设变量：</strong>x₁、x₂ 为 A1、A2 产量，利润 10x₁ + 18x₂。<strong>找约束：</strong>产量越大利润越高，但受 B1/B2/B3 储量 170/100/150 kg 限制，逐条写出 5x₁+2x₂≤170、2x₁+3x₂≤100、x₁+5x₂≤150；再加非负约束 x₁≥0、x₂≥0。<strong>成模型：</strong>目标函数取 max，即典型线性规划问题。</div></div>
   <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">本课程的考核与课堂组织方式是怎样的？</div><div class="qa-a">学时学分：32 学时、2 学分。教学方法：理论讲授 + 视频案例 + 案例讨论 + 课程论文。课堂组织：全班分成 6 个组，以小组为单位讨论式学习，提升互相配合与小组协作能力。考试方式：闭卷考试。成绩评定：出勤情况、课题讨论、课程论文、考试成绩。</div></div>
 
 </div>
@@ -390,30 +396,30 @@
 <div class="section" id="section-practice">
 
 <div class="sec-title">一、计算与建模题</div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>根据讲义工序表，分别计算甲、乙、丙三个泡茶方案的总时间，并给出方案建议。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>甲 = 1+0.5+0.3+15+2+2.2 = 21 分；乙 = 1+1+1+0.5+0.3+15+2.2 = 21 分；丙 = 1+0.5+(0.3+15)+2.2 = 19 分。丙最节约时间，建议采用丙。（讲义第 17 页）</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出产品结构优化问题的完整数学模型（目标函数与全部约束）。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>max 10x₁ + 18x₂；s.t. 5x₁+2x₂≤170，2x₁+3x₂≤100，x₁+5x₂≤150，x₁≥0，x₂≥0。（第 22 页）</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>简述「系统分析（统计、计算、比较）」在泡茶问题中包含哪五项具体工作。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①列出全部工序；②确定每道工序所需时间；③确定各工序之间的时间连接关系；④分析计算每种方案所需总时间；⑤做出比较结论。（讲义第 14 页）</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>填空题：泡茶问题最后归结的系统原理是 ______、______、______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>最优化、并行统筹、工序图法。（讲义第 18 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>根据讲义工序表，分别计算甲、乙、丙三个泡茶方案的总时间，并给出方案建议。 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div></div><div class="pq-a"><span class="ans-tag">参考答案</span>甲 = 1+0.5+0.3+15+2+2.2 = 21 分；乙 = 1+1+1+0.5+0.3+15+2.2 = 21 分；丙 = 1+0.5+(0.3+15)+2.2 = 19 分。丙最节约时间，建议采用丙。（讲义第 17 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出产品结构优化问题的完整数学模型（目标函数与全部约束）。 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div></div><div class="pq-a"><span class="ans-tag">参考答案</span>max 10x₁ + 18x₂；s.t. 5x₁+2x₂≤170，2x₁+3x₂≤100，x₁+5x₂≤150，x₁≥0，x₂≥0。（第 22 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>简述「系统分析（统计、计算、比较）」在泡茶问题中包含哪五项具体工作。 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①列出全部工序；②确定每道工序所需时间；③确定各工序之间的时间连接关系；④分析计算每种方案所需总时间；⑤做出比较结论。（讲义第 14 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>填空题：泡茶问题最后归结的系统原理是 ______、______、______。 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div></div><div class="pq-a"><span class="ans-tag">参考答案</span>最优化、并行统筹、工序图法。（讲义第 18 页）</div></div>
   <div class="sec-title">二、讨论题</div>
   <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>讲义第 23 页：「中小学教育问题、老百姓就医难问题、城市交通拥堵问题、城市停车难问题、大学生就业难问题……生活中还有哪些是类似的问题？」</div></div><div class="pq-a"><span class="ans-tag">要点</span>可按「目标—资源约束—多方案—可比较的评价指标」四要素，仿照两个引题说明所选问题为何是系统工程问题。</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>讲义第 18 页「试想」之外的延伸：如果把丙方案中的「洗杯、拿茶叶」也放在等水开之后，总时间会变成多少？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可按甲方案的时间构成 21 分对照理解并行统筹的价值。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>讲义第 18 页「试想」之外的延伸：如果把丙方案中的「洗杯、拿茶叶」也放在等水开之后，总时间会变成多少？ <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div></div><div class="pq-a"><span class="ans-tag">要点</span>可按甲方案的时间构成 21 分对照理解并行统筹的价值。</div></div>
 
 </div>
 
 <div class="section" id="section-keypoints">
 
 <div class="sec-title">高频考点</div>
-  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>课程定位辨析</strong>：管理系统工程的对象是社会经济与决策类复杂系统，不造硬件；这是全课程的起点，也是与第三讲「系统工程定义」的衔接点。</div></div>
-  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>泡茶问题的完整链条</strong>：目标 → 资源 → 任务界定 → 三方案 → 工序表 → 总时间比较 → 结论。工序时间、紧前关系、三种算法都要能复述。</div></div>
-  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>线性规划建模</strong>：能由文字题独立写出目标函数与 5 个约束，说清每个系数来自哪一条原料限制。</div></div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>课程定位辨析</strong> <span class="star topic-star s1" role="img" title="1 星 · 了解" aria-label="1 星 · 了解">★</span>：管理系统工程的对象是社会经济与决策类复杂系统，不造硬件；这是全课程的起点，也是与第三讲「系统工程定义」的衔接点。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>泡茶问题的完整链条</strong> <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span>：目标 → 资源 → 任务界定 → 三方案 → 工序表 → 总时间比较 → 结论。工序时间、紧前关系、三种算法都要能复述。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>线性规划建模</strong> <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span>：能由文字题独立写出目标函数与 5 个约束，说清每个系数来自哪一条原料限制。</div></div>
   <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>课程信息</strong>：32 学时 / 2 学分、6 组讨论、闭卷、四项成绩构成、五本参考书、四条学习方法。</div></div>
   <div class="sec-title">易错点辨析</div>
   <div class="alert alert-red"><strong>易错 1：</strong>把「节约资源」理解成节约水、茶叶或能源。原文明确这些都已确定，唯一可节约的是<strong>时间</strong>。<br><strong>易错 2：</strong>把丙方案的总时间算成 21 分。丙的 2.2 分「泡茶」之外，洗杯、拿茶叶被 15 分钟等待期吸收，因此是 19 分。<br><strong>易错 3：</strong>把产品结构优化说成「工序优化」或「统筹问题」，它其实是<strong>资源约束下的线性规划</strong>。</div>
   <div class="sec-title">考前复盘清单</div>
   <div class="card"><ul class="styled">
-    <li>能默写「泡茶工程经验总结」七步与系统分析五步。</li>
-    <li>能说明「并行统筹」为什么能缩短总时间，并举出关键路径上的工序。</li>
-    <li>能由资源储量表反推线性规划的每一个不等式。</li>
+    <li>能默写「泡茶工程经验总结」七步与系统分析五步。 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></li>
+    <li>能说明「并行统筹」为什么能缩短总时间，并举出关键路径上的工序。 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></li>
+    <li>能由资源储量表反推线性规划的每一个不等式。 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></li>
     <li>能列举 5 个以上管理系统工程的典型应用对象。</li>
   </ul></div>
 

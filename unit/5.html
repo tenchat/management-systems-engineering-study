@@ -180,6 +180,11 @@
   .star.s3 { color:var(--red); }
   .star.s2 { color:var(--gold); }
   .star.s1 { color:#8a8073; }
+  .topic-star { display:inline-block; padding:0 .45em; border-radius:4px; font-size:.85em; line-height:1.55; }
+  .topic-star.s3 { background:var(--red-light); }
+  .topic-star.s2 { background:var(--gold-light); color:#795b00; }
+  .topic-star.s1 { background:#f0ece6; color:#695e51; }
+  .qa-q > .topic-star { flex-shrink:0; margin-top:2px; }
   .exam-banner { background:var(--red-light); border-left:4px solid var(--red); border-radius:0 6px 6px 0;
     padding:11px 16px; margin:0 0 20px; font-size:13.5px; color:#7a1c12; display:flex; gap:10px;
     flex-wrap:wrap; align-items:center; }
@@ -220,21 +225,21 @@
   <div class="mindmap"><div class="mindmap-center">第五讲 · 系统结构化模型</div>
     <div class="mindmap-branches">
       <div class="branch"><div class="branch-head red">模型与模型化</div><ul class="branch-body">
-        <li>模型定义、三个特征、本质</li><li>分类：仿真 / 数学 / 结构（最常用）</li>
-        <li>建模一般过程 8 步</li><li>结构模型＝定性表示要素及关联</li>
+        <li>模型定义、三个特征、本质 <span class="star topic-star s1" role="img" title="1 星 · 了解" aria-label="1 星 · 了解">★</span></li><li>分类：仿真 / 数学 / 结构（最常用） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></li>
+        <li>建模一般过程 8 步 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></li><li>结构模型＝定性表示要素及关联 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></li>
       </ul></div>
       <div class="branch"><div class="branch-head blue">结构的三种表达</div><ul class="branch-body">
         <li>集合表达：S 与 Rb；二元关系、传递性、强连接</li>
         <li>有向连接图：回路、环、树、关联树</li>
-        <li>矩阵表达：邻接矩阵 A、可达矩阵 M、缩减矩阵 M′</li>
+        <li>矩阵表达：邻接矩阵 A、可达矩阵 M、缩减矩阵 M′ <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></li>
       </ul></div>
-      <div class="branch"><div class="branch-head gold">ISM 实用方法</div><ul class="branch-body">
+      <div class="branch"><div class="branch-head gold">ISM 实用方法 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div><ul class="branch-body">
         <li>方格图 V / A / X 与递推关系</li><li>加入单位矩阵得可达矩阵</li>
         <li>按每行「1」个数由少到多重排</li>
         <li>分解最大单位矩阵、补回强连接要素、绘图</li>
         <li>六步小结与优缺点</li>
       </ul></div>
-      <div class="branch"><div class="branch-head green">ISM 规范方法</div><ul class="branch-body">
+      <div class="branch"><div class="branch-head green">ISM 规范方法 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div><ul class="branch-body">
         <li>区域划分 ∏(S) → 块对角矩阵 M(P)</li>
         <li>级位划分 ∏(P) → 区域块三角矩阵 M(L)</li>
         <li>骨架矩阵 A′ = M″(L) − I</li>
@@ -242,7 +247,7 @@
       </ul></div>
     </div>
   </div>
-  <div class="formula-box"><div class="formula-name">矩阵变换主线（第 73 页，本讲核心背诵点）</div>
+  <div class="formula-box"><div class="formula-name">矩阵变换主线（第 73 页，本讲核心背诵点） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
     <div class="formula-body">M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)</div>
     <div class="formula-note">对应操作：区域划分 → 级位划分 → 强连接要素缩减 → 剔除超级二元关系 → 去掉自身关系 → 绘图。</div>
   </div>
@@ -269,14 +274,14 @@
 <tr><td>模型的分类与特征</td><td><span class="star s1">★</span></td><td>了解</td><td>类比、仿真、形象、符号、概念</td></tr>
 </table>
   <div class="sec-title">必考精讲</div>
-<div class="sec-title">三类最常用模型</div>
+<div class="sec-title">三类最常用模型 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="concept-grid">
     <div class="concept-item"><div class="term">结构模型</div><div class="def">定性表示系统构成要素以及它们之间存在的本质上相互依赖、相互制约和关联情况的模型。</div></div>
     <div class="concept-item"><div class="term">数学模型</div><div class="def">用数量关系与方程描述系统要素及行为过程的模型。</div></div>
     <div class="concept-item"><div class="term">仿真模型</div><div class="def">能描述系统结构或行为过程、具有一定逻辑关系或数量关系，可在计算机上试验的模型。</div></div>
   </div>
   <div class="card"><p>模型是对现实系统抽象表达的结果，应能反映出系统某个方面的组成部分（要素）及其相互关系；模型化即构建系统模型的过程及方法，兼顾真实性（现实性）和易处理性。</p></div>
-  <div class="sec-title">建立模型的一般过程（八条）</div>
+  <div class="sec-title">建立模型的一般过程（八条） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="steps">
     <div class="step">明确建模目的和要求。</div>
     <div class="step">弄清系统或子系统中的主要因素及其相互关系。</div>
@@ -288,9 +293,9 @@
     <div class="step">对模型进行必要修正。</div>
   </div>
   <div class="alert alert-gold">评分要求：<strong>逻辑自洽地答出五条</strong>即可，不要求死记全部条目。</div>
-  <div class="sec-title">ISM 主线与矩阵运算</div>
+  <div class="sec-title">ISM 主线与矩阵运算 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="flow"><span>邻接矩阵 A</span><i>→</i><span>可达矩阵 M = (A+I)ᵏ</span><i>→</i><span>区域划分</span><i>→</i><span>级位划分</span><i>→</i><span>骨架矩阵</span><i>→</i><span>多级递阶有向图</span></div>
-  <div class="formula-box"><div class="formula-name">布尔运算规则与推移律</div><div class="formula-body">0 + 0 = 0，0 + 1 = 1，1 + 1 = 1；0 × 0 = 0，0 × 1 = 0，1 × 1 = 1
+  <div class="formula-box"><div class="formula-name">布尔运算规则与推移律 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div><div class="formula-body">0 + 0 = 0，0 + 1 = 1，1 + 1 = 1；0 × 0 = 0，0 × 1 = 0，1 × 1 = 1
 (A + I) ≠ (A + I)² ≠ … ≠ (A + I)ᵏ = (A + I)ᵏ⁺¹ = M</div><div class="formula-note">I 为单位矩阵，k 由推移律确定；M 即可达矩阵。</div></div>
   <div class="card"><p>级位划分是建立多级递阶结构模型的关键工作：确定某区域内各要素所处层次地位。绘制多级递阶有向图时，把所有要素按已有层次排列，再按骨架矩阵中两方框交汇处的「1」画出不同层次要素间直接联系的有向弧。</p></div>
 
@@ -302,12 +307,12 @@
   <div class="concept-grid">
     <div class="concept-item"><div class="term">模型</div><div class="def">对现实系统<em>抽象表达</em>的结果；应能反映（抽象或模仿）出系统某个方面的组成部分（要素）及其相互关系。</div></div>
     <div class="concept-item"><div class="term">模型化</div><div class="def">构建系统模型的过程及方法，<em>兼顾到现（真）实性和易处理性</em>。</div></div>
-    <div class="concept-item"><div class="term">模型的三个特征</div><div class="def">①它是现实世界部分的抽象或模仿；②由那些与分析的问题有关的因素构成；③表明有关因素间的相互关系。</div></div>
+    <div class="concept-item"><div class="term">模型的三个特征 <span class="star topic-star s1" role="img" title="1 星 · 了解" aria-label="1 星 · 了解">★</span></div><div class="def">①它是现实世界部分的抽象或模仿；②由那些与分析的问题有关的因素构成；③表明有关因素间的相互关系。</div></div>
     <div class="concept-item"><div class="term">模型的本质</div><div class="def">利用模型与原型之间某方面的<em>相似关系</em>，在研究过程中用模型代替原型，通过对模型的研究得到关于原型的一些信息。</div></div>
-    <div class="concept-item"><div class="term">最常用的模型分类</div><div class="def"><em>仿真、数学、结构</em>。第 4 页图示另含类比、形象、符号、概念、图像、物理、图示、字句、描述、思维等散落词句。</div></div>
-    <div class="concept-item"><div class="term">建模一般过程（8 步）</div><div class="def">①明确建模目的和要求；②弄清系统或子系统中的主要因素及其相互关系；③选择模型方法；④确定模型结构；⑤估计模型参数；⑥模型试运行；⑦对模型进行实验研究；⑧对模型进行必要修正。</div></div>
+    <div class="concept-item"><div class="term">最常用的模型分类 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div><div class="def"><em>仿真、数学、结构</em>。第 4 页图示另含类比、形象、符号、概念、图像、物理、图示、字句、描述、思维等散落词句。</div></div>
+    <div class="concept-item"><div class="term">建模一般过程（8 步） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div><div class="def">①明确建模目的和要求；②弄清系统或子系统中的主要因素及其相互关系；③选择模型方法；④确定模型结构；⑤估计模型参数；⑥模型试运行；⑦对模型进行实验研究；⑧对模型进行必要修正。</div></div>
   </div>
-  <div class="sub-title">结构模型（第 7 页）</div>
+  <div class="sub-title">结构模型（第 7 页） <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <div class="alert alert-blue">结构模型是<strong>定性</strong>表示系统构成要素以及它们之间存在着的本质上相互依赖、相互制约和关联情况的模型；<strong>结构模型化</strong>即建立系统结构模型的过程。</div>
   <div class="sec-title">二、ISM 技术（第 32–33 页）</div>
   <div class="concept-grid">
@@ -356,14 +361,14 @@ Rb = { (S2,S1), (S3,S4), (S4,S5), (S7,S2), (S4,S6), (S6,S4) }</pre>
     <pre class="eq">S  = ( S1, S2, S3, S4, S5, S6 )
 Rb = { (S2,S3), (S3,S1), (S3,S2), (S3,S4), (S4,S5), (S4,S6), (S5,S1), (S6,S1) }</pre>
     <p style="margin-bottom:0">要求：用有向连接图表达该系统结构（图形见讲义第 20 页）。</p></div>
-  <div class="sec-title">三、矩阵表达（第 21–31 页）</div>
+  <div class="sec-title">三、矩阵表达（第 21–31 页） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <table><tr><th>矩阵</th><th>含义与规则</th></tr>
     <tr><td><strong>邻接矩阵 A</strong></td><td>表示系统要素间<strong>基本二元关系或直接联系</strong>情况的方阵，描述图中各节点两两间邻接的关系。元素：aij = 1 表示 Si R Sj（有关系）；aij = 0 表示无关系。规则：①矩阵行（列）数 = 有向连接图的节点数；②<strong>行影响列</strong>；③矩阵中「1」的个数 = 有向边数。对应每节点的<strong>行</strong>中 1 的数量是<strong>离开</strong>该节点的有向边数；<strong>列</strong>中 1 的数量是<strong>进入</strong>该节点的有向边数。</td></tr>
     <tr><td><strong>可达矩阵 M</strong></td><td>表示要素之间<strong>任意次传递性二元关系</strong>，或有向图上两节点之间通过<strong>任意长路径可以到达</strong>情况的方阵。两种求法：①根据有向图直接写出；②根据邻接矩阵计算。</td></tr>
     <tr><td><strong>缩减可达矩阵 M′</strong></td><td>若可达矩阵中两个节点相应的<strong>行、列元素值分别完全相同</strong>，说明二者构成<strong>回路集</strong>，只选其中一个节点即可代表回路集中其他节点，从而简化可达矩阵，记作 M′。第 31 页示例中 M′ 的要素标号为 S1、S2、S3、S4、S5、S7（去掉了 S6）。</td></tr>
     <tr><td><strong>骨架矩阵 A′</strong></td><td>M 的<strong>最小实现矩阵</strong>，即最小实现多级递阶结构矩阵，由 M(L) 缩约得到（见「规范方法」标签）。</td></tr>
   </table>
-  <div class="formula-box"><div class="formula-name">可达矩阵的求法（第 26 页）</div>
+  <div class="formula-box"><div class="formula-name">可达矩阵的求法（第 26 页） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
     <div class="formula-body">M = (A + I)^r
 A1 = (A + I)， A2 = (A + I)² = A1²， …， Ar−1 = (A + I)^(r−1)
 若 A1 ≠ A2 ≠ … ≠ Ar−1 = Ar  (r &lt; n−1)，则 Ar−1 = M 称为可达矩阵</div>
@@ -383,7 +388,7 @@ Rb = { (S2,S1), (S3,S4), (S4,S5), (S4,S6), (S6,S4), (S7,S2) }</pre>
 
 <div class="section" id="section-practical">
 
-<div class="sec-title">一、判定二元关系，建立可达矩阵及缩减矩阵（第 34–36 页）</div>
+<div class="sec-title">一、判定二元关系，建立可达矩阵及缩减矩阵（第 34–36 页） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="concept-grid">
     <div class="concept-item"><div class="term">V</div><div class="def">表示<em>行要素直接影响列要素</em>。</div></div>
     <div class="concept-item"><div class="term">A</div><div class="def">表示<em>列要素直接影响行要素</em>。</div></div>
@@ -395,12 +400,12 @@ Rb = { (S2,S1), (S3,S4), (S4,S5), (S4,S6), (S6,S4), (S7,S2) }</pre>
     <div class="step">补充递推二元关系</div>
     <div class="step">根据方格图并<strong>加入单位矩阵</strong>，得到可达矩阵 M（第 36 页，7 阶，图片）</div>
   </div>
-  <div class="sec-title">二、对 M′ 进行层次化处理（第 37 页，完整规则）</div>
+  <div class="sec-title">二、对 M′ 进行层次化处理（第 37 页，完整规则） <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <div class="card"><p>去除 M 中具有强连接关系的要素 <strong>S6</strong>，得到缩减矩阵 M′；在 M′ 中<strong>按每行「1」元素的多少，由少到多的顺序</strong>排列，调整 M′ 的行和列；并在 M′ 中<strong>从左上角到右下角，依次分解最大阶数的单位矩阵，并加注方框，每个方框表示一个层次</strong>。</p>
     <p style="margin-bottom:0">原文标号：调整前 <code class="inline">1 2 3 4 5 7</code>；调整后 <code class="inline">1 5 2 4 7 3</code>。</p></div>
-  <div class="sec-title">三、绘制多级递阶有向图（第 38 页）</div>
+  <div class="sec-title">三、绘制多级递阶有向图（第 38 页） <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <div class="card"><p>把所有要素按已有层次排列，然后按照 M′ 中<strong>两方框交汇处的「1」元素</strong>，画出表征不同层次要素间直接联系的有向弧，并<strong>补充 S6</strong>，形成多级递阶有向图。图上层次标号：第 1 级 / 第 2 级 / 第 3 级；要素标号 1 5 2 4 7 3，另有 1 / 5 / 2 / 4 / 6 / 7 3。</p></div>
-  <div class="sec-title">四、方法小结：ISM 实用化 6 步（第 74–75 页，重点背诵）</div>
+  <div class="sec-title">四、方法小结：ISM 实用化 6 步（第 74–75 页，重点背诵） <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <div class="steps">
     <div class="step">找出影响系统问题的主要因素，通过<strong>方格图</strong>判断要素间的直接（相邻）影响关系。</div>
     <div class="step">考虑因果等关系的<strong>传递性</strong>，建立反映诸要素间关系的<strong>可达矩阵</strong>（该类矩阵属反映逻辑关系的<strong>布尔矩阵</strong>）。</div>
@@ -409,7 +414,7 @@ Rb = { (S2,S1), (S3,S4), (S4,S5), (S4,S6), (S6,S4), (S7,S2) }</pre>
     <div class="step">作出多级递阶有向图：①按每个最大单位子矩阵框定的要素分层次分布；②将第 3 步被缩减掉的要素随其代表要素<strong>同级补入</strong>并标明相互作用关系；③用<strong>从下到上</strong>的有向弧显示逐级要素间关系；④<strong>补充必要的越级关系</strong>。</div>
     <div class="step">经直接转换，建立<strong>解释结构模型</strong>。</div>
   </div>
-  <div class="sec-title">五、实用化方法实例 · 影响部门执行力因素分析（第 50–56 页）</div>
+  <div class="sec-title">五、实用化方法实例 · 影响部门执行力因素分析（第 50–56 页） <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <div class="card"><div class="card-title">10 个要素与方格图 V/A/X 标记（第 50 页）</div>
     </div>
   <div class="card"><div class="card-title">多级递阶有向图（第 54 页）与解释结构模型（第 55 页）</div>
@@ -425,13 +430,13 @@ Rb = { (S2,S1), (S3,S4), (S4,S5), (S4,S6), (S6,S4), (S7,S2) }</pre>
 
 <div class="section" id="section-normative">
 
-<div class="sec-title">总纲（第 57 页）</div>
+<div class="sec-title">总纲（第 57 页） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="alert alert-blue">建立反映系统问题要素间层次关系的递阶结构模型，可在可达矩阵 M 的基础上进行，一般要经过<strong>区域划分、级位划分、骨架矩阵提取和多级递阶有向图绘制</strong>等四个阶段。</div>
   <div class="card"><div class="card-title">统一例题（第 58 页，完整题干与数据）</div>
     <p>某系统由七个要素（S1，S2，…，S7）组成。经过两两判断认为：S2 影响 S1，S3 影响 S4，S4 影响 S5，S7 影响 S2，S4 和 S6 相互影响。</p>
     <pre class="eq">S  = {S1，S2，S3，S4，S5，S6，S7}
 Rb = {(S2，S1), (S3，S4), (S4，S5)，(S7，S2), (S4，S6), (S6，S4)}</pre></div>
-  <div class="sec-title">（1）区域划分 ∏(S)（第 59–64 页）</div>
+  <div class="sec-title">（1）区域划分 ∏(S)（第 59–64 页） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <p>定义：将系统的构成要素集合 S 分割成关于给定二元关系 R 的<strong>相互独立的区域</strong>的过程。首先以可达矩阵 M 为基础，划分与要素 Si 相关联的系统要素的类型，并找出在整个系统中有明显特征的要素。</p>
   <table><tr><th>集合</th><th>定义</th><th>定义式</th><th>看法</th></tr>
     <tr><td>可达集 R(Si)</td><td>由 Si <strong>可到达</strong>的诸要素构成的集合</td><td>R(Si) = { Sj | Sj∈S, mij = 1, j=1..n }</td><td><strong>看行</strong>，可以达到哪些点</td></tr>
@@ -453,7 +458,7 @@ R(S3) ∩ R(S7) = {S3，S4，S5，S6} ∩ {S1，S2，S7} = ψ
 ∏(S) = P1，P2 = {S3，S4，S5，S6} ∩ {S1，S2，S7}</div>
     <div class="formula-note">实际含义为 P1、P2 两个区域。M(P) 标号顺序为 3 4 5 6 1 2 7（子系统 I = P1，子系统 II = P2，O 为零块）。</div>
   </div>
-  <div class="sec-title">（2）级位划分 ∏(P)（第 65–68 页）</div>
+  <div class="sec-title">（2）级位划分 ∏(P)（第 65–68 页） <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <div class="card"><p><strong>定义：</strong>区域内的级位划分即确定某区域内各要素所处<strong>层次地位</strong>的过程，<strong>这是建立多级递阶结构模型的关键工作</strong>。设 P 是区域划分得到的某区域要素集合，用 L1…Ll 表示<strong>从高到低</strong>的各级要素集合，则 <code class="inline">∏(P) = L1, L2, …, Ll</code>；<strong>某系统要素集合的最高级要素即该系统的终止集要素</strong>。</p>
     <p><strong>基本做法：</strong>找出最高级要素后去掉，再求剩余要素集合（部分图）的最高级要素，依次类推，直到确定出最低一级 Ll。</p></div>
   <div class="formula-box"><div class="formula-name">级位划分公式（第 66 页）</div>
@@ -468,13 +473,13 @@ Lk = { Si | Si∈P−L0−L1−…−Lk−1，Ck−1(Si) = Rk−1(Si) }   (*)</d
     <pre class="eq">∏(P1) = L1，L2，L3 = {S5}，{S4，S6}，{S3}
 ∏(P)  = L1，L2，L3 = {S1}，{S2}，{S7}     （对 P2 = {S1，S2，S7}）</pre>
     <p style="margin-bottom:0">M(L) 标号顺序：5 4 6 3 1 2 7。</p></div>
-  <div class="sec-title">（3）提取骨架矩阵 A′（第 69–71 页，三步）</div>
+  <div class="sec-title">（3）提取骨架矩阵 A′（第 69–71 页，三步） <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="steps">
     <div class="step"><strong>检查各层次中的强连接要素，建立缩减矩阵 M′(L)</strong>：对原例 M(L) 中的强连接要素集合 <strong>{S4，S6}</strong> 作缩减处理（<strong>把 S4 作为代表要素，去掉 S6</strong>），标号 5 4 3 1 2 7。</div>
     <div class="step"><strong>去掉已具有邻接二元关系的要素间的超级二元关系，得 M″(L)</strong>：原文推理——M′(L) 中已有第二级要素 (S4，S2) 到第一级要素 (S5，S1) 和第三级要素 (S3，S7) 到第二级要素的邻接二元关系，即 <strong>S4RS5、S2RS1 和 S3RS4、S7RS2</strong>，故可去掉第三级到第一级的超级二元关系 <strong>「S3R²S5」和「S7R²S1」</strong>，即将 M′(L) 中 <strong>3→5 和 7→1 的「1」改为「0」</strong>。</div>
     <div class="step"><strong>去掉自身到达的二元关系，即减去单位矩阵</strong>：将 M″(L) 主对角线上的「1」全变为「0」，得到具有最小二元关系个数的骨架矩阵 <code class="inline">A′ = M″(L) − I</code>。</div>
   </div>
-  <div class="sec-title">（4）绘制多级递阶有向图 D(A′)（第 72–73 页）</div>
+  <div class="sec-title">（4）绘制多级递阶有向图 D(A′)（第 72–73 页） <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div>
   <div class="steps">
     <div class="step">分区域<strong>从上到下</strong>逐级排列系统构成要素。</div>
     <div class="step">同级加入被删除的与某要素（如 S4）有强连接关系的要素（如 S6），及表征它们相互关系的有向弧。</div>
@@ -490,11 +495,11 @@ Lk = { Si | Si∈P−L0−L1−…−Lk−1，Ck−1(Si) = Rk−1(Si) }   (*)</d
 
 <div class="section" id="section-qa">
 
-<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">邻接矩阵、可达矩阵、缩减可达矩阵、骨架矩阵有什么区别？</div><div class="qa-a">邻接矩阵 A：表示要素间<strong>基本二元关系或直接联系</strong>，行影响列，1 的个数等于有向边数。可达矩阵 M：表示<strong>任意次传递性二元关系</strong>（任意长路径可到达），含直接与间接关系，由 M=(A+I)ʳ 求得。缩减可达矩阵 M′：可达矩阵中行列元素值分别完全相同的两个节点构成回路集，只保留一个代表节点后得到的简化矩阵。骨架矩阵 A′：M 的<strong>最小实现多级递阶结构矩阵</strong>，由 M(L) 经强连接缩减、剔除超级二元关系、减单位矩阵三步得到。四者都是布尔矩阵。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 实用化方法的六步是什么？</div><div class="qa-a">①方格图判断直接影响关系，找出主要因素；②考虑传递性建立可达矩阵（布尔矩阵）；③考虑强连接关系，仅保留代表要素形成缩减矩阵；④层次化处理（按每行 1 的个数由少到多重排成严格下三角矩阵；从左上到右下依次找出最大单位矩阵）；⑤作多级递阶有向图（按层次分布、同级补入被缩减要素、从下到上有向弧、补充必要越级关系）；⑥经直接转换建立解释结构模型。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 规范方法的四个阶段各做什么？矩阵如何变化？</div><div class="qa-a">①<strong>区域划分</strong>：用可达集 R(Si)（看行）、先行集 A(Si)（看列）、共同集 C(Si) 与起始集 B(S) 判断区域是否可分，得 ∏(S)，可达矩阵变为<strong>块对角矩阵 M(P)</strong>。②<strong>级位划分</strong>：反复用 C(Si)=R(Si) 找出当前最高级要素并去掉，得 ∏(P)，矩阵变为<strong>区域块三角矩阵 M(L)</strong>。③<strong>提取骨架矩阵</strong>：强连接要素缩减 → 去掉超级二元关系 → 减单位矩阵，得 A′=M″(L)−I。④<strong>绘制多级递阶有向图 D(A′)</strong>。主线：M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">统一例题的最终分级结果是什么？区域划分结论如何得到？</div><div class="qa-a">区域划分：B(S)={S3，S7}，R(S3)∩R(S7)={S3，S4，S5，S6}∩{S1，S2，S7}=ψ（空集），故分属两个相对独立区域。级位划分：∏(P1)={S5}，{S4，S6}，{S3}；∏(P)={S1}，{S2}，{S7}。最终递阶结构：<strong>第 1 级 S1、S5；第 2 级 S2、S4、S6；第 3 级 S7、S3</strong>。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">V、A、X 与加括号的 (V)(A)(X) 分别代表什么？</div><div class="qa-a">V：行要素直接影响列要素；A：列要素直接影响行要素；X：行列要素互相影响；加括号的标识符表示要素间的<strong>递推二元关系</strong>。注意此处的 A 是方格图符号，不要与邻接矩阵 A、先行集 A(Si)、骨架矩阵 A′ 混淆。</div></div>
+<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">邻接矩阵、可达矩阵、缩减可达矩阵、骨架矩阵有什么区别？ <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div><div class="qa-a">邻接矩阵 A：表示要素间<strong>基本二元关系或直接联系</strong>，行影响列，1 的个数等于有向边数。可达矩阵 M：表示<strong>任意次传递性二元关系</strong>（任意长路径可到达），含直接与间接关系，由 M=(A+I)ʳ 求得。缩减可达矩阵 M′：可达矩阵中行列元素值分别完全相同的两个节点构成回路集，只保留一个代表节点后得到的简化矩阵。骨架矩阵 A′：M 的<strong>最小实现多级递阶结构矩阵</strong>，由 M(L) 经强连接缩减、剔除超级二元关系、减单位矩阵三步得到。四者都是布尔矩阵。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 实用化方法的六步是什么？ <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div><div class="qa-a">①方格图判断直接影响关系，找出主要因素；②考虑传递性建立可达矩阵（布尔矩阵）；③考虑强连接关系，仅保留代表要素形成缩减矩阵；④层次化处理（按每行 1 的个数由少到多重排成严格下三角矩阵；从左上到右下依次找出最大单位矩阵）；⑤作多级递阶有向图（按层次分布、同级补入被缩减要素、从下到上有向弧、补充必要越级关系）；⑥经直接转换建立解释结构模型。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 规范方法的四个阶段各做什么？矩阵如何变化？ <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div><div class="qa-a">①<strong>区域划分</strong>：用可达集 R(Si)（看行）、先行集 A(Si)（看列）、共同集 C(Si) 与起始集 B(S) 判断区域是否可分，得 ∏(S)，可达矩阵变为<strong>块对角矩阵 M(P)</strong>。②<strong>级位划分</strong>：反复用 C(Si)=R(Si) 找出当前最高级要素并去掉，得 ∏(P)，矩阵变为<strong>区域块三角矩阵 M(L)</strong>。③<strong>提取骨架矩阵</strong>：强连接要素缩减 → 去掉超级二元关系 → 减单位矩阵，得 A′=M″(L)−I。④<strong>绘制多级递阶有向图 D(A′)</strong>。主线：M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">统一例题的最终分级结果是什么？区域划分结论如何得到？ <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div><div class="qa-a">区域划分：B(S)={S3，S7}，R(S3)∩R(S7)={S3，S4，S5，S6}∩{S1，S2，S7}=ψ（空集），故分属两个相对独立区域。级位划分：∏(P1)={S5}，{S4，S6}，{S3}；∏(P)={S1}，{S2}，{S7}。最终递阶结构：<strong>第 1 级 S1、S5；第 2 级 S2、S4、S6；第 3 级 S7、S3</strong>。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">V、A、X 与加括号的 (V)(A)(X) 分别代表什么？ <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div><div class="qa-a">V：行要素直接影响列要素；A：列要素直接影响行要素；X：行列要素互相影响；加括号的标识符表示要素间的<strong>递推二元关系</strong>。注意此处的 A 是方格图符号，不要与邻接矩阵 A、先行集 A(Si)、骨架矩阵 A′ 混淆。</div></div>
   <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 有哪些优点和不足？</div><div class="qa-a"><strong>优点：</strong>可把模糊不清的思想、看法转化为直观的具有良好结构关系的模型；特别适用于变量众多、关系复杂而结构不明晰的系统分析；也可用于方案排序。<strong>缺点：</strong>级与级间不存在反馈回路；要素间逻辑关系在一定程度上依赖人们的经验；能够胜任协调人角色的人员目前尚不多见。</div></div>
   <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「影响部门执行力」案例的结论是什么？</div><div class="qa-a">长期性、根本性取决于战略定位（1）、制度与规范的建设能力（9）、领导者的素质修养及能力（5）；短期性、直接性与工作计划（4）、有效控制（8）、组织成员间相互配合与协调能力（10）直接相关；组织文化与成员素质（责任心）直接影响以上三个要素。据此提出：根据组织战略定位，加强组织文化建设，提高成员素质（责任心），优化工作流程，加强工作制度建设，全面提高本部门执行力。层级排列为 4 10 8 / 3 6 / 2 7 / 1 5 9。</div></div>
 
@@ -505,15 +510,15 @@ Lk = { Si | Si∈P−L0−L1−…−Lk−1，Ck−1(Si) = Rk−1(Si) }   (*)</d
 <div class="sec-title">一、课堂例题（讲义给出完整答案）</div>
   <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>【例 1】某系统由七个要素组成，S2 影响 S1，S3 影响 S4，S4 影响 S5，S7 影响 S2，S4 和 S6 相互影响。请用 S 和 Rb 表示基本结构。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>S = { S1, S2, S3, S4, S5, S6, S7 }；Rb = { (S2,S1), (S3,S4), (S4,S5), (S7,S2), (S4,S6), (S6,S4) }。（第 12 页）</div></div>
   <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>【例 2】按 S = (S1…S6)、Rb = {(S2,S3),(S3,S1),(S3,S2),(S3,S4),(S4,S5),(S4,S6),(S5,S1),(S6,S1)} 画有向连接图，节点数与有向边数各为多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>节点数 = 要素个数 = 6；有向边数 = 二元关系数 = 8。（第 20 页；图形见原 PDF）</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出可达矩阵的求法与布尔代数法则。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M = (A+I)ʳ；令 A1=(A+I)，A2=(A+I)²=A1²，…；若 A1≠A2≠…≠Ar−1=Ar（r&lt;n−1），则 Ar−1=M。布尔法则：1+1=1，1+0=0+1=1，1×1=1，1×0=0×1=0。（第 26、28 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出可达矩阵的求法与布尔代数法则。 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M = (A+I)ʳ；令 A1=(A+I)，A2=(A+I)²=A1²，…；若 A1≠A2≠…≠Ar−1=Ar（r&lt;n−1），则 Ar−1=M。布尔法则：1+1=1，1+0=0+1=1，1×1=1，1×0=0×1=0。（第 26、28 页）</div></div>
   <div class="sec-title">二、简答与辨析</div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出 R(Si)、A(Si)、C(Si) 的定义，并说明「看行」还是「看列」。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>R(Si)={Sj|Sj∈S, mij=1}，由 Si 可到达的要素，<strong>看行</strong>；A(Si)={Sj|Sj∈S, mji=1}，可到达 Si 的要素，<strong>看列</strong>；C(Si)={Sj|mij=1 且 mji=1}，二者交集。（第 59 页）</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>区域划分的判定规则是什么？级位划分的判定规则是什么？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>区域划分：在起始集 B(S) 中任取 bu、bv，R(bu)∩R(bv)≠ψ 则属同一区域；若等于 ψ 则至少可划分为两个相对独立区域（用终止集则判 A(eu)∩A(ev)）。级位划分：满足 <strong>C(Si)=R(Si)</strong> 的要素为当前最高级要素，去掉后重复直至最低一级。（第 62、65–66 页）</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>提取骨架矩阵的三步是什么？写出 A′ 的表达式。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①检查各层次强连接要素，建立缩减矩阵 M′(L)（本例去掉 S6、以 S4 为代表）；②去掉已具有邻接二元关系的要素间的超级二元关系得 M″(L)（本例把 3→5 和 7→1 的 1 改为 0）；③减去单位矩阵去掉自身到达关系，A′ = M″(L) − I。（第 69–71 页）</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>默写矩阵变换主线 M → … → D(A′)。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)；对应区域划分 → 级位划分 → 强连接要素缩减 → 剔除超级关系 → 去掉自身关系 → 绘图。（第 73 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出 R(Si)、A(Si)、C(Si) 的定义，并说明「看行」还是「看列」。 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div></div><div class="pq-a"><span class="ans-tag">参考答案</span>R(Si)={Sj|Sj∈S, mij=1}，由 Si 可到达的要素，<strong>看行</strong>；A(Si)={Sj|Sj∈S, mji=1}，可到达 Si 的要素，<strong>看列</strong>；C(Si)={Sj|mij=1 且 mji=1}，二者交集。（第 59 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>区域划分的判定规则是什么？级位划分的判定规则是什么？ <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div></div><div class="pq-a"><span class="ans-tag">参考答案</span>区域划分：在起始集 B(S) 中任取 bu、bv，R(bu)∩R(bv)≠ψ 则属同一区域；若等于 ψ 则至少可划分为两个相对独立区域（用终止集则判 A(eu)∩A(ev)）。级位划分：满足 <strong>C(Si)=R(Si)</strong> 的要素为当前最高级要素，去掉后重复直至最低一级。（第 62、65–66 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>提取骨架矩阵的三步是什么？写出 A′ 的表达式。 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①检查各层次强连接要素，建立缩减矩阵 M′(L)（本例去掉 S6、以 S4 为代表）；②去掉已具有邻接二元关系的要素间的超级二元关系得 M″(L)（本例把 3→5 和 7→1 的 1 改为 0）；③减去单位矩阵去掉自身到达关系，A′ = M″(L) − I。（第 69–71 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>默写矩阵变换主线 M → … → D(A′)。 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)；对应区域划分 → 级位划分 → 强连接要素缩减 → 剔除超级关系 → 去掉自身关系 → 绘图。（第 73 页）</div></div>
   <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">8</div><div>填空题：回路是 ______；环是 ______；树是 ______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>从某节点出发沿有向边通过其它某些节点各一次可回到该节点形成的闭合路径；一个节点的有向边直接与该节点相连接构成的环；图中只有一个源点或一个汇点、且没有回路和环。</div></div>
   <div class="sec-title">三、讨论/作业题</div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">9</div><div>第 74 页：「各小组可结合自己所提出的系统分析问题，来理解和掌握 ISM 实用化方法与规范性方法的过程。」</div></div><div class="pq-a"><span class="ans-tag">要点</span>可按「第 1–6 步方法小结」完成本组的方格图、可达矩阵、缩减矩阵、层次化与递阶图；参考第 9 单元「ISM 课堂讨论」的六个分组题与建模约定。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">9</div><div>第 74 页：「各小组可结合自己所提出的系统分析问题，来理解和掌握 ISM 实用化方法与规范性方法的过程。」 <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span></div></div><div class="pq-a"><span class="ans-tag">要点</span>可按「第 1–6 步方法小结」完成本组的方格图、可达矩阵、缩减矩阵、层次化与递阶图；参考第 9 单元「ISM 课堂讨论」的六个分组题与建模约定。</div></div>
   <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">10</div><div>用「影响人口的问题」11 个要素或「一个孩子的学习问题」11 个要素写出 S 与 Rb。</div></div><div class="pq-a"><span class="ans-tag">要点</span>要素清单见「结构的表达与矩阵」标签；</div></div>
 
 </div>
@@ -521,10 +526,10 @@ Lk = { Si | Si∈P−L0−L1−…−Lk−1，Ck−1(Si) = Rk−1(Si) }   (*)</d
 <div class="section" id="section-keypoints">
 
 <div class="sec-title">高频考点</div>
-  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>四个矩阵的定义与区别</strong>（A / M / M′ / A′）+ 布尔代数法则 + M=(A+I)ʳ 的收敛判定。这是计算题的地基。</div></div>
-  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>规范方法四阶段</strong>：三个集合 + 起始集/终止集、两条判定规则、级位划分公式、骨架矩阵三步、绘图三步、矩阵变换主线，必须能连贯复述。</div></div>
-  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>统一例题</strong>（七个要素）贯穿全讲：S、Rb、B(S)={S3,S7}、∏(P1)、∏(P)、最终三级分层，数字前后一致。</div></div>
-  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>实用方法六步</strong>与 V/A/X 方格图；部门执行力案例的层级与结论是典型的「给出递阶图写解释」题型。</div></div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>四个矩阵的定义与区别</strong> <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span>（A / M / M′ / A′）+ 布尔代数法则 + M=(A+I)ʳ 的收敛判定。这是计算题的地基。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>规范方法四阶段</strong> <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span>：三个集合 + 起始集/终止集、两条判定规则、级位划分公式、骨架矩阵三步、绘图三步、矩阵变换主线，必须能连贯复述。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>统一例题</strong> <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span>（七个要素）贯穿全讲：S、Rb、B(S)={S3,S7}、∏(P1)、∏(P)、最终三级分层，数字前后一致。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>实用方法六步</strong> <span class="star topic-star s2" role="img" title="2 星 · 重点掌握" aria-label="2 星 · 重点掌握">★★</span>与 V/A/X 方格图；部门执行力案例的层级与结论是典型的「给出递阶图写解释」题型。</div></div>
   <div class="sec-title">易混点辨析</div>
   <table><tr><th>易混</th><th>辨析</th></tr>
     <tr><td>传递性 vs 强连接</td><td>传递性＝间接联系（SiRSj、SjRSk ⇒ SiRSk），记 Rᵗ；强连接＝互相影响，要素之间存在<strong>替换性</strong>。</td></tr>

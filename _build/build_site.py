@@ -228,6 +228,11 @@ UNIT_CSS = r'''
   .star.s3 { color:var(--red); }
   .star.s2 { color:var(--gold); }
   .star.s1 { color:#8a8073; }
+  .topic-star { display:inline-block; padding:0 .45em; border-radius:4px; font-size:.85em; line-height:1.55; }
+  .topic-star.s3 { background:var(--red-light); }
+  .topic-star.s2 { background:var(--gold-light); color:#795b00; }
+  .topic-star.s1 { background:#f0ece6; color:#695e51; }
+  .qa-q > .topic-star { flex-shrink:0; margin-top:2px; }
   .exam-banner { background:var(--red-light); border-left:4px solid var(--red); border-radius:0 6px 6px 0;
     padding:11px 16px; margin:0 0 20px; font-size:13.5px; color:#7a1c12; display:flex; gap:10px;
     flex-wrap:wrap; align-items:center; }
@@ -443,6 +448,19 @@ __JS__
 def _star_class(level):
     return 's3' if level == '★★★' else ('s2' if level == '★★' else 's1')
 
+def render_topic_stars(unit_id, body):
+    """用本单元考点清单的星级渲染知识点标记。"""
+    levels = {key: level for level, _, _, _, key in EXAM_MAP.get(unit_id, {}).get('rows', [])}
+    labels = {level: name for level, name, _ in EXAM_LEGEND}
+
+    def badge(match):
+        level = levels[match[1]]
+        label = f'{len(level)} 星 · {labels[level]}'
+        return (f' <span class="star topic-star {_star_class(level)}" role="img"'
+                f' title="{label}" aria-label="{label}">{level}</span>')
+
+    return re.sub(r'\[\[考点:([a-z0-9-]+)\]\]', badge, body)
+
 def exam_banner(unit_id):
     """知识框架标签顶部的星级统计横幅。"""
     d = EXAM_MAP.get(unit_id)
@@ -468,7 +486,7 @@ def build_exam_tab(unit_id):
     parts.append('</div>')
     parts.append('  <div class="sec-title">考点清单</div>')
     parts.append('<table class="exam-table"><tr><th>考点</th><th>等级</th><th>题型</th><th>掌握要求</th></tr>')
-    for level, name, typ, req in d['rows']:
+    for level, name, typ, req, _ in d['rows']:
         parts.append('<tr><td>%s</td><td><span class="star %s">%s</span></td><td>%s</td><td>%s</td></tr>' %
                      (html_lib.escape(name), _star_class(level), level, html_lib.escape(typ), html_lib.escape(req)))
     parts.append('</table>')
@@ -530,7 +548,7 @@ def build_unit_page(unit):
         if i == 0 and banner:
             body = banner + '\n' + body
         navtabs.append('  <div class="nav-tab%s" data-tab="%s" onclick="switchTab(\'%s\')">%s</div>' % (active, tid, tid, label))
-        sections.append('<div class="section%s" id="section-%s">\n\n%s\n\n</div>' % (active, tid, body.strip()))
+        sections.append('<div class="section%s" id="section-%s">\n\n%s\n\n</div>' % (active, tid, render_topic_stars(unit['id'], body.strip())))
     out = (PAGE.replace('__TITLE__', unit['title'])
                .replace('__TAG__', unit.get('tag', str(unit['id'])))
                .replace('__SUBTITLE__', unit['subtitle'])
@@ -604,7 +622,7 @@ def build_md(unit):
         parts.append('')
         parts.append('## 【%s】%s' % (tid, re.sub(r'^[^\u4e00-\u9fa5A-Za-z]+', '', label).strip() or label))
         parts.append('')
-        parts.append(html_to_md(body))
+        parts.append(html_to_md(render_topic_stars(unit['id'], body)))
         parts.append('')
     # 同步原件清单
     pdfs = UNIT_PDFS.get(unit['id'], [])

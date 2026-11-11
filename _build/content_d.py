@@ -10,12 +10,12 @@ UNITS = [
  'tabs': [
  ('overview', '📋 文献总览', r'''
   
-  <div class="sec-title">ISM 方法要点</div>
+  <div class="sec-title">ISM 方法要点[[考点:common-methods]]</div>
   <div class="concept-grid">
-    <div class="concept-item"><div class="term">① 作业范例</div><div class="def">翻转课堂论文 + PPT 演示了「选题 → 要素体系表 → 邻接矩阵 → 可达矩阵 → 级间分解 → 递阶图 → 分析 → 结论与建议」的<em>完整课程论文结构</em>，可直接对照第 9 单元 ISM 分组作业。</div></div>
-    <div class="concept-item"><div class="term">② 方法变体</div><div class="def">各文求可达矩阵的幂次不同：<code class="inline">(A+I)ʳ=(A+I)ʳ⁻¹</code>、<code class="inline">A+I≠(A+I)²=(A+I)³</code>、<code class="inline">M=(R+I)⁷</code>、<code class="inline">(A+I)²≠(A+I)³=(A+I)⁴</code>，可用来检验对布尔运算的理解。</div></div>
-    <div class="concept-item"><div class="term">③ 结论写法</div><div class="def">「表层 / 中层 / 深层因素」的表述方式，以及由递阶结构反推<em>管理对策</em>的论证链条。</div></div>
-    <div class="concept-item"><div class="term">④ 方法局限</div><div class="def">城轨论文指出 ISM「<em>最大的问题是推移律的假定</em>」，关系松紧由专家小组主观讨论确定，有时会造成客观结果很大偏差。</div></div>
+    <div class="concept-item"><div class="term">① 作业范例[[考点:flipped-classroom]]</div><div class="def">翻转课堂论文 + PPT 演示了「选题 → 要素体系表 → 邻接矩阵 → 可达矩阵 → 级间分解 → 递阶图 → 分析 → 结论与建议」的<em>完整课程论文结构</em>，可直接对照第 9 单元 ISM 分组作业。</div></div>
+    <div class="concept-item"><div class="term">② 方法变体[[考点:common-methods]]</div><div class="def">各文求可达矩阵的幂次不同：<code class="inline">(A+I)ʳ=(A+I)ʳ⁻¹</code>、<code class="inline">A+I≠(A+I)²=(A+I)³</code>、<code class="inline">M=(R+I)⁷</code>、<code class="inline">(A+I)²≠(A+I)³=(A+I)⁴</code>，可用来检验对布尔运算的理解。</div></div>
+    <div class="concept-item"><div class="term">③ 结论写法[[考点:common-methods]]</div><div class="def">「表层 / 中层 / 深层因素」的表述方式，以及由递阶结构反推<em>管理对策</em>的论证链条。</div></div>
+    <div class="concept-item"><div class="term">④ 方法局限[[考点:common-methods]]</div><div class="def">城轨论文指出 ISM「<em>最大的问题是推移律的假定</em>」，关系松紧由专家小组主观讨论确定，有时会造成客观结果很大偏差。</div></div>
   </div>
  '''),
  ('flipped', '⭐ 翻转课堂汇报范例', r'''
@@ -24,7 +24,7 @@ UNITS = [
   <div class="card"><div class="card-title">PPT 第 3–4 页：定义与存在的问题</div>
     <p><strong>定义：</strong>学生首先在课外接触课程即将学习的新材料（通常是阅读文献和观看视频讲座），然后在课堂时间通过问题解决、讨论或辩论等方式完成知识的内化……把被动接受式学习和主动建构式学习的优点有机结合，做到输入输出双高效，在班级管理背景下实现个性化学习。</p>
     <p style="margin-bottom:0"><strong>存在的问题（教学效果不佳）：</strong>①课堂活跃度差——「有调查显示<strong>仅有 28.6% 的学生认为翻转课堂上气氛活跃</strong>」；②知识、技能提升不明显——通过考试分数、作品等考评结果与传统课堂学生对比没有明显提升；③流于形式——「形似」而非「神似」。原文说明一般影响因素从<strong>环境、教学策略、教师、学生自身、学习资源、教学评价</strong>六个维度分析。</p></div>
-  <div class="sec-title">要素表 A · 论文表 1「影响翻转课堂教学效果的因素体系表」</div>
+  <div class="sec-title">要素表 A · 论文表 1「影响翻转课堂教学效果的因素体系表」[[考点:flipped-classroom]]</div>
   <table><tr><th>代号</th><th>影响因素</th><th>涵义（原文摘要）</th></tr>
     <tr><td>S1</td><td>学习能力</td><td>树立正确的学习观，具有实践管理能力、自主学习能力、自我监督管理能力、协作学习能力、知识迁移能力、成果展示能力等</td></tr>
     <tr><td>S2</td><td>学习态度</td><td>学生主动学习并在学习过程中投入积极情感，产生强烈内在动力获得积极情感体验</td></tr>
@@ -36,7 +36,7 @@ UNITS = [
     <tr><td>S8</td><td>学习任务</td><td>教师根据学生学习情况，对课堂活动进行科学设计和管理</td></tr>
     <tr><td>S9</td><td>评价与反馈</td><td>由多个评价主体从多个维度对学生的多元智能进行立体化评价；教师据反馈信息调整教学方案，有针对性地实现个性化教学</td></tr>
   </table>
-  <div class="sec-title">要素表 B · PPT 第 5 页与论文第 8 页结论所用编号</div>
+  <div class="sec-title">要素表 B · PPT 第 5 页与论文第 8 页结论所用编号[[考点:flipped-classroom]]</div>
   <table><tr><th>代号</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th><th>S7</th><th>S8</th><th>S9</th></tr>
     <tr><td><strong>因素</strong></td><td>信息技术</td><td>政策制度</td><td>师生关系</td><td>教学能力</td><td>学习态度</td><td>学习能力</td><td>教学视频</td><td>学习任务</td><td>评价与反馈</td></tr>
     <tr><td><strong>维度</strong></td><td>环境</td><td>环境</td><td>教学策略</td><td>教师</td><td>学生</td><td>学生</td><td>学习资源</td><td>学习资源</td><td>教学评价</td></tr>
@@ -62,7 +62,7 @@ UNITS = [
     <tr><td>8</td><td>7,8</td><td>1,3,4,5,6,7,8,9</td><td>7,8</td><td></td></tr>
     <tr><td>9</td><td>3,5,7,8,9</td><td>3,9</td><td>3,9</td><td></td></tr>
   </table>
-  <div class="sec-title">表 4 · 级间分解结果（四层）与实用方法对照</div>
+  <div class="sec-title">表 4 · 级间分解结果（四层）与实用方法对照[[考点:flipped-classroom]]</div>
   <div class="layer"><div class="layer-tag">第 1 层</div><div class="layer-body">7, 8</div></div>
   <div class="layer"><div class="layer-tag l2">第 2 层</div><div class="layer-body">2, 4, 5, 6</div></div>
   <div class="layer"><div class="layer-tag l3">第 3 层</div><div class="layer-body">3, 9</div></div>
@@ -93,7 +93,7 @@ UNITS = [
   </div>
  '''),
  ('papers', '📚 五篇应用文献', r'''
-  <div class="sec-title">① 医院经营效益的解释结构模型（2 页）</div>
+  <div class="sec-title">① 医院经营效益的解释结构模型（2 页）[[考点:paper-models]]</div>
   <div class="card"><div class="card-title">研究对象与要素</div><p>期刊栏目「经济论丛」，作者◆李红（保定市第三医院）。关键问题：<strong>医院经营效益欠佳 S0</strong>。表 1「主要导致因素」：1 总体服务质量不佳、患者数量少 S1；2 高精尖的医疗技术和医疗设备缺乏 S2；3 服务态度等医疗服务软件有待提高 S3；4 关键人才缺乏 S4；5 薪酬激励等管理制度体系欠缺 S5；6 医疗服务监督不力 S6；7 医院信息化水平不足 S7；8 医院各科室间协调配合不力 S8；9 医院资源配置不当 S9；10 医院发展规划不明确 S10；11 医院组织结构及职能划分混乱 S11。</p>
     <p style="margin-bottom:0"> 原文称「影响医院经营效益的主要导致要素有 10 个」，但表内列出 S0 及 1–11 共 11 个因素；表 2 说明写「i，j = 0，1，2，……7」与 12×12 矩阵不符。</p></div>
   <div class="card"><div class="card-title">方法特点与分级结果</div>
@@ -105,7 +105,7 @@ UNITS = [
     <div class="layer"><div class="layer-tag l3">L5</div><div class="layer-body">{S6，S9，S10}</div></div>
     <div class="layer"><div class="layer-tag l4">L6</div><div class="layer-body">{S5，S11}</div></div>
     <p style="margin-bottom:0"><strong>四个最低一级导致因素与对策：</strong>①医院发展规划不合理（人才规划、信息化规划、高精尖技术设备规划缺失）；②薪酬激励等制度不健全；③资源配置不当；④组织结构和职能配置混乱。原文对策：「关键是要做好科学合理的中远期发展规划，加强薪酬激励等制度体系建设。厘清组织结构和职能配置，优化配置医院各种资源……必须从以上的几个方面同时着手。」</p></div>
-  <div class="sec-title">② 基于解释结构模型的城市轨道交通系统优化（7 页）</div>
+  <div class="sec-title">② 基于解释结构模型的城市轨道交通系统优化（7 页）[[考点:paper-models]]</div>
   <div class="card"><p>《北京交通大学学报》第 35 卷第 5 期，2011 年 10 月，作者李春。目标：用 ISM 对城市轨道交通系统体系结构框架进行优化分析，搭建基本顶层框架模型。引言数据：「据国家统计局最近数据, 我国目前设市的城市达 650 余个, 其中百万人口以上的特大城市 120 多个」。表 1 给出 <strong>15 个功能要素 S1–S15</strong>：S1 列车运行安全防护系统(ATP)、S2 列车定位与自动跟踪系统、S3 列车操纵与速度控制系统(ATO)、S4 紧急事故处置及救援系统、S5 突发公共事件应急处置系统、S6 突发灾害应急处置系统、S7 旅客乘车服务系统、S8 运营设备与设施综合监控系统(ISCS)、S9 自动售检票系统、S10 客流信息实时预报与分流提示系统、S11 列车运行调度系统、S12 营运管理信息系统、S13 运营企业资源管理信息系统、S14 业务办公自动化系统、S15 运营经济成本核算系统。服务目标为「安全、优质、高效、经济」。</p></div>
   <div class="card"><div class="card-title">建模与分级结果</div>
     <p>结构建模：专家分析法构建邻接矩阵 A → 按布尔算法由 <code class="inline">A+I ≠ (A+I)² = (A+I)³</code> 求可达矩阵 → 计算 R、A → 区域划分 → 级间划分（依据 <code class="inline">R(nᵢ)=R(nᵢ)∩A(nᵢ)</code>）→ 强连通块划分。共同集 <code class="inline">T = {2, 6, 9, 12, 13}</code>，「整个城市轨道交通系统可划分为 5 个连通域」：{1,2,3,4,5,7,11}、{1,3,4,5,6,7,8,10,11}、{12,14}、{7,8,9,10,15}、{13,14,15}。</p>
@@ -116,13 +116,13 @@ UNITS = [
     <div class="layer"><div class="layer-tag l4">L5</div><div class="layer-body">{2, 6}</div></div>
     <p style="margin-bottom:0">「以上要素 3 和 4 的行和列完全相同，是强连通块，取一个代表即可。」表 3 把 15 个子系统归为 4 大类：行车安全保障系统、旅客服务保障系统、公共安全保障系统、运营资源保障及管理信息系统。</p></div>
   <div class="alert alert-blue"><strong>方法批评（第 6–7 页）：</strong>采用 ISM「最大的问题是<strong>推移律的假定</strong>」，实际要素间有时有反馈关系、有时仅是信号关联，「关系」的松紧耦合由专家小组主观讨论确定，有时会造成客观结果很大偏差；可用「模糊偏好」「模糊聚类」优化，但会增加客观上的复杂性。数学计算得出的结构模型仅提供参考，须「再次回到专家系统，进行实际环境的模拟和优化」。</div>
-  <div class="sec-title">③ 基于解释结构模型的煤矿安全主要影响因素分析（3 页）</div>
+  <div class="sec-title">③ 基于解释结构模型的煤矿安全主要影响因素分析（3 页）[[考点:paper-models]]</div>
   <div class="card"><p>《统计与决策》2010 年第 19 期（总第 319 期）178–180 页，作者关维娟、何刚、陈清华、唐明云（安徽理工大学）。摘要：「筛选并确定了煤矿安全的 <strong>48 个主要影响因素</strong>……<strong>员工自主管理、安全素质等 26 个因素</strong>对煤矿安全产生直接影响，是表层直接影响因素；<strong>从业年限、人力资源管理等 18 个因素</strong>为中间层间接影响因素；<strong>安全文化、国家行业法律法规等 4 个因素</strong>为深层根本影响因素。」正文「本文建立了解释结构模型的 <strong>49 个要素</strong>」，S49 为「煤矿安全水平」，影响因素为 S1–S48。</p>
     <p>要素按人的层面、自然条件层面、安全管理层面、装备水平层面、法制监管层面、经济利益层面、安全科技层面分类；举例：S1 安全素质、S3 自主管理、S17 安全文化、S18 瓦斯及煤尘、S27 通风系统、S38 国家法律法规、S44 国家宏观调控、S47 超产、S48 开采设计、S49 煤矿安全水平。</p></div>
   <div class="card"><div class="card-title">建模与结论</div>
     <p>建立 49 阶关联矩阵 R（「1」有直接影响，「0」无直接影响），<code class="inline">M=(R+I)⁽ⁿ⁺¹⁾=(R+I)ⁿ</code>，通过 Matlab 得 <code class="inline">M=(R+I)⁷</code>；用 <code class="inline">R(Sᵢ)∩A(Sᵢ)=R(Sᵢ)</code> 判高层级。结果：「煤矿安全系统是一个具有 <strong>10 级的多层级递阶结构</strong>」——第二级因素为表层直接影响因素；第三至七级为中层间接影响因素；第八至十级（国家行业法律法规、政府安全监察体系、煤矿自身安全监管体系、安全文化等）为深层根本因素。</p>
     <p style="margin-bottom:0"><strong>对策：</strong>「要根本性提高煤矿安全水平，需要从制定完善的国家法律法规、规范政府监察体系、提高煤矿自身监管水平和加强煤矿企业安全文化建设入手」。</p></div>
-  <div class="sec-title">④ 基于解释结构模型的电子商务项目风险分析（3 页）</div>
+  <div class="sec-title">④ 基于解释结构模型的电子商务项目风险分析（3 页）[[考点:paper-models]]</div>
   <div class="card"><p>《中国管理信息化》2010 年 12 月第 13 卷第 24 期，69–71 页，作者费小燕（佛山职业技术学院）。「将影响电子商务项目成功的风险分成 <strong>12 种</strong>」：S1 项目团队、S2 物理风险、S3 信息传达风险、S4 技术风险、S5 项目规模风险、S6 商业风险、S7 客户相关风险、S8 管理风险、S9 人员风险、S10 安全与信誉风险、S11 市场环境、S12 需求不明确。</p></div>
   <div class="card"><div class="card-title">建模与三层结果</div>
     <p>二元关系图符号：∨ 上位因素影响下位因素，∧ 下位因素影响上位因素，× 相互影响，O 无关系。关联矩阵 A 取值原则 4 条。布尔运算得 <code class="inline">(A+I)² ≠ (A+I)³ = (A+I)⁴</code>，故 <code class="inline">M = (A+I)³</code>。划去行列完全相同的 S1、S3、S4、S5、S8、S9、S10 得缩减矩阵 M′；M\* 行列顺序为 S2、S6、S12、S7、S11。</p>
@@ -133,15 +133,15 @@ UNITS = [
   
  '''),
  ('method', '🧭 各文共用的 ISM 方法要点', r'''
-  <div class="sec-title">定义与起源</div>
+  <div class="sec-title">定义与起源[[考点:common-methods]]</div>
   <div class="card"><p>解释结构模型法 Interpretative Structural Modeling（ISM）是<strong>结构模型化技术的一种</strong>，<strong>1973 年由美国 J·华费尔教授</strong>（城轨作「J. 华费尔特教授」，电商作「Warfield 教授」）为分析复杂的社会经济系统有关问题而开发；特点是将复杂系统分解为若干系统要素，利用实践经验、知识及计算机帮助，最终构成一个<strong>多级递阶的结构模型</strong>；属于<strong>概念模型</strong>，以定性分析为主，可把模糊不清的思想、看法转化为直观的具有良好结构关系的模型。</p></div>
-  <div class="sec-title">两套工作程序表述</div>
+  <div class="sec-title">两套工作程序表述[[考点:common-methods]]</div>
   <div class="compare-grid">
     <div class="compare-card"><div class="compare-head b">医院论文 · 6 步</div><ul class="compare-body"><li>1 组织实施 ISM 小组（成员一般 <strong>10 人左右</strong>为宜）</li><li>2 设定关键问题（须以文字形式作出规定）</li><li>3 选择构成系统的要素（制定要素明细表备用）</li><li>4 例举各导致因素的相关性，建立可达矩阵</li><li>5 对可达矩阵分解后建立结构模型</li><li>6 根据结构模型建立解释结构模型，并对层次陈列结果进行相关分析</li></ul></div>
     <div class="compare-card"><div class="compare-head g">城轨论文 · 6 步</div><ul class="compare-body"><li>¹ 实施 ISM 小组（<strong>技术专家、协调人、参与者</strong>三方面人员）</li><li>º 设定关键问题，选择导致因素，建立系统要素关系表</li><li>» 列举各导致因素的相关性</li><li>¼ 按关联强度建立<strong>邻接矩阵</strong></li><li>½ 通过矩阵运算求出<strong>可达矩阵</strong></li><li>¾ 对可达矩阵分解后建立结构模型</li></ul></div>
     <div class="compare-card"><div class="compare-head r">集合与判定</div><ul class="compare-body"><li>可达集 R(Sᵢ)：由 Sᵢ 到达的诸要素</li><li>先行集/前因集 A(Sᵢ)：可到达 Sᵢ 的诸要素</li><li>共同集 C 或 T = R∩A</li><li>满足 <strong>R(Sᵢ)∩A(Sᵢ)=R(Sᵢ)</strong> 者为最高级/高层级要素</li><li>去掉最高级要素后重复，即可分层</li></ul></div>
   </div>
-  <div class="sec-title">各文求可达矩阵的幂次对照</div>
+  <div class="sec-title">各文求可达矩阵的幂次对照[[考点:common-methods]]</div>
   <table><tr><th>文献</th><th>布尔运算式</th><th>可达矩阵</th></tr>
     <tr><td>翻转课堂论文</td><td>(A+I)ʳ = (A+I)ʳ⁻¹ 时收敛（MATLAB 编程，附录给出程序）</td><td>M = (A+I)ʳ⁻¹</td></tr>
     <tr><td>医院论文</td><td>不由邻接矩阵推算，「直接由系统因素的关系得出可达矩阵」</td><td>影响关系表（取影响大的一方）</td></tr>
@@ -150,7 +150,7 @@ UNITS = [
     <tr><td>电商论文</td><td>(A+I)² ≠ (A+I)³ = (A+I)⁴</td><td>M = (A+I)³</td></tr>
   </table>
   <div class="alert alert-blue"><strong>共同后续步骤：</strong>区域划分 → 级间划分 → 强连通块划分；缩减矩阵 M′ 与层次化处理矩阵 M\*（按每行「1」的个数由少到多排列，从左上到右下分解最大单位矩阵）；最后绘制递阶有向图并写成解释结构模型与对策。</div>
-  <div class="sec-title">与讲义口径的对照</div>
+  <div class="sec-title">与讲义口径的对照[[考点:common-methods]]</div>
   <table><tr><th>项目</th><th>第五讲讲义</th><th>应用文献</th></tr>
     <tr><td>提出者与年份</td><td>美国华费尔特教授，1973</td><td>J·华费尔 / J. 华费尔特 / Warfield，1973</td></tr>
     <tr><td>可达矩阵</td><td>M=(A+I)ʳ，Ar−1=Ar 时 Ar−1=M</td><td>各文收敛幂次不同，均按布尔代数</td></tr>
@@ -160,26 +160,26 @@ UNITS = [
   </table>
  '''),
  ('qa', '❓ 重点问答', r'''
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">翻转课堂汇报范例的完整结构是什么？为什么它适合作为课程论文模板？</div><div class="qa-a">结构：选题与问题（翻转课堂定义、3 个问题、28.6% 数据）→ 要素体系表（9 个因素、6 个维度）→ 邻接矩阵 A → 可达矩阵 M（MATLAB）→ 可达集/先行集/共同集与区域判定 → 表 4 级间分解（4 层）→ 多级递阶有向图 → 基于模型的 5 点分析 → 4 条结论与建议 → 附录程序。它同时演示了规范方法与实用方法，并给出「表层/中层/深层」的结论写法与由结构反推对策的论证链条，正好覆盖第 9 单元 ISM 分组作业的全部要求。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">翻转课堂案例的表 4 四级分解结果是什么？</div><div class="qa-a">第 1 层：7, 8；第 2 层：2, 4, 5, 6；第 3 层：3, 9；第 4 层：1。PPT 第 10 页递阶图文字自上而下为 8 7 / 6 5 4 2 / 3 9 / 1，与表 4 数字一致。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">电子商务项目风险的三层结果与管理对策是什么？</div><div class="qa-a">第一层 S2 物理风险、S6 商业风险——最直接、最易发生作用但可控性最强，细致分析严格控制即可把不确定性降到最低；第二层 S1、S3、S4、S5、S8、S9、S10、S12——受第三层影响又直接作用于第一层，可控性较强，管理者应着重分析和控制；第三层 S7 客户相关风险、S11 市场环境风险——最深层、决定项目能否成功实施，对实施者不可控，但可全过程密切关注并努力适应其变化。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">城市轨道交通文献如何批评 ISM 方法？</div><div class="qa-a">「采用 ISM 最大的问题是<strong>推移律的假定</strong>」：实际要素间有时有反馈关系、有时仅是信号关联；「关系」的松紧耦合由专家小组主观讨论确定，有时会造成客观结果很大偏差；可用「模糊偏好」和「模糊聚类」优化，但会增加客观上的复杂性。因此数学计算得出的结构模型仅提供参考依据，须「再次回到专家系统，进行实际环境的模拟和优化，才能得到最终的解释结构模型」。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">医院经营效益文献为什么不从邻接矩阵推算可达矩阵？</div><div class="qa-a">因为「医院经营效益的各个影响因素间存在关系的复杂性和非直接性，要直接得出系统各因素的邻接矩阵比较困难」，所以根据可达矩阵系统因素的关联情况，<strong>直接由系统因素的关系得出可达矩阵</strong>；原文认为这在面向社会经济系统的因素关系分析中更为可行。做法是填影响关系表：Si 对 Sj 有影响填 1，无影响填 0；对有相互影响的因素取影响大的一方。</div></div>
-  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">煤矿安全文献给出的分层计数与结论是什么？</div><div class="qa-a">摘要：48 个主要影响因素中，26 个（员工自主管理、安全素质等）为表层直接影响因素，18 个（从业年限、人力资源管理等）为中层间接影响因素，4 个（安全文化、国家行业法律法规等）为深层根本影响因素。正文：49 个要素（S49 为煤矿安全水平）、10 级多层级递阶结构，第二级为表层，第三至七级为中层，第八至十级为深层。对策：从完善国家法律法规、规范政府监察体系、提高煤矿自身监管水平、加强安全文化建设入手。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">翻转课堂汇报范例的完整结构是什么？为什么它适合作为课程论文模板？[[考点:flipped-classroom]]</div><div class="qa-a">结构：选题与问题（翻转课堂定义、3 个问题、28.6% 数据）→ 要素体系表（9 个因素、6 个维度）→ 邻接矩阵 A → 可达矩阵 M（MATLAB）→ 可达集/先行集/共同集与区域判定 → 表 4 级间分解（4 层）→ 多级递阶有向图 → 基于模型的 5 点分析 → 4 条结论与建议 → 附录程序。它同时演示了规范方法与实用方法，并给出「表层/中层/深层」的结论写法与由结构反推对策的论证链条，正好覆盖第 9 单元 ISM 分组作业的全部要求。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">翻转课堂案例的表 4 四级分解结果是什么？[[考点:flipped-classroom]]</div><div class="qa-a">第 1 层：7, 8；第 2 层：2, 4, 5, 6；第 3 层：3, 9；第 4 层：1。PPT 第 10 页递阶图文字自上而下为 8 7 / 6 5 4 2 / 3 9 / 1，与表 4 数字一致。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">电子商务项目风险的三层结果与管理对策是什么？[[考点:paper-models]]</div><div class="qa-a">第一层 S2 物理风险、S6 商业风险——最直接、最易发生作用但可控性最强，细致分析严格控制即可把不确定性降到最低；第二层 S1、S3、S4、S5、S8、S9、S10、S12——受第三层影响又直接作用于第一层，可控性较强，管理者应着重分析和控制；第三层 S7 客户相关风险、S11 市场环境风险——最深层、决定项目能否成功实施，对实施者不可控，但可全过程密切关注并努力适应其变化。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">城市轨道交通文献如何批评 ISM 方法？[[考点:common-methods]]</div><div class="qa-a">「采用 ISM 最大的问题是<strong>推移律的假定</strong>」：实际要素间有时有反馈关系、有时仅是信号关联；「关系」的松紧耦合由专家小组主观讨论确定，有时会造成客观结果很大偏差；可用「模糊偏好」和「模糊聚类」优化，但会增加客观上的复杂性。因此数学计算得出的结构模型仅提供参考依据，须「再次回到专家系统，进行实际环境的模拟和优化，才能得到最终的解释结构模型」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">医院经营效益文献为什么不从邻接矩阵推算可达矩阵？[[考点:common-methods]]</div><div class="qa-a">因为「医院经营效益的各个影响因素间存在关系的复杂性和非直接性，要直接得出系统各因素的邻接矩阵比较困难」，所以根据可达矩阵系统因素的关联情况，<strong>直接由系统因素的关系得出可达矩阵</strong>；原文认为这在面向社会经济系统的因素关系分析中更为可行。做法是填影响关系表：Si 对 Sj 有影响填 1，无影响填 0；对有相互影响的因素取影响大的一方。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">煤矿安全文献给出的分层计数与结论是什么？[[考点:paper-models]]</div><div class="qa-a">摘要：48 个主要影响因素中，26 个（员工自主管理、安全素质等）为表层直接影响因素，18 个（从业年限、人力资源管理等）为中层间接影响因素，4 个（安全文化、国家行业法律法规等）为深层根本影响因素。正文：49 个要素（S49 为煤矿安全水平）、10 级多层级递阶结构，第二级为表层，第三至七级为中层，第八至十级为深层。对策：从完善国家法律法规、规范政府监察体系、提高煤矿自身监管水平、加强安全文化建设入手。</div></div>
  '''),
  ('practice', '✏️ 自测题', r'''
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>写出翻转课堂案例表 4 的四层分解结果，以及 PPT 第 4 页的调查数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>第 1 层 7,8；第 2 层 2,4,5,6；第 3 层 3,9；第 4 层 1。调查数据：仅有 <strong>28.6%</strong> 的学生认为翻转课堂上气氛活跃。</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出医院经营效益文献 L1–L6 的分级结果。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L1={S0}；L2={S1}；L3={S2,S3,S4}；L4={S7,S8}；L5={S6,S9,S10}；L6={S5,S11}。</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出城市轨道交通文献的 5 级划分与共同集 T。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>T={2,6,9,12,13}；L1={1,7,8,14}；L2={5,10,12,15}；L3={3,4,9,13}；L4={11}；L5={2,6}。要素 3 和 4 的行列完全相同，是强连通块，取一个代表即可。</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出电子商务项目风险文献的三层结果与可达矩阵表达式。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>(A+I)²≠(A+I)³=(A+I)⁴，故 M=(A+I)³。第一层 S2、S6；第二层 S1、S3、S4、S5、S8、S9、S10、S12；第三层 S7、S11。</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>填空：煤矿安全文献共 ______ 个要素、______ 个主要影响因素，表层/中层/深层分别为 ______ / ______ / ______ 个，可达矩阵 M=______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>49；48；26；18；4；M=(R+I)⁷。</div></div>
-  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>把五篇文献的可达矩阵求法各写一句。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>翻转课堂：(A+I)ʳ=(A+I)ʳ⁻¹ 收敛（MATLAB）；医院：直接由因素关系得出可达矩阵；城轨：A+I≠(A+I)²=(A+I)³；煤矿：M=(R+I)⁷；电商：(A+I)²≠(A+I)³=(A+I)⁴，M=(A+I)³。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>写出翻转课堂案例表 4 的四层分解结果，以及 PPT 第 4 页的调查数据。[[考点:flipped-classroom]]</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>第 1 层 7,8；第 2 层 2,4,5,6；第 3 层 3,9；第 4 层 1。调查数据：仅有 <strong>28.6%</strong> 的学生认为翻转课堂上气氛活跃。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出医院经营效益文献 L1–L6 的分级结果。[[考点:paper-models]]</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>L1={S0}；L2={S1}；L3={S2,S3,S4}；L4={S7,S8}；L5={S6,S9,S10}；L6={S5,S11}。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出城市轨道交通文献的 5 级划分与共同集 T。[[考点:paper-models]]</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>T={2,6,9,12,13}；L1={1,7,8,14}；L2={5,10,12,15}；L3={3,4,9,13}；L4={11}；L5={2,6}。要素 3 和 4 的行列完全相同，是强连通块，取一个代表即可。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出电子商务项目风险文献的三层结果与可达矩阵表达式。[[考点:paper-models]]</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>(A+I)²≠(A+I)³=(A+I)⁴，故 M=(A+I)³。第一层 S2、S6；第二层 S1、S3、S4、S5、S8、S9、S10、S12；第三层 S7、S11。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>填空：煤矿安全文献共 ______ 个要素、______ 个主要影响因素，表层/中层/深层分别为 ______ / ______ / ______ 个，可达矩阵 M=______。[[考点:paper-models]]</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>49；48；26；18；4；M=(R+I)⁷。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>把五篇文献的可达矩阵求法各写一句。[[考点:common-methods]]</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>翻转课堂：(A+I)ʳ=(A+I)ʳ⁻¹ 收敛（MATLAB）；医院：直接由因素关系得出可达矩阵；城轨：A+I≠(A+I)²=(A+I)³；煤矿：M=(R+I)⁷；电商：(A+I)²≠(A+I)³=(A+I)⁴，M=(A+I)³。</div></div>
  '''),
  ('keypoints', '⭐ 重难点', r'''
   <div class="sec-title">核心记忆点</div>
-  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>翻转课堂范例</strong>：9 要素、两套编号、表 3、表 4 四层、5 点分析、4 条建议、28.6%。最可能作为「给出一个 ISM 应用，请说明其建模流程与结论」的题型。</div></div>
-  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>四组分级数字</strong>：翻转课堂 7,8 / 2,4,5,6 / 3,9 / 1；医院 L1–L6；城轨 L1–L5；电商三层。数字不要串。</div></div>
-  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>方法变体</strong>：可达矩阵的四种幂次写法与「医院直接写可达矩阵」的特殊做法；城轨对「推移律假定」的批评。</div></div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>翻转课堂范例</strong>[[考点:flipped-classroom]]：9 要素、两套编号、表 3、表 4 四层、5 点分析、4 条建议、28.6%。最可能作为「给出一个 ISM 应用，请说明其建模流程与结论」的题型。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>四组分级数字</strong>[[考点:paper-models]]：翻转课堂 7,8 / 2,4,5,6 / 3,9 / 1；医院 L1–L6；城轨 L1–L5；电商三层。数字不要串。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>方法变体</strong>[[考点:common-methods]]：可达矩阵的四种幂次写法与「医院直接写可达矩阵」的特殊做法；城轨对「推移律假定」的批评。</div></div>
   
  '''),
  ]
@@ -211,17 +211,19 @@ UNITS = [
         <li>10 ISM 应用文献与课程论文范例</li>
       </ul></div>
       <div class="branch"><div class="branch-head green">六个速查表</div><ul class="branch-body">
-        <li>名词与缩写 · 公式与规则</li><li>模型流程主线 · 年份与人物</li>
-        <li>关键数字 · 自测题</li>
+        <li>名词与缩写 · 公式与规则[[考点:quick-reference]]</li><li>模型流程主线 · 年份与人物[[考点:quick-reference]]</li>
+        <li>关键数字[[考点:quick-reference]] · 自测题[[考点:self-test]]</li>
       </ul></div>
     </div>
   </div>
-  <div class="sec-title">一条贯穿全书的逻辑链</div>
+  <div class="sec-title">一条贯穿全书的逻辑链[[考点:core-topics]]</div>
   <div class="flow"><span>系统是什么（第 2 讲）</span><i>→</i><span>系统工程是什么（第 3 讲）</span><i>→</i><span>怎么按程序做（第 4 讲）</span><i>→</i><span>怎么把结构建出来（第 5 讲 ISM）</span><i>→</i><span>怎么把动态行为仿出来（第 6 讲 SD）</span><i>→</i><span>在真实复杂系统中验证（第 7–10 单元）</span></div>
   <div class="alert alert-blue">两条常考对照：<strong>ISM = 静态的层次结构（无反馈回路）</strong> vs <strong>SD = 动态的多重信息反馈（有时滞、反直观）</strong>；<strong>霍尔 = 优化分析 / 定量 / 硬系统</strong> vs <strong>切克兰德 = 比较学习 / 定性定量结合 / 软系统</strong>。</div>
+  <div class="sec-title">考试题型与分值分布[[考点:exam-format]]</div>
+  <p>论述 30 分、综合 30 分、问答 20 分、填空 10 分、判断 10 分，共 100 分。</p>
  '''),
  ('terms', '📖 名词与缩写', r'''
-  <div class="sec-title">方法与模型缩写</div>
+  <div class="sec-title">方法与模型缩写[[考点:quick-reference]]</div>
   <table><tr><th>缩写 / 术语</th><th>含义</th><th>出处</th></tr>
     <tr><td>SE</td><td>系统工程：开发、运行、革新大规模复杂系统所需思想、程序、方法的总和</td><td>第 3、4 讲</td></tr>
     <tr><td>SA</td><td>系统分析：为决策者选择满意的系统方案提供决策依据的分析研究过程；SE 的核心内容</td><td>第 4 讲</td></tr>
@@ -236,7 +238,7 @@ UNITS = [
     <tr><td>80/20</td><td>麦肯锡第 3 步「淘汰非关键问题」与工作计划里程碑的思考方式</td><td>第 4 讲</td></tr>
     <tr><td>ATP / ATO / ISCS / PIS / FAS</td><td>列车运行安全防护 / 列车操纵与速度控制 / 综合监控 / 旅客信息 / 火灾自动报警系统</td><td>第 10 单元（城轨文献）</td></tr>
   </table>
-  <div class="sec-title">矩阵与集合符号</div>
+  <div class="sec-title">矩阵与集合符号[[考点:quick-reference]]</div>
   <table><tr><th>符号</th><th>含义</th></tr>
     <tr><td>S / Rb</td><td>要素集合 / 二元关系集合；S = &lt;A, R&gt; 为系统形式化描述（第 2 讲）</td></tr>
     <tr><td>A（邻接矩阵）</td><td>表示直接联系；行影响列；1 的个数 = 有向边数</td></tr>
@@ -253,7 +255,7 @@ UNITS = [
     <tr><td>ψ / ∅ / Φ</td><td>空集（不同文献记法不同）</td></tr>
     <tr><td>Rᵗ</td><td>传递 t 次的间接联系</td></tr>
   </table>
-  <div class="sec-title">易混术语速辨</div>
+  <div class="sec-title">易混术语速辨[[考点:quick-reference]]</div>
   <div class="concept-grid">
     <div class="concept-item"><div class="term">结构 vs 功能</div><div class="def">内在组织方式（内部秩序） vs 同环境联系的外在活动形式（外部秩序）。</div></div>
     <div class="concept-item"><div class="term">回路 vs 环</div><div class="def">经其它节点各一次回到该节点 vs 有向边直接连回本节点。</div></div>
@@ -306,7 +308,7 @@ N   L1 = 数值   或「L1 = L10，L10 = 数值」</div></div>
   <div class="formula-box"><div class="formula-name">一阶正反馈（人口）/ 一阶负反馈（库存）</div>
     <div class="formula-body">人口：L P·K=P·J+DT*PR·JK；N P=100；R PR·KL=C1*P·K；C C1=0.02
 库存：L I·K=I·J+DT*R1·JK；N I=1000；R R1·KL=D·K/Z；A D·K=Y−I·K；C Z=5；C Y=6000</div></div>
-  <div class="sec-title">五、流程类「公式」</div>
+  <div class="sec-title">五、流程类「公式」[[考点:quick-reference]]</div>
   <table><tr><th>流程</th><th>步骤链</th></tr>
     <tr><td>泡茶工程经验总结 7 步</td><td>确定问题 → 目标分析 → 需求分析 → 方案策划 → 系统分析 → 决策建议 → 方案实施</td></tr>
     <tr><td>SA 基本过程</td><td>认识问题 → 探寻目标 → 综合方案 → 模型化 → 仿真分析 → 系统评价 → 优化或决策</td></tr>
@@ -319,7 +321,7 @@ N   L1 = 数值   或「L1 = L10，L10 = 数值」</div></div>
   </table>
  '''),
  ('timeline', '🗓 年份与人物', r'''
-  <div class="sec-title">系统工程发展年表</div>
+  <div class="sec-title">系统工程发展年表[[考点:quick-reference]]</div>
   <div class="timeline">
     <div class="tl-item"><div class="tl-date">1940</div><div class="tl-body">美国贝尔电话实验室首次提出「系统工程」名称（第三讲第 4 页）。</div></div>
     <div class="tl-item"><div class="tl-date">1940 – 1945</div><div class="tl-body">二战期间产生运筹学；美国提出「曼哈顿」计划。</div></div>
@@ -331,7 +333,7 @@ N   L1 = 数值   或「L1 = L10，L10 = 数值」</div></div>
   </div>
   <div class="sec-title">系统动力学脉络（第 6 讲第 7 页）</div>
   <div class="flow"><span>1959 Industrial Dynamics</span><i>→</i><span>1968 Principles of Systems</span><i>→</i><span>1969 Urban Dynamics</span><i>→</i><span>1971 World Dynamics</span><i>→</i><span>1972 SD</span></div>
-  <div class="sec-title">人物速查</div>
+  <div class="sec-title">人物速查[[考点:quick-reference]]</div>
   <table><tr><th>人物</th><th>关联知识点</th></tr>
     <tr><td>钱学森</td><td>系统的定义；「系统工程是组织管理的技术」；1978 年发文</td></tr>
     <tr><td>贝塔朗菲</td><td>系统是「相互作用的多元素的复合体」；1948 系统论、整体观念</td></tr>
@@ -346,7 +348,7 @@ N   L1 = 数值   或「L1 = L10，L10 = 数值」</div></div>
   </table>
  '''),
  ('numbers', '🔢 关键数字', r'''
-  <div class="sec-title">课程与案例数字</div>
+  <div class="sec-title">课程与案例数字[[考点:quick-reference]]</div>
   <table><tr><th>主题</th><th>数字</th></tr>
     <tr><td>课程组织</td><td>32 学时 / 2 学分；全班分 6 组；闭卷考试；系统分析小组 3 人（第 4 讲第 31 页）</td></tr>
     <tr><td>泡茶问题</td><td>洗壶 1、灌水 0.5、放壶 0.3、等水开 15、洗杯 1、找茶叶 1、泡茶 2.2（分）；甲 21、乙 21、丙 19</td></tr>
@@ -359,7 +361,7 @@ N   L1 = 数值   或「L1 = L10，L10 = 数值」</div></div>
     <tr><td>都江堰</td><td>公元前 256 年、距今 2281 年、三大主体工程、120 多个附属渠堰、8 市 41 县、超 3000 万人口</td></tr>
     <tr><td>港珠澳大桥</td><td>多花几十亿元、造价上千亿、120 年寿命、上万个传感器</td></tr>
   </table>
-  <div class="sec-title">ISM 应用文献数字</div>
+  <div class="sec-title">ISM 应用文献数字[[考点:quick-reference]]</div>
   <table><tr><th>文献</th><th>数字</th></tr>
     <tr><td>翻转课堂</td><td>9 个因素、6 个维度、四层递阶、28.6% 气氛活跃、表 4：7,8 / 2,4,5,6 / 3,9 / 1</td></tr>
     <tr><td>医院</td><td>11 个导致因素（S1–S11）+ 关键问题 S0；6 级 L1–L6；ISM 小组一般 10 人左右</td></tr>
@@ -367,7 +369,7 @@ N   L1 = 数值   或「L1 = L10，L10 = 数值」</div></div>
     <tr><td>煤矿</td><td>49 个要素（48 个影响因素）、26 / 18 / 4 分层、10 级递阶、M=(R+I)⁷</td></tr>
     <tr><td>电商</td><td>12 种风险、M=(A+I)³、3 层；划去 7 个强连接节点</td></tr>
   </table>
-  <div class="sec-title">均匀分布的高频填空点</div>
+  <div class="sec-title">均匀分布的高频填空点[[考点:core-topics]]</div>
   <div class="card"><ul class="styled">
     <li>系统六大属性：集合性、目的性、相关性、整体性、层次性、环境适应性。</li>
     <li>社会经济系统五特点：因果规律、多重反馈、反直观性、时滞、不适合直接试验。</li>
@@ -377,6 +379,7 @@ N   L1 = 数值   或「L1 = L10，L10 = 数值」</div></div>
   </ul></div>
  '''),
  ('practice', '✏️ 综合自测', r'''
+  <div class="sec-title">综合自测题[[考点:self-test]]</div>
   <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>默写 ISM 规范方法的矩阵变换主线，并写出每一步对应的操作。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M → M(P)（区域划分）→ M(L)（级位划分）→ M′(L)（强连接要素缩减）→ M″(L)（剔除超级二元关系）→ A′（减单位矩阵去掉自身关系）→ D(A′)（绘图）。</div></div>
   <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>对比霍尔三维结构与切克兰德方法论的三点不同，并写出共同前提。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>共同：均为系统工程方法论，都是问题导向，具有相应逻辑过程即注重程序及阶段。不同：领域（工程系统 / 社会经济与经营管理软系统）、核心（优化分析 / 比较学习）、基本方法（更多关注定量 / 定性或定性与定量有机结合）。</div></div>
   <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出 SA 的必须环节、六要素与五个特点。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>必须环节：认识问题、综合方案、系统评价（环境分析贯穿全过程）。六要素：问题、目的及目标、方案、模型、评价、决策者。五特点：问题导向；以整体为目标；多方案模型分析和选「优」；定量定性结合；多次反复进行。</div></div>
@@ -388,7 +391,7 @@ N   L1 = 数值   或「L1 = L10，L10 = 数值」</div></div>
   <div class="steps">
     <div class="step">能画出「系统 → 系统工程 → 方法论 → 结构模型 → 仿真 → 应用」的全书地图。</div>
     <div class="step">能默写 4 条流程链：SA 基本过程、七步成诗、ISM 实用 6 步、ISM 规范 4 阶段 / 矩阵主线。</div>
-    <div class="step">能写出 5 组公式：泡茶时间、线性规划、S=&lt;A,R&gt;、M=(A+I)ʳ 与三个集合、DYNAMO 五类方程。</div>
+    <div class="step">能写出 5 组公式：泡茶时间、线性规划、S=&lt;A,R&gt;、M=(A+I)ʳ 与三个集合、DYNAMO 五类方程。[[考点:quick-reference]]</div>
     <div class="step">能说清 3 组对比：霍尔/切克兰德、ISM/SD、结构/功能（或最优/满意）。</div>
     <div class="step">能复述 4 个案例结论：泡茶选丙、产品结构优化化为线性规划、火电厂选优质煤、锻造厂选增加空气锤。</div>
   </div>
