@@ -1,0 +1,196 @@
+\documentclass[12pt, a4paper]{article}
+
+% ---- 中文支持 ----
+\usepackage[UTF8]{ctex}
+
+% ---- 数学 ----
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+
+% ---- 页面布局 ----
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+
+% ---- 表格 ----
+\usepackage{booktabs, array, multirow, makecell}
+\usepackage{tabularx}
+
+% ---- 页眉页脚 ----
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程·期末模拟试题（一）}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+
+% ---- 计数器与样式 ----
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ---- 填空线 ----
+\newcommand{\blank}[1]{\underline{\hspace{#1}}}
+
+% ---- 答案盒子 ----
+\newtcolorbox{answerbox}[1][]{
+  breakable,
+  colback=gray!6,
+  colframe=gray!50,
+  fonttitle=\bfseries\small,
+  title=参考答案,
+  #1
+}
+
+% ---- 题号格式 ----
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{%
+  \stepcounter{bigq}%
+  \vspace{6pt}%
+  \noindent{\large\bfseries 第\chinese{bigq}大题\quad #1}%
+  \vspace{4pt}\par
+}
+
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{%
+  \stepcounter{subq}%
+  \noindent\textbf{（\arabic{subq}）}\quad
+}
+
+% 分隔线
+\newcommand{\examrule}{\noindent\rule{\linewidth}{0.6pt}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[8pt]
+  {\large\bfseries 期末模拟试题（一）}\\[8pt]
+  {\small 学号：\blank{2.1cm}\quad 姓名：\blank{2.1cm}}\\[14pt]
+  \begin{tabular}{lll}
+    考试时间：120 分钟 & \quad & 满分：100 分 \\[4pt]
+    \multicolumn{3}{l}{注意事项：请将答案写在答题纸指定区域，写在本卷上无效。}
+  \end{tabular}
+  \vspace{6pt}
+
+  \examrule
+
+  \vspace{6pt}
+  \begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分} \\
+    \hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100 \\
+    \hline
+    \textbf{得分} & & & & & & \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\vspace{10pt}
+\examrule
+\vspace{6pt}
+\BigQ{填空题（每空 1 分，共 10 分）}
+
+\SubQ 系统的六大属性中，把所有元素整合为整体过程中的涌现等级称为 \blank{1.9cm}；系统同环境相互联系与作用的外在活动形式称为系统的 \blank{1.9cm}。
+
+\vspace{6pt}
+\SubQ 霍尔三维结构由时间维、\blank{1.9cm} 和知识维组成；其逻辑维七个步骤中，位于「系统分析」之后、「决策」之前的步骤是 \blank{1.9cm}。
+
+\vspace{6pt}
+\SubQ 系统分析（SA）的六项要素中，最后一项是 \blank{1.9cm}；SA 的三个必须环节是认识问题、\blank{1.9cm} 和系统评价。
+
+\vspace{6pt}
+\SubQ 系统动力学结构模型化原理的「421」中，四个基本要素是状态、\blank{1.9cm}、决策、行动；一个基本思想是 \blank{1.9cm}。
+
+\vspace{6pt}
+\SubQ 解释结构模型（ISM）中，可达矩阵的计算式为 $M=$ \blank{2.3cm}；级位划分时，满足 \blank{2.3cm} 的要素即为当前最高级要素。
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{判断题（每小题 1 分，共 10 分；正确打「√」，错误打「×」）}
+
+\SubQ 世界观主要解决世界「是什么」的问题，方法论主要解决「怎么办」的问题。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 都江堰水利工程体现了系统的方法和思想，其中分水鱼嘴的作用是引水灌溉、飞沙堰的作用是泄洪排沙、宝瓶口的作用是使江水分流。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 都江堰通过修筑高坝拦断岷江，实现了分流、排沙、控流三大功能。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 系统的结构是指系统同环境相互联系与作用的外在活动形式，或称外部的秩序。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 霍尔方法论的核心是「比较学习」，切克兰德方法论的核心是「优化分析」。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 系统分析、系统评价、系统仿真都属于技术层次的方法，而不是方法论层次的方法。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 水准（L）变量是积累变量，可以定义在任何时点；速率（R）变量只在一个时段内才有意义。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 解释结构模型把要素关系层次化，其缺点之一是级与级之间不存在反馈回路。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 华罗庚泡茶问题中，甲、乙两方案各需 21 分钟，丙方案只需 19 分钟，故选丙。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 系统评价的本质是对对象的价值进行评判，而古林法是系统评价唯一可用的方法。（\blank{1.0cm}）
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{简答题（每小题 10 分，共 20 分）}
+
+\SubQ（10 分）画出系统分析（SA）的基本过程程序图，说明其运行过程包含哪些主要环节、分为哪几段，并指出哪些环节必不可少、哪些工作贯穿全过程。
+
+\vspace{10pt}
+\SubQ（10 分）比较霍尔三维结构与切克兰德软系统方法论的相同点与三点不同，并说明切克兰德方法论是在什么背景下提出的。
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{综合题（每小题 15 分，共 30 分）}
+
+\SubQ（15 分）已知某系统由 7 个要素 $S_1,S_2,\ldots,S_7$ 组成，其邻接矩阵（行影响列）如下。试用解释结构模型（ISM）的规范方法建立该系统的多级递阶结构模型：求可达矩阵，作区域划分与级位划分，写出骨架矩阵的提取步骤，并给出最终分级结果与多级递阶有向图（可用文字描述有向弧）。
+\[
+A=\begin{bmatrix}
+0&0&0&0&0&0&0\\
+1&0&0&0&0&0&0\\
+0&0&0&1&0&0&0\\
+0&0&0&0&1&1&0\\
+0&0&0&0&0&0&0\\
+0&0&0&1&0&0&0\\
+0&1&0&0&0&0&0
+\end{bmatrix}
+\]
+
+\vspace{16pt}
+\SubQ（15 分）某仓库采用简单的库存控制策略：期望库存 $Y=6000$ 件，初始库存 $I=1000$ 件，订货调整时间 $Z=5$ 周，仿真步长 $DT=1$ 周。库存差额 $D=Y-I$，订货（入库）速率 $R_1=D/Z$，库存量按 $R_1$ 逐期累积。
+要求：\textcircled{1}画出因果回路图并标注极性、判断回路性质；\textcircled{2}指出其中的 L、R、A、C、N 变量；\textcircled{3}写出完整的 DYNAMO 方程组；\textcircled{4}演算 $t=0,1,2,3$ 各时刻的 $I$、$D$、$R_1$；\textcircled{5}画出（或描述）库存量输出特性曲线并说明其形成原因。
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{论述题（30 分）}
+
+\noindent 从「系统是什么」出发，论述系统思维与传统思维的区别以及系统结构与功能的关系，并说明在人工智能广泛应用的今天，为什么「人仍然是系统中最重要的要素」。要求：准确运用课程概念，至少结合两个课程案例（如田忌赛马、丁渭修宫、都江堰、曼哈顿计划、贝尔电话实验室等），层次清楚、逻辑自洽。
+
+\vspace{18pt}
+\vspace{16pt}
+\examrule
+\vspace{4pt}
+\begin{center}
+  {\large\bfseries ——试题到此结束，请认真检查——}
+\end{center}
+\vspace{4pt}
+\examrule
+
+\end{document}

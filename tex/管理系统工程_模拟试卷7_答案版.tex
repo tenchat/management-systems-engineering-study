@@ -1,0 +1,310 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 编译两遍以更新总页数。
+\def\PaperLabel{7}
+\newif\ifsolutions
+\solutionstrue
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.8cm,headheight=16pt]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem,xcolor,fancyhdr,lastpage}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={管理系统工程 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程 · 模拟试卷\PaperLabel}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{leftmargin=2.0em,labelsep=.5em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\blank}[1][2.3cm]{\underline{\hspace{#1}}}
+\newcommand{\examrule}{\par\noindent\rule{\linewidth}{0.6pt}\par}
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{\par\stepcounter{bigq}\vspace{7pt}{\large\bfseries \chinese{bigq}、#1}\par\vspace{2pt}}
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{\par\stepcounter{subq}\noindent\textbf{（\arabic{subq}）}\ignorespaces}
+\newcommand{\Part}[1]{\par\vspace{4pt}{\bfseries #1}\par}
+\newcommand{\pts}[1]{\nobreak\hfill\mbox{\small（#1 分）}}
+\newcommand{\flag}{\nobreak\hfill\mbox{（\hspace{1.4em}）}}
+\newcommand{\answerheading}[1]{{\large\bfseries #1}\par\vspace{2pt}}
+\newtcolorbox{answerbox}[1]{
+  breakable,colback=black!3,colframe=black!52,colbacktitle=black!10,coltitle=black,
+  fonttitle=\bfseries,title={#1},boxrule=.45pt,arc=0pt,left=7pt,right=7pt,
+  top=4pt,bottom=4pt,before skip=7pt,after skip=6pt
+}
+\newcommand{\judges}[1]{\begin{enumerate}[label=\arabic*.]#1\end{enumerate}}
+\newcommand{\judgek}[1]{\begin{enumerate}[label=\arabic*.,itemsep=0pt,topsep=0pt]#1\end{enumerate}}
+\newcommand{\parts}[1]{\begin{enumerate}[label=(\arabic*)]#1\end{enumerate}}
+\newcommand{\scored}[2]{\par\textbf{#1}\quad #2}
+\newcommand{\examend}{\vspace{10pt}\examrule\begin{center}\bfseries 试题到此结束，请检查作答。\end{center}}
+\newcommand{\referencehead}{%
+  \clearpage
+  \begin{center}{\LARGE\bfseries 参考答案与评分标准}\end{center}
+  \examrule
+}
+\tikzset{examarr/.style={-{Latex[length=2mm]},semithick},
+  concept/.style={draw,minimum height=7mm,minimum width=10mm,inner sep=2pt,align=center,font=\small},
+  rate/.style={draw,diamond,aspect=1.35,inner sep=1pt,align=center,font=\small},
+  info/.style={examarr,densely dashed},
+  diagramlabel/.style={font=\small,inner sep=2pt}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[7pt]
+  {\large\bfseries 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}\\[10pt]
+  建议用时 120 分钟 \qquad 满分 100 分\\[4pt]
+  请在答题纸上作答。综合题须写出演算过程，图中注明箭头方向。
+  \vspace{5pt}
+  \examrule
+  \vspace{4pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{1.42cm}|}}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分}\\\hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100\\\hline
+    \textbf{得分} & & & & & & \\\hline
+  \end{tabular}
+\end{center}
+\BigQ{填空题（每空 1 分，共 10 分）}
+\SubQ 按“421”原理，状态由行动改变，供决策使用的是\blank[2cm]。反映系统积累的基本变量是\blank[2.35cm]，描述单位时间变化的基本变量是\blank[2.35cm]。
+
+\SubQ 按讲义的定义，系统工程是用来\blank[1.65cm]、\blank[1.65cm]、\blank[1.65cm]一个大规模复杂系统所需思想、程序、方法的总和。
+
+\SubQ 系统思想经历了从\blank[1.6cm]到哲学再到\blank[1.6cm]的演进。系统由多要素组成体现\blank[1.8cm]，要素间存在相互作用体现\blank[1.8cm]。
+
+\examrule
+\BigQ{判断题（每小题 1 分，共 10 分）}
+正确的画“√”，错误的画“×”。
+\judges{
+\item 宝瓶口起到控制进入灌区水量的作用。\flag
+\item 采用相同的工序和人员时，改变工序配合方式不会影响总工期。\flag
+\item 开放系统只向外部输出，系统的运行条件完全由内部决定。\flag
+\item 贝尔实验室的基础研究、应用开发和系统工程三类工作相互衔接。\flag
+\item 阿波罗计划可以用单个飞船子系统的性能来代表整项任务的成败。\flag
+\item 切克兰德方法论可通过比较概念模型和现实情境寻找改善机会。\flag
+\item 模型只要足够复杂，便无需再与实际观测核对。\flag
+\item 在 ISM 中，把一组互达要素缩减为一个代表，可以简化骨架结构。\flag
+\item 在存量流图中，库存量在给定时点可以读出，订货率须说明对应的时段。\flag
+\item 系统评价指标只要多，就可以省略指标与系统目标的对应关系。\flag
+}
+\clearpage
+\BigQ{简答题（每小题 10 分，共 20 分）}
+\SubQ 图书馆下午常出现还书排队。按系统分析程序图写出从认识问题到形成决策依据的主流程及评价反馈，并分别说明在初步分析、规范分析、综合分析阶段各会做一件什么事。
+
+\SubQ 某团队用门禁计数数据模拟场馆人流，模型能复现工作日客流，却低估周末峰值。写出建模一般过程中的至少五个有先后关系的环节，并结合现象说明如何诊断和修正。
+
+\examrule
+\BigQ{综合题（每小题 15 分，共 30 分）}
+\Part{（1）解释结构模型（ISM）}
+某研发协同系统有六个影响因素。专家给出的直接影响关系如下。
+行列按要素编号排列，\(a_{ij}=1\) 表示 \(S_i\) 直接影响 \(S_j\)。
+\[
+(S_6,S_3),\ (S_3,S_4),\ (S_4,S_5),\ (S_5,S_3),\ (S_4,S_2),\ (S_5,S_1),\ (S_6,S_1).
+\]
+\parts{
+\item {\small\bfseries（4 分）}写出邻接矩阵 \(A\)，说明布尔运算规则，求可达矩阵 \(M\)。
+\item {\small\bfseries（5 分）}用可达集、先行集及其交集，判定区域并从上到下划分层级。
+\item {\small\bfseries（6 分）}写出骨架矩阵（注明行列顺序），画多级递阶有向图。说明缩减时为什么要合并互达要素，并在有向图中恢复这些要素间的原有方向。
+}
+\clearpage
+\answerheading{四、综合题（续）}
+\Part{（2）系统动力学（SD）}
+某库期初库存 80 件。第 0、1 天的期望库存为 144 件，从第 2 天开始时起提高至 208 件。入库率取期初库存缺口除以 2 天，订货即时到货，无领用。计算第 2 天开始的入库率时，使用提高后的期望库存。以 1 天为步长，用每步开始时的状态计算本步各速率。
+\parts{
+\item {\small\bfseries（5 分）}画库存流图，标明水准、速率、辅助量及实物流向和信息联系，指出库存差额回路的极性。
+\item {\small\bfseries（5 分）}建立离散仿真方程，写明初值和常量。等价的 DYNAMO 写法亦可。
+\item {\small\bfseries（5 分）}列出第 0 至第 4 天的库存和前四个时段的入库率，画库存曲线并解释第 2 天的速率变化。
+}
+\examrule
+\BigQ{论述题（共 30 分）}
+\Part{从贝尔实验室看研发与一线协同}
+某制造企业有研究、应用开发和生产三个团队。新工艺在实验室有效，但量产试点经常因操作和接口问题中断。请结合贝尔实验室案例与以人为本的系统工程观点，设计改进方案。
+\parts{
+\item {\small\bfseries（6 分）}解释系统工程部门为何能连接基础研究和工程应用。
+\item {\small\bfseries（8 分）}找出该项目的系统边界、主要接口和当前目标冲突。
+\item {\small\bfseries（8 分）}提出两种改进办法，说明如何按系统分析流程进行验证和选择。
+\item {\small\bfseries（8 分）}说明怎样使一线操作人员参与决策，并形成持续改进机制。
+}
+\examrule
+\begingroup\small
+\setlength{\parskip}{2pt}
+\setlist[enumerate]{leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\noindent{\normalsize\bfseries 附加练习（10 分，单独计分）\quad 效用曲线读图}\par
+图中三条曲线表示三个评价主体在 \(0\) 到 \(M\) 之间对损益的效用。\par
+\noindent\begin{minipage}[c]{.64\linewidth}
+\parts{
+\item {\small\bfseries（3 分）}损益值为 \(M/2\) 时，按效用从大到小排列三条曲线。
+\item {\small\bfseries（4 分）}损益从 \(0\) 增至 \(M/2\)、再增至 \(M\)，两段增量相同。对曲线 I 和 II，分别指出哪一段的效用增量更大。
+\item {\small\bfseries（3 分）}结合图说明，为什么不同主体可能对同一方案作出不同的评价。
+}
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}\centering
+\begin{tikzpicture}[x=3.45cm,y=1.92cm]
+  \draw[examarr] (0,0)--(1.15,0) node[above left,diagramlabel] {损益值};
+  \draw[examarr] (0,0)--(0,1.23) node[above,diagramlabel] {效用值};
+  \draw[black!40,densely dashed] (0,1)--(1,1)--(1,0);
+  \draw[black!45,densely dashed] (.5,0)--(.5,.78);
+  \draw[semithick,domain=0:1,samples=33] plot (\x,{2*\x-\x*\x});
+  \draw[semithick,domain=0:1,samples=33] plot (\x,{\x*\x});
+  \draw[semithick] (0,0)--(1,1);
+  \node[diagramlabel,below left] at (0,0) {0};
+  \node[diagramlabel,left] at (0,1) {1};
+  \node[diagramlabel,below] at (.5,0) {\(M/2\)};
+  \node[diagramlabel,below] at (1,0) {\(M\)};
+  \node[diagramlabel,above] at (.30,.51) {I};
+  \node[diagramlabel,below] at (.68,.46) {II};
+  \node[diagramlabel,above] at (.60,.60) {III};
+\end{tikzpicture}
+\end{minipage}\par
+\par\endgroup
+
+\examend
+\referencehead
+\begin{answerbox}{一、填空题（10 分）}
+（1）信息、水准变量、速率变量。\\
+（2）开发、运行、革新。\\
+（3）经验、科学、集合性、相关性。\\
+每空 1 分。表意一致的表述可得分。
+\end{answerbox}
+\begin{answerbox}{二、判断题（10 分）}
+每小题 1 分。
+\judgek{
+\item √\quad 宝瓶口承担控流功能。
+\item ×\quad 工序依赖及并行安排会影响整体工期。
+\item ×\quad 开放系统与环境之间有物质、能量或信息交换。
+\item √\quad 三类工作有不同分工，同时通过接口相互衔接。
+\item ×\quad 总体任务取决于飞船、运载、通信测控等多个子系统的协调。
+\item √\quad 比较与学习是软系统方法的核心。
+\item ×\quad 模型复杂程度无法替代试运行、检验和修正。
+\item √\quad 互达组可作为缩减矩阵中的代表节点。
+\item √\quad 水准与速率的量纲和时标不同。
+\item ×\quad 应以目标和约束为依据选择评价标准。
+}
+\end{answerbox}
+\begin{answerbox}{三、简答题（1）\quad 在真实问题中展开第一图（10 分）}
+\scored{主流程（5 分）}{认识问题→探寻目标→综合方案→模型化→优化或仿真分析→系统评价→决策（分析）。主要环节与顺序 4 分，评价未达要求后的反馈 1 分。}
+\scored{案例应用（5 分）}{初步分析记录排队何时、何处发生，并区分到达集中与处理能力不足等原因（2 分）。规范分析用分时到达率、服务率比较增加窗口和调整时段（2 分）。综合分析按等候、人工与服务公平评价并提供选择依据（1 分）。}
+\end{answerbox}
+\clearpage
+\begin{answerbox}{三、简答题（2）\quad 模型检验与修正（10 分）}
+\scored{过程（5 分）}{明确目的与要求→识别主要因素及关系→选择建模方法→确定模型结构→估计参数→试运行→开展实验→修正。五个逻辑自洽的有效环节各 1 分。}
+\scored{诊断与修正（5 分）}{先按周末时段比对观测与模型，检查采样误差和到达率、活动日程等假设（2 分）。按有依据的变量差异分时段调整参数或结构（2 分），用另一批周末数据复验（1 分）。}
+\end{answerbox}
+\begin{answerbox}{四、综合题（1）\quad 研发协同中的强连接（15 分）}
+\scored{可达矩阵（4 分）}{令 \(B=A\lor I\)，乘法各项先取逻辑与，再对各项取逻辑或。计算得 \(B^3=B^{4}=M\)。邻接矩阵 1 分，布尔规则和求法 1 分，可达矩阵 2 分。}
+\begin{center}\small \(A=\begin{bmatrix}0&0&0&0&0&0\\
+0&0&0&0&0&0\\
+0&0&0&1&0&0\\
+0&1&0&0&1&0\\
+1&0&1&0&0&0\\
+1&0&1&0&0&0\end{bmatrix}\)\qquad \(M=\begin{bmatrix}1&0&0&0&0&0\\
+0&1&0&0&0&0\\
+1&1&1&1&1&0\\
+1&1&1&1&1&0\\
+1&1&1&1&1&0\\
+1&1&1&1&1&1\end{bmatrix}\)\end{center}
+\scored{区域与级位（5 分）}{\(R_i\) 读行，\(P_i\) 读列，\(C_i=R_i\cap P_i\)。由 \(P_i=C_i\) 得起始要素，\(R_6=\{1,2,3,4,5,6\}\)。该可达集覆盖全部要素，故只有一个区域。（2 分）\par 按 \(R_i=C_i\) 逐轮取出并删除当前最高级（3 分）。区域 1 自上而下为 \(\{1,2\}\)、\(\{3,4,5\}\)、\(\{6\}\)。}
+\scored{骨架与图（6 分）}{\(\{3,4,5\}\) 取 \(S_3\) 为代表。\(3\to4\to5\to3\) 形成一组互达要素，缩减时用一个代表。原直接关系 \(6\to1\) 可经 \(6\to3\to4\to5\to1\) 实现，骨架图省略该弧。去掉自达后按 \(1,2,3,6\) 排列得到 \(A'\)（3 分），按层次还原要素并绘图（3 分）。}
+\begin{center}\small
+\begin{minipage}{.42\linewidth}\centering
+\(A'=\begin{bmatrix}0&0&0&0\\
+0&0&0&0\\
+1&1&0&0\\
+0&0&1&0\end{bmatrix}\)
+\end{minipage}\hfill
+\begin{minipage}{.55\linewidth}\centering
+\begin{tikzpicture}[x=.95cm,y=.9cm]
+\node[diagramlabel] at (-2.8899999999999997,2) {第 1 级};
+\node[diagramlabel] at (-2.8899999999999997,1) {第 2 级};
+\node[diagramlabel] at (-2.8899999999999997,0) {第 3 级};
+\node[concept] (s1) at (1.55,2) {\(S_1\)};
+\node[concept] (s2) at (0.05,2) {\(S_2\)};
+\node[concept] (s3) at (-1.4,1) {\(S_3\)};
+\node[concept] (s4) at (0.05,1) {\(S_4\)};
+\node[concept] (s5) at (1.55,1) {\(S_5\)};
+\node[concept] (s6) at (-1.4,0) {\(S_6\)};
+\draw[examarr] (s3) -- (s4);
+\draw[examarr] (s4) -- (s2);
+\draw[examarr] (s4) -- (s5);
+\draw[examarr] (s5) -- (s1);
+\draw[examarr] (s5) to[bend left=27] (s3);
+\draw[examarr] (s6) -- (s3);
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\end{answerbox}
+\clearpage
+\begin{answerbox}{四、综合题（2）\quad 期望库存分段调整（15 分）}
+\scored{库存流图（5 分）}{\(I\) 为水准，\(Q\) 为入库率，\(D\) 为差额。图中实线为实物流，虚线为信息联系（3 分）。\(I\to D\to Q\to I\) 中只有 \(I\to D\) 为负作用，故是负反馈（2 分）。}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.82cm]
+\node[diagramlabel] (source) at (0,0) {外部供货源};
+\node[rate] (q) at (2.1,0) {\(Q\)};
+\node[concept] (i) at (4.8,0) {库存 \(I\)};
+\node[diagramlabel] (d) at (3.65,1.35) {差额 \(D\)};
+\node[diagramlabel] (y) at (4.45,2.3) {期望 \(Y_n\)};
+\node[diagramlabel] (z) at (1.45,1.36) {\(Z\)};
+\draw[examarr] (source)--(q);
+\draw[info] (d.south west)--node[above,diagramlabel]{\(+\)}(q.north east);
+\draw[info] (z.south)--(q.north west);
+\draw[info] (y.south)--(d.north east);
+\draw[info] (i.north) to[out=90,in=0] node[above,diagramlabel]{\(-\)}(d.east);
+\draw[examarr] (q)--node[below,diagramlabel]{\(+\)}(i);
+\end{tikzpicture}
+\end{center}
+\scored{仿真方程（5 分）}{A/R 方程为 \(D_n=Y_n-I_n\)，\(Q_n=D_n/Z\)（2 分）。\\
+L 方程为 \(I_{n+1}=I_n+\Delta t\,Q_n\)（2 分）。\\
+C/N 条件为 \(\Delta t=1\) 天，\(Z=2\) 天，\(I_0=80\) 件，第 2 天开始时 \(Y_n\) 由 144 改为 208 件（1 分）。}
+\scored{演算与曲线（5 分）}{第 0 天 \(Q_0=32\) 件/天，故 \(I_1=112\) 件。数值 3 分、曲线 1 分、现象解释 1 分。}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+时点 \(n\)（天） & 0 & 1 & 2 & 3 & 4\\
+\midrule
+库存 \(I_n\)（件） & 80 & 112 & 128 & 168 & 188\\
+期望 \(Y_n\)（件） & 144 & 144 & 208 & 208 & 208\\
+入库率 \(Q_n\)（件/天） & 32 & 16 & 40 & 20 & \textemdash\\
+\bottomrule
+\end{tabular}
+\par\vspace{6pt}
+\begin{tikzpicture}[x=1.14cm,y=0.579cm]
+\draw[examarr] (0,-.32)--(4.75,-.32) node[right,diagramlabel] {时间（天）};
+\draw[examarr] (0,-.32)--(0,7.550) node[above,diagramlabel] {库存（件）};
+\foreach \x in {0,...,4}{\draw (\x,-.32)--(\x,-.41) node[below,diagramlabel]{\x};}
+\draw (-.055,0)--(0,0) node[left=.8mm,diagramlabel] {80};
+\draw (-.055,1)--(0,1) node[left=.8mm,diagramlabel] {100};
+\draw (-.055,2)--(0,2) node[left=.8mm,diagramlabel] {120};
+\draw (-.055,3)--(0,3) node[left=.8mm,diagramlabel] {140};
+\draw (-.055,4)--(0,4) node[left=.8mm,diagramlabel] {160};
+\draw (-.055,5)--(0,5) node[left=.8mm,diagramlabel] {180};
+\draw (-.055,6)--(0,6) node[left=.8mm,diagramlabel] {200};
+\draw (-.055,7)--(0,7) node[left=.8mm,diagramlabel] {220};
+\draw[dashed] (0,3.2)--(2,3.2)--(2,6.4)--(4.24,6.4) node[right,diagramlabel] {期望库存};
+\draw[semithick,mark=*,mark size=1.65pt] plot coordinates {(0,0) (1,1.6) (2,2.4) (3,4.4) (4,5.4)};
+\end{tikzpicture}
+\end{center}
+第 2 天开始时，实物库存仍为 128 件，期望值从 144 跳到 208 件。当期入库率因此从上一期的 16 增至 40 件/天。库存量经过一整个时段的积累才增至 168 件。
+\end{answerbox}
+\clearpage
+\begin{answerbox}{五、论述题\quad 从贝尔实验室看研发与一线协同（30 分）}
+\scored{第 1 项（6 分）}{说明研究、系统工程和应用开发的分工 2 分。说明系统工程把现场问题反馈给研究团队 2 分，并评估研究成果能否集成进实际系统 2 分。}
+\scored{第 2 项（8 分）}{边界包含实验、开发、试点生产和质量反馈 2 分。提出两类接口，如工艺窗口及操作要求从研究传到生产、故障数据从生产返回研究，各 2 分。解释实验性能和量产稳定性、培训成本或产能之间的一组冲突 2 分。}
+\scored{第 3 项（8 分）}{例如设置共同的中试接口团队与建立定期双向评审制度，各 2 分。先查明中断的主要原因，再试点并用一次合格率、停线时长、反馈解决时长等验证，共 4 分。}
+\scored{第 4 项（8 分）}{安排操作员参与问题描述、作业设计和试点验证 3 分。明确异常停线或上报权限 2 分。建立故障记录、复现、派单与验证机制，给出责任人和复查时点 3 分。}
+\end{answerbox}
+\begin{answerbox}{附加练习\quad 效用曲线读图（10 分，单独计分）}
+\scored{纵轴读数（3 分）}{在 \(M/2\) 处，曲线 I 的效用最大，III 次之，II 最小。次序完全正确得 3 分。}
+\scored{比较增量（4 分）}{曲线 I 先陡后缓，前半段效用增量更大。曲线 II 先缓后陡，后半段效用增量更大。每条曲线判断 1 分，说明 1 分。}
+\scored{评价差异（3 分）}{不同主体所处环境、立场和关切可能不同（2 分）。同一损益值可对应不同效用，因而对同一方案的价值判断也可能不同（1 分）。}
+\par\small\textbf{对应考点}\quad 《考点.pdf》第 33–34 页。
+\end{answerbox}
+
+\par\small 论述题接受符合题意且推理自洽的其他答案。综合题按建模、演算和图示分别给过程分。
+\par\vspace{8pt}\examrule
+\par\small\textbf{复习对应}\quad 第二讲系统属性。第三讲系统工程与以人为本。贝尔实验室案例。第四讲 SA。第五讲强连接缩减。第六讲目标变化下的库存响应。
+\end{document}

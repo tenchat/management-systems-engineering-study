@@ -1,0 +1,195 @@
+\documentclass[12pt, a4paper]{article}
+
+% ---- 中文支持 ----
+\usepackage[UTF8]{ctex}
+
+% ---- 数学 ----
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+
+% ---- 页面布局 ----
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+
+% ---- 表格 ----
+\usepackage{booktabs, array, multirow, makecell}
+\usepackage{tabularx}
+
+% ---- 页眉页脚 ----
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程·期末模拟试题（二）}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+
+% ---- 计数器与样式 ----
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ---- 填空线 ----
+\newcommand{\blank}[1]{\underline{\hspace{#1}}}
+
+% ---- 答案盒子 ----
+\newtcolorbox{answerbox}[1][]{
+  breakable,
+  colback=gray!6,
+  colframe=gray!50,
+  fonttitle=\bfseries\small,
+  title=参考答案,
+  #1
+}
+
+% ---- 题号格式 ----
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{%
+  \stepcounter{bigq}%
+  \vspace{6pt}%
+  \noindent{\large\bfseries 第\chinese{bigq}大题\quad #1}%
+  \vspace{4pt}\par
+}
+
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{%
+  \stepcounter{subq}%
+  \noindent\textbf{（\arabic{subq}）}\quad
+}
+
+% 分隔线
+\newcommand{\examrule}{\noindent\rule{\linewidth}{0.6pt}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[8pt]
+  {\large\bfseries 期末模拟试题（二）}\\[8pt]
+  {\small 学号：\blank{2.1cm}\quad 姓名：\blank{2.1cm}}\\[14pt]
+  \begin{tabular}{lll}
+    考试时间：120 分钟 & \quad & 满分：100 分 \\[4pt]
+    \multicolumn{3}{l}{注意事项：请将答案写在答题纸指定区域，写在本卷上无效。}
+  \end{tabular}
+  \vspace{6pt}
+
+  \examrule
+
+  \vspace{6pt}
+  \begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分} \\
+    \hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100 \\
+    \hline
+    \textbf{得分} & & & & & & \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\vspace{10pt}
+\examrule
+\vspace{6pt}
+\BigQ{填空题（每空 1 分，共 10 分）}
+
+\SubQ 系统的形式化描述为 $S=\langle A,R\rangle$，其中 $A$ 表示 \blank{2.1cm}，$R$ 表示 \blank{2.1cm}，且 $A$ 中不存在相对于 $R$ 的孤立元。
+
+\vspace{6pt}
+\SubQ 系统思想的演变经历了古代朴素唯物主义、\blank{1.9cm} 和辩证唯物主义三个阶段，整体上是「从经验到哲学再到 \blank{1.9cm}」的过程。
+
+\vspace{6pt}
+\SubQ 霍尔三维结构时间维的七个阶段中，位于「生产阶段」之后、「运行阶段」之前的是 \blank{1.9cm}；最后一个阶段是 \blank{1.9cm}。
+
+\vspace{6pt}
+\SubQ 系统动力学的四个基本要素是状态、信息、决策和 \blank{1.9cm}；两个基本变量是水准变量 L 和 \blank{2.1cm}。
+
+\vspace{6pt}
+\SubQ ISM 中，可达矩阵里行、列元素值分别完全相同的两个要素构成 \blank{1.9cm} 关系；骨架矩阵的计算式为 $A'=$ \blank{2.3cm}。
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{判断题（每小题 1 分，共 10 分；正确打「√」，错误打「×」）}
+
+\SubQ 田忌赛马中马的数量与质量都没有改变，仅改变出场顺序（结构），比赛结果就由 0:3 变为 2:1。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 丁渭修宫「一举三役济」的巧妙之处，是把取土、运输、清理废墟三个子目标放到同一个结构里一次性解决，而不是分别优化。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 1940 年美国兰德公司首次提出「系统工程」名称，1945 年贝尔电话实验室发明了系统分析方法。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 切克兰德方法论的核心不是寻求最优化，而是「调查、比较」或者说学习，从模型与现状的比较中寻求改善途径。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 系统仿真方法基本分为连续系统仿真与离散（事件）系统仿真两大类，系统动力学就等同于其中的连续系统仿真。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 在反馈控制回路中，两个水准（L）变量之间或两个速率（R）变量之间不能直接相连。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 简单库存控制系统是一阶正反馈回路，库存量会随时间持续加速增长。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 系统评价的本质是对系统要素的层次结构进行评判，属于 ISM 综合分析阶段的工作。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 曼哈顿计划由科学界主导而非军方主导，格罗夫斯负责科学核心、奥本海默负责行政管理。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 「满意性」观点认为复杂系统目标多且可能互相冲突，不一定追求真正的最优，各方认为满意即可。（\blank{1.0cm}）
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{简答题（每小题 10 分，共 20 分）}
+
+\SubQ（10 分）写出 ISM 实用化方法的 6 个步骤与规范方法的 4 个阶段，并默写规范方法的矩阵变换主线，说明每一步对应的操作。
+
+\vspace{10pt}
+\SubQ（10 分）写出系统仿真的实质（三条）与作用（四条），并说明系统动力学为什么把社会系统当作「非线性（多重）信息反馈系统」来研究。
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{综合题（每小题 15 分，共 30 分）}
+
+\SubQ（15 分）已知某系统由 6 个要素 $S_1,\ldots,S_6$ 组成，邻接矩阵（行影响列）如下。试用 ISM 规范方法：\textcircled{1}求可达矩阵 $M$；\textcircled{2}列出各要素的可达集、先行集与共同集；\textcircled{3}判断区域是否可分；\textcircled{4}作级位划分；\textcircled{5}给出骨架矩阵的提取思路、最终分级结果与多级递阶有向图（可用文字描述有向弧）。
+\[
+A=\begin{bmatrix}
+0&1&1&0&0&0\\
+0&0&0&1&0&0\\
+0&0&0&1&0&0\\
+0&0&0&0&1&0\\
+0&0&0&0&0&0\\
+0&0&0&0&1&0
+\end{bmatrix}
+\]
+
+\vspace{16pt}
+\SubQ（15 分）某仓库期望库存 $Y=5000$ 件，初始库存 $I=1000$ 件，订货调整时间 $Z=4$ 周，仿真步长 $DT=1$ 周。库存差额 $D=Y-I$，订货（入库）速率 $R_1=D/Z$，库存量按 $R_1$ 逐期累积。
+要求：\textcircled{1}画出因果回路图、标注极性并判断回路性质；\textcircled{2}区分 L、R、A、C、N 变量；\textcircled{3}写出完整的 DYNAMO 方程组；\textcircled{4}演算 $t=0,1,2,3$ 各时刻的 $I$、$D$、$R_1$ 并描述输出曲线；\textcircled{5}若进一步考虑「途中存货量 $G$」与「交货延迟 $W$」，说明系统变为几阶，并写出新增的变量与方程。
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{论述题（30 分）}
+
+\noindent 用文字描述「系统 $\to$ 系统工程 $\to$ 方法论 $\to$ 结构模型 $\to$ 仿真 $\to$ 应用」这条课程主线，说明每一环节解决什么问题、彼此如何衔接；重点比较 ISM 与 SD 对「反馈」的不同处理，并结合一个课程案例说明为什么社会经济系统既需要层次结构分析，又需要动态仿真。要求：概念准确、对比清晰、案例与结论对应。
+
+\vspace{18pt}
+\vspace{16pt}
+\examrule
+\vspace{4pt}
+\begin{center}
+  {\large\bfseries ——试题到此结束，请认真检查——}
+\end{center}
+\vspace{4pt}
+\examrule
+
+\end{document}

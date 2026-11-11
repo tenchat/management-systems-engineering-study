@@ -1,0 +1,168 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 编译两遍以更新总页数。
+\def\PaperLabel{7}
+\newif\ifsolutions
+\solutionsfalse
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.8cm,headheight=16pt]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem,xcolor,fancyhdr,lastpage}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={管理系统工程 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程 · 模拟试卷\PaperLabel}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{leftmargin=2.0em,labelsep=.5em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\blank}[1][2.3cm]{\underline{\hspace{#1}}}
+\newcommand{\examrule}{\par\noindent\rule{\linewidth}{0.6pt}\par}
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{\par\stepcounter{bigq}\vspace{7pt}{\large\bfseries \chinese{bigq}、#1}\par\vspace{2pt}}
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{\par\stepcounter{subq}\noindent\textbf{（\arabic{subq}）}\ignorespaces}
+\newcommand{\Part}[1]{\par\vspace{4pt}{\bfseries #1}\par}
+\newcommand{\pts}[1]{\nobreak\hfill\mbox{\small（#1 分）}}
+\newcommand{\flag}{\nobreak\hfill\mbox{（\hspace{1.4em}）}}
+\newcommand{\answerheading}[1]{{\large\bfseries #1}\par\vspace{2pt}}
+\newtcolorbox{answerbox}[1]{
+  breakable,colback=black!3,colframe=black!52,colbacktitle=black!10,coltitle=black,
+  fonttitle=\bfseries,title={#1},boxrule=.45pt,arc=0pt,left=7pt,right=7pt,
+  top=4pt,bottom=4pt,before skip=7pt,after skip=6pt
+}
+\newcommand{\judges}[1]{\begin{enumerate}[label=\arabic*.]#1\end{enumerate}}
+\newcommand{\judgek}[1]{\begin{enumerate}[label=\arabic*.,itemsep=0pt,topsep=0pt]#1\end{enumerate}}
+\newcommand{\parts}[1]{\begin{enumerate}[label=(\arabic*)]#1\end{enumerate}}
+\newcommand{\scored}[2]{\par\textbf{#1}\quad #2}
+\newcommand{\examend}{\vspace{10pt}\examrule\begin{center}\bfseries 试题到此结束，请检查作答。\end{center}}
+\newcommand{\referencehead}{%
+  \clearpage
+  \begin{center}{\LARGE\bfseries 参考答案与评分标准}\end{center}
+  \examrule
+}
+\tikzset{examarr/.style={-{Latex[length=2mm]},semithick},
+  concept/.style={draw,minimum height=7mm,minimum width=10mm,inner sep=2pt,align=center,font=\small},
+  rate/.style={draw,diamond,aspect=1.35,inner sep=1pt,align=center,font=\small},
+  info/.style={examarr,densely dashed},
+  diagramlabel/.style={font=\small,inner sep=2pt}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[7pt]
+  {\large\bfseries 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}\\[10pt]
+  建议用时 120 分钟 \qquad 满分 100 分\\[4pt]
+  请在答题纸上作答。综合题须写出演算过程，图中注明箭头方向。
+  \vspace{5pt}
+  \examrule
+  \vspace{4pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{1.42cm}|}}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分}\\\hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100\\\hline
+    \textbf{得分} & & & & & & \\\hline
+  \end{tabular}
+\end{center}
+\BigQ{填空题（每空 1 分，共 10 分）}
+\SubQ 按“421”原理，状态由行动改变，供决策使用的是\blank[2cm]。反映系统积累的基本变量是\blank[2.35cm]，描述单位时间变化的基本变量是\blank[2.35cm]。
+
+\SubQ 按讲义的定义，系统工程是用来\blank[1.65cm]、\blank[1.65cm]、\blank[1.65cm]一个大规模复杂系统所需思想、程序、方法的总和。
+
+\SubQ 系统思想经历了从\blank[1.6cm]到哲学再到\blank[1.6cm]的演进。系统由多要素组成体现\blank[1.8cm]，要素间存在相互作用体现\blank[1.8cm]。
+
+\examrule
+\BigQ{判断题（每小题 1 分，共 10 分）}
+正确的画“√”，错误的画“×”。
+\judges{
+\item 宝瓶口起到控制进入灌区水量的作用。\flag
+\item 采用相同的工序和人员时，改变工序配合方式不会影响总工期。\flag
+\item 开放系统只向外部输出，系统的运行条件完全由内部决定。\flag
+\item 贝尔实验室的基础研究、应用开发和系统工程三类工作相互衔接。\flag
+\item 阿波罗计划可以用单个飞船子系统的性能来代表整项任务的成败。\flag
+\item 切克兰德方法论可通过比较概念模型和现实情境寻找改善机会。\flag
+\item 模型只要足够复杂，便无需再与实际观测核对。\flag
+\item 在 ISM 中，把一组互达要素缩减为一个代表，可以简化骨架结构。\flag
+\item 在存量流图中，库存量在给定时点可以读出，订货率须说明对应的时段。\flag
+\item 系统评价指标只要多，就可以省略指标与系统目标的对应关系。\flag
+}
+\clearpage
+\BigQ{简答题（每小题 10 分，共 20 分）}
+\SubQ 图书馆下午常出现还书排队。按系统分析程序图写出从认识问题到形成决策依据的主流程及评价反馈，并分别说明在初步分析、规范分析、综合分析阶段各会做一件什么事。
+
+\SubQ 某团队用门禁计数数据模拟场馆人流，模型能复现工作日客流，却低估周末峰值。写出建模一般过程中的至少五个有先后关系的环节，并结合现象说明如何诊断和修正。
+
+\examrule
+\BigQ{综合题（每小题 15 分，共 30 分）}
+\Part{（1）解释结构模型（ISM）}
+某研发协同系统有六个影响因素。专家给出的直接影响关系如下。
+行列按要素编号排列，\(a_{ij}=1\) 表示 \(S_i\) 直接影响 \(S_j\)。
+\[
+(S_6,S_3),\ (S_3,S_4),\ (S_4,S_5),\ (S_5,S_3),\ (S_4,S_2),\ (S_5,S_1),\ (S_6,S_1).
+\]
+\parts{
+\item {\small\bfseries（4 分）}写出邻接矩阵 \(A\)，说明布尔运算规则，求可达矩阵 \(M\)。
+\item {\small\bfseries（5 分）}用可达集、先行集及其交集，判定区域并从上到下划分层级。
+\item {\small\bfseries（6 分）}写出骨架矩阵（注明行列顺序），画多级递阶有向图。说明缩减时为什么要合并互达要素，并在有向图中恢复这些要素间的原有方向。
+}
+\clearpage
+\answerheading{四、综合题（续）}
+\Part{（2）系统动力学（SD）}
+某库期初库存 80 件。第 0、1 天的期望库存为 144 件，从第 2 天开始时起提高至 208 件。入库率取期初库存缺口除以 2 天，订货即时到货，无领用。计算第 2 天开始的入库率时，使用提高后的期望库存。以 1 天为步长，用每步开始时的状态计算本步各速率。
+\parts{
+\item {\small\bfseries（5 分）}画库存流图，标明水准、速率、辅助量及实物流向和信息联系，指出库存差额回路的极性。
+\item {\small\bfseries（5 分）}建立离散仿真方程，写明初值和常量。等价的 DYNAMO 写法亦可。
+\item {\small\bfseries（5 分）}列出第 0 至第 4 天的库存和前四个时段的入库率，画库存曲线并解释第 2 天的速率变化。
+}
+\examrule
+\BigQ{论述题（共 30 分）}
+\Part{从贝尔实验室看研发与一线协同}
+某制造企业有研究、应用开发和生产三个团队。新工艺在实验室有效，但量产试点经常因操作和接口问题中断。请结合贝尔实验室案例与以人为本的系统工程观点，设计改进方案。
+\parts{
+\item {\small\bfseries（6 分）}解释系统工程部门为何能连接基础研究和工程应用。
+\item {\small\bfseries（8 分）}找出该项目的系统边界、主要接口和当前目标冲突。
+\item {\small\bfseries（8 分）}提出两种改进办法，说明如何按系统分析流程进行验证和选择。
+\item {\small\bfseries（8 分）}说明怎样使一线操作人员参与决策，并形成持续改进机制。
+}
+\examrule
+\begingroup\small
+\setlength{\parskip}{2pt}
+\setlist[enumerate]{leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\noindent{\normalsize\bfseries 附加练习（10 分，单独计分）\quad 效用曲线读图}\par
+图中三条曲线表示三个评价主体在 \(0\) 到 \(M\) 之间对损益的效用。\par
+\noindent\begin{minipage}[c]{.64\linewidth}
+\parts{
+\item {\small\bfseries（3 分）}损益值为 \(M/2\) 时，按效用从大到小排列三条曲线。
+\item {\small\bfseries（4 分）}损益从 \(0\) 增至 \(M/2\)、再增至 \(M\)，两段增量相同。对曲线 I 和 II，分别指出哪一段的效用增量更大。
+\item {\small\bfseries（3 分）}结合图说明，为什么不同主体可能对同一方案作出不同的评价。
+}
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}\centering
+\begin{tikzpicture}[x=3.45cm,y=1.92cm]
+  \draw[examarr] (0,0)--(1.15,0) node[above left,diagramlabel] {损益值};
+  \draw[examarr] (0,0)--(0,1.23) node[above,diagramlabel] {效用值};
+  \draw[black!40,densely dashed] (0,1)--(1,1)--(1,0);
+  \draw[black!45,densely dashed] (.5,0)--(.5,.78);
+  \draw[semithick,domain=0:1,samples=33] plot (\x,{2*\x-\x*\x});
+  \draw[semithick,domain=0:1,samples=33] plot (\x,{\x*\x});
+  \draw[semithick] (0,0)--(1,1);
+  \node[diagramlabel,below left] at (0,0) {0};
+  \node[diagramlabel,left] at (0,1) {1};
+  \node[diagramlabel,below] at (.5,0) {\(M/2\)};
+  \node[diagramlabel,below] at (1,0) {\(M\)};
+  \node[diagramlabel,above] at (.30,.51) {I};
+  \node[diagramlabel,below] at (.68,.46) {II};
+  \node[diagramlabel,above] at (.60,.60) {III};
+\end{tikzpicture}
+\end{minipage}\par
+\par\endgroup
+
+\examend
+
+\end{document}

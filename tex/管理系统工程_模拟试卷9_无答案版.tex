@@ -1,0 +1,154 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 编译两遍以更新总页数。
+\def\PaperLabel{9}
+\newif\ifsolutions
+\solutionsfalse
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.8cm,headheight=16pt]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem,xcolor,fancyhdr,lastpage}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={管理系统工程 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程 · 模拟试卷\PaperLabel}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{leftmargin=2.0em,labelsep=.5em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\blank}[1][2.3cm]{\underline{\hspace{#1}}}
+\newcommand{\examrule}{\par\noindent\rule{\linewidth}{0.6pt}\par}
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{\par\stepcounter{bigq}\vspace{7pt}{\large\bfseries \chinese{bigq}、#1}\par\vspace{2pt}}
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{\par\stepcounter{subq}\noindent\textbf{（\arabic{subq}）}\ignorespaces}
+\newcommand{\Part}[1]{\par\vspace{4pt}{\bfseries #1}\par}
+\newcommand{\pts}[1]{\nobreak\hfill\mbox{\small（#1 分）}}
+\newcommand{\flag}{\nobreak\hfill\mbox{（\hspace{1.4em}）}}
+\newcommand{\answerheading}[1]{{\large\bfseries #1}\par\vspace{2pt}}
+\newtcolorbox{answerbox}[1]{
+  breakable,colback=black!3,colframe=black!52,colbacktitle=black!10,coltitle=black,
+  fonttitle=\bfseries,title={#1},boxrule=.45pt,arc=0pt,left=7pt,right=7pt,
+  top=4pt,bottom=4pt,before skip=7pt,after skip=6pt
+}
+\newcommand{\judges}[1]{\begin{enumerate}[label=\arabic*.]#1\end{enumerate}}
+\newcommand{\judgek}[1]{\begin{enumerate}[label=\arabic*.,itemsep=0pt,topsep=0pt]#1\end{enumerate}}
+\newcommand{\parts}[1]{\begin{enumerate}[label=(\arabic*)]#1\end{enumerate}}
+\newcommand{\scored}[2]{\par\textbf{#1}\quad #2}
+\newcommand{\examend}{\vspace{10pt}\examrule\begin{center}\bfseries 试题到此结束，请检查作答。\end{center}}
+\newcommand{\referencehead}{%
+  \clearpage
+  \begin{center}{\LARGE\bfseries 参考答案与评分标准}\end{center}
+  \examrule
+}
+\tikzset{examarr/.style={-{Latex[length=2mm]},semithick},
+  concept/.style={draw,minimum height=7mm,minimum width=10mm,inner sep=2pt,align=center,font=\small},
+  rate/.style={draw,diamond,aspect=1.35,inner sep=1pt,align=center,font=\small},
+  info/.style={examarr,densely dashed},
+  diagramlabel/.style={font=\small,inner sep=2pt}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[7pt]
+  {\large\bfseries 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}\\[10pt]
+  建议用时 120 分钟 \qquad 满分 100 分\\[4pt]
+  请在答题纸上作答。综合题须写出演算过程，图中注明箭头方向。
+  \vspace{5pt}
+  \examrule
+  \vspace{4pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{1.42cm}|}}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分}\\\hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100\\\hline
+    \textbf{得分} & & & & & & \\\hline
+  \end{tabular}
+\end{center}
+\BigQ{填空题（每空 1 分，共 10 分）}
+\SubQ SA 的六项要素为问题、目的及目标、方案，以及\\
+\blank[1.8cm]、\blank[1.8cm]、\blank[1.8cm]。
+
+\SubQ 按 DYNAMO 时标填写字母或字母组合。前一时刻为\blank[1.3cm]，当前时刻为\blank[1.3cm]，从当前到下一时刻的时段为\blank[1.3cm]。
+
+\SubQ 霍尔逻辑维的前四步依次是\\
+\blank[1.75cm]、\blank[1.75cm]、\blank[1.75cm]、\blank[1.75cm]。
+
+\examrule
+\BigQ{判断题（每小题 1 分，共 10 分）}
+正确的画“√”，错误的画“×”。
+\judges{
+\item 丁渭修宫的方案可以用来说明通过重新组织关系改善系统整体结果。\flag
+\item 都江堰的鱼嘴主要排沙，飞沙堰主要完成内外江分流。\flag
+\item 系统思想的研究从定性分析发展到可以开展定量研究。\flag
+\item 系统工程的适用对象局限于机器设备及其制造过程。\flag
+\item 用户、操作者和管理者的需求都会影响系统目标与实施效果。\flag
+\item 切克兰德法先固定各方的目标权重，再用唯一的数学最优解结束分析。\flag
+\item 可达矩阵的主对角线在计入自身可达的约定下应为 1。\flag
+\item 骨架矩阵中的任意一条边都可删除，并保持原可达关系。\flag
+\item 在固定步长离散仿真中，可用该步的净流入率乘步长更新库存。\flag
+\item 当两个方案技术性能相近时，可以直接用单项性能代替系统评价。\flag
+}
+\clearpage
+\BigQ{简答题（每小题 10 分，共 20 分）}
+\SubQ 某单位因热线平均通话时长过长，直接要求所有话务员缩短通话。写出 SA 程序图中的三个必经环节，并分别指出在此情境应如何完成。说明为什么单看平均通话时长可能得到局部最优。
+
+\SubQ 写出课程中的系统工程定义。结合学校共享实验设备的排期问题，说明总体最优化与满意性观点各怎样影响方案选择。
+
+\examrule
+\BigQ{综合题（每小题 15 分，共 30 分）}
+\Part{（1）解释结构模型（ISM）}
+某组织协同系统的七个要素之间存在两组互达关系。给定邻接矩阵如下。
+行列按要素编号排列，\(a_{ij}=1\) 表示 \(S_i\) 直接影响 \(S_j\)。
+\[ A=\begin{bmatrix}0&0&0&0&0&0&0\\
+0&0&0&0&0&0&0\\
+1&0&0&1&0&0&0\\
+0&1&1&0&0&0&0\\
+0&0&0&0&0&1&0\\
+0&0&1&1&1&0&0\\
+0&1&0&0&1&0&0\end{bmatrix}.\]
+\parts{
+\item {\small\bfseries（4 分）}写出求可达矩阵的布尔运算规则，并计算 \(M\)。
+\item {\small\bfseries（5 分）}用可达集、先行集及其交集，判定区域并从上到下划分层级。
+\item {\small\bfseries（6 分）}写出骨架矩阵（注明行列顺序），画多级递阶有向图。说明两组互达要素的选代表方法，指出哪些原始边在缩减或传递约简后可以省去。
+}
+\clearpage
+\answerheading{四、综合题（续）}
+\Part{（2）系统动力学（SD）}
+某备件库期初库存 48 件，期望库存 96 件，每天固定领用 8 件。订货即时入库，入库率等于期初库存缺口除以 2 天。缺口为期望库存减去实有库存。仓库按这一规则运行。以 1 天为步长，用每步开始时的状态计算本步各速率。
+\parts{
+\item {\small\bfseries（5 分）}画库存流图，标明水准、速率、辅助量及实物流向和信息联系，指出库存差额回路的极性。
+\item {\small\bfseries（5 分）}建立离散仿真方程，写明初值和常量。等价的 DYNAMO 写法亦可。
+\item {\small\bfseries（5 分）}列出第 0 至第 4 天的库存并画曲线。由收支平衡求稳态库存，再写出一条可消除稳态缺口的补货规则。
+}
+\examrule
+\BigQ{论述题（共 30 分）}
+\Part{图书馆空间分配中的多目标评价}
+某公共图书馆要改造一层空间。学生希望增加安静自习座位，社区希望保留亲子活动区，老年读者重视无障碍通行，馆方还要控制运营成本。试按系统分析与切克兰德方法论组织改进。
+\parts{
+\item {\small\bfseries（6 分）}界定问题情境，说明各方对成功的不同理解。
+\item {\small\bfseries（8 分）}说明怎样用概念模型与现状比较，提出两套可实施方案。
+\item {\small\bfseries（8 分）}设计指标和评价顺序，并说明如何调和指标之间的冲突。
+\item {\small\bfseries（8 分）}说明谁参与决策，怎样试行并依据反馈修订方案。
+}
+\examrule
+\begingroup\small
+\setlength{\parskip}{2pt}
+\setlist[enumerate]{leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\noindent{\normalsize\bfseries 附加练习（10 分，单独计分）\quad 从银行、人口和组织例题判断反馈}\par
+银行按固定利率计息，利息留存。人口的出生率和死亡率固定。组织绩效提高会减少缺陷，缺陷增多会促使组织改善。\par
+\parts{
+\item {\small\bfseries（3 分）}指出银行情境的水准量和流入率，判断其反馈极性。
+\item {\small\bfseries（4 分）}指出人口情境的水准量和两个速率，分别判断出生和死亡回路的极性。
+\item {\small\bfseries（3 分）}画出组织绩效、组织缺陷和组织改善之间的因果回路，标出各箭头的正负号并判断反馈极性。
+}
+\par\endgroup
+
+\examend
+
+\end{document}

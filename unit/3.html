@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三讲 系统工程概述 · 管理系统工程复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; min-height:600px; }
+  .pdf-slot::before { content:'📄 加载中…'; display:flex; align-items:center; justify-content:center;
+    min-height:600px; color:#999; font-size:13px; letter-spacing:.5px;
+    border:1px dashed var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot.busy::before, .pdf-slot.loaded::before { content:none; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  /* 原件在线预览 */
+  .pdfjs-wrap { border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; overflow:hidden; }
+  .pdfjs-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:8px 14px; background:var(--blue-light); border-bottom:1px solid var(--border);
+    font-size:13px; color:var(--ink); }
+  .pdfjs-toolbar-group { display:flex; align-items:center; gap:6px; }
+  .pdfjs-btn { display:inline-flex; align-items:center; padding:4px 10px; background:var(--paper);
+    border:1px solid var(--border); border-radius:4px; cursor:pointer; font-size:13px;
+    color:var(--ink); font-family:inherit; text-decoration:none; }
+  .pdfjs-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .pdfjs-btn:disabled { opacity:.5; cursor:not-allowed; }
+  .pdfjs-info { color:var(--blue); font-weight:600; }
+  .pdfjs-container { width:100%; height:78vh; min-height:600px; overflow:auto;
+    background:var(--paper); text-align:center; }
+  .pdfjs-page-slot { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .pdfjs-page { display:block; max-width:100%; max-height:100%; width:auto; height:auto;
+    box-shadow:0 1px 4px rgba(0,0,0,.08); background:#fff; }
+  .pdfjs-loading { display:flex; align-items:center; justify-content:center; height:78vh;
+    min-height:600px; color:#999; font-size:13px; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdfjs-container, .pdfjs-loading { height:60vh; min-height:400px; }
+    .pdf-slot::before { min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+    .exam-banner, .exam-legend { flex-direction:column; align-items:flex-start; }
+  }
+  /* ── 考点星级 ── */
+  .star { font-weight:700; letter-spacing:1px; white-space:nowrap; }
+  .star.s3 { color:var(--red); }
+  .star.s2 { color:var(--gold); }
+  .star.s1 { color:#8a8073; }
+  .exam-banner { background:var(--red-light); border-left:4px solid var(--red); border-radius:0 6px 6px 0;
+    padding:11px 16px; margin:0 0 20px; font-size:13.5px; color:#7a1c12; display:flex; gap:10px;
+    flex-wrap:wrap; align-items:center; }
+  .exam-banner strong { color:var(--red); }
+  .exam-legend { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 16px; }
+  .exam-legend div { background:var(--paper); border:1px solid var(--border); border-radius:6px;
+    padding:8px 13px; font-size:12.5px; line-height:1.7; }
+  table.exam-table th:nth-child(2), table.exam-table td:nth-child(2) { white-space:nowrap; }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Management Systems Engineering · Lecture 3</div>
+  <h1>第三讲 系统工程概述</h1>
+  <div class="subtitle">产生与发展 · 定义与学科性质 · 基本观点 · 研究对象与应用领域</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="exam" onclick="switchTab('exam')">🎯 考点星级</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🧭 专题内容</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="keypoints" onclick="switchTab('keypoints')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="exam-banner"><span class="star s3">★★★</span><strong>必考核心 4 项</strong><span class="star s2">★★</span><span>重点掌握 2 项</span><span class="star s1">★</span><span>了解 1 项</span></div>
+
+  <div class="sec-title">本讲知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">第三讲 · 系统工程概述</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">1. 系统工程的产生及定义</div><ul class="branch-body">
+        <li>1948 三论：控制论 / 信息论 / 系统论</li><li>萌芽 / 发展 / 成熟并继续发展三阶段</li>
+        <li>阿波罗登月计划典型事例</li><li>钱学森、切斯纳、JIS、中国大百科全书四家定义</li>
+        <li>从不同侧面理解、学科性质、研究内容特点</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">2. 系统工程的基本观点</div><ul class="branch-body">
+        <li>系统（整体性）观点、整体最优化观点</li><li>「满意性」观点的提出</li>
+        <li>综合运用技术、定性与定量相结合、实践性</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">3. 重点研究对象：社会经济系统</div><ul class="branch-body">
+        <li>人是该类系统中的主体要素</li><li>遵循因果规律 / 多重反馈 / 反直观性 / 时滞 / 不适合直接试验</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">4. 应用领域</div><ul class="branch-body">
+        <li>社会、经济、区域规划、环境生态、能源、水资源</li>
+        <li>交通运输、农业、企业、工程项目管理、科技管理</li>
+        <li>教育、人口、军事、信息、物流系统工程</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-title">记忆抓手</div><p>一条时间线（1940 → 1980）、四家定义、六个基本观点、五个社会经济系统特征、十六个应用领域、一组阿波罗计划数字。</p></div>
+
+</div>
+
+<div class="section" id="section-exam">
+
+<div class="sec-title">考点等级</div>
+<div class="exam-legend">
+<div><span class="star s3">★★★</span> 必考核心 · 论述、综合、填空高频，必须能默写与运用</div>
+<div><span class="star s2">★★</span> 重点掌握 · 简答、判断，要求表述准确</div>
+<div><span class="star s1">★</span> 了解 · 常识与背景，能辨识即可</div>
+</div>
+  <div class="sec-title">考点清单</div>
+<table class="exam-table"><tr><th>考点</th><th>等级</th><th>题型</th><th>掌握要求</th></tr>
+<tr><td>系统工程的定义</td><td><span class="star s3">★★★</span></td><td>填空 / 简答 / 论述</td><td>必考，需准确掌握综合定义与四家定义</td></tr>
+<tr><td>老三论与人物对应</td><td><span class="star s3">★★★</span></td><td>填空 / 判断</td><td>维纳—控制论、香农—信息论、贝塔朗菲—系统论，均为 1948 年</td></tr>
+<tr><td>以人为中心</td><td><span class="star s3">★★★</span></td><td>论述</td><td>系统中的人是最重要的要素；AI 时代使用者不同导致结果不同</td></tr>
+<tr><td>三个典型案例的观点</td><td><span class="star s3">★★★</span></td><td>判断</td><td>贝尔实验室、曼哈顿计划、阿波罗登月计划</td></tr>
+<tr><td>社会经济系统的规律和特点</td><td><span class="star s2">★★</span></td><td>简答 / 填空</td><td>遵循因果规律、多重反馈、反直观性、时滞效应、不适合直接试验</td></tr>
+<tr><td>系统工程的学科性质与基本观点</td><td><span class="star s2">★★</span></td><td>简答</td><td>研究内容特点、整体性与综合性观点</td></tr>
+<tr><td>产生与发展三阶段、NASA 分级综合计划管理</td><td><span class="star s1">★</span></td><td>了解</td><td>背景性常识</td></tr>
+</table>
+  <div class="sec-title">必考精讲</div>
+<div class="sec-title">1948 年三论与人物对应</div>
+  <table><tr><th>人物</th><th>理论</th><th>核心内容</th></tr>
+    <tr><td>维纳</td><td>控制论 Cybernetics</td><td>《控制论——或关于在动物和机器中控制和通信的科学》，指出信息（通信）和反馈（控制）的普遍性，以及在生命、机器和社会现象中的普遍存在</td></tr>
+    <tr><td>香农</td><td>信息论 Information theory</td><td>《通信的数学理论》，提出信源编码定理等三个定律，奠定了狭义信息论</td></tr>
+    <tr><td>贝塔朗菲</td><td>系统论 Systems theory</td><td>讲授 General system theory，提出系统的整体观念，包括开放性、自组织性、复杂性、整体性关联性</td></tr>
+  </table>
+  <div class="alert alert-blue">三者均为 1948 年。系统理论在管理科学和工程实践中的进一步应用，推动了系统工程学的创立和发展。</div>
+  <div class="sec-title">以人为中心</div>
+  <div class="card"><p>大规模复杂系统以工程能力为对象，<strong>系统中的人是最重要的要素，强调以人为中心</strong>。社会经济系统是现实世界中最复杂的系统之一，人是该类系统中的主体要素。</p>
+    <p>即使在 AI 高度发达的今天，人依然是最为重要的要素：同一个任务由不同使用者操作，给出的要求不同，AI 辅助得到的结果也不同，体现人类中心的重要性。</p></div>
+  <div class="sec-title">社会经济系统的规律与特点</div>
+  <div class="card"><ul class="styled">
+    <li>遵循因果规律</li><li>具有多重反馈</li><li>存在反直观性</li><li>存在时滞（延迟）效应</li><li>不适合做直接试验</li>
+  </ul></div>
+  <div class="sec-title">三个典型案例的判断点</div>
+  <table><tr><th>案例</th><th>系统工程含义</th></tr>
+    <tr><td>贝尔电话实验室</td><td>基础研究与工程组织结合，工业实验室的创新机制</td></tr>
+    <tr><td>曼哈顿计划</td><td>大规模复杂工程的组织、协同与系统管理</td></tr>
+    <tr><td>阿波罗登月计划</td><td>巨型系统的分级综合计划管理与整体协调</td></tr>
+  </table>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">一、系统工程的四家定义（第 9 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">钱学森（中国科学家）</div><div class="def">「系统工程是<em>组织管理系统</em>的规划、研究、设计、制造、试验和使用的科学方法」，「系统工程是一门<em>组织管理的技术</em>」。</div></div>
+    <div class="concept-item"><div class="term">切斯纳（美国学者）</div><div class="def">每个系统都由许多不同的特殊功能部分组成且相互关联，但每一个系统都是完整的整体，都要求有一个或若干个目标。系统工程则是<em>按照各个目标进行权衡，全面求得最优解（或满意解）</em>的方法，并使各组成部分能够最大限度地互相适应。</div></div>
+    <div class="concept-item"><div class="term">日本工业标准 JIS</div><div class="def">「系统工程是为了更好地达到系统目标，而对系统的<em>构成要素、组织结构、信息流动和控制机构</em>等进行分析与设计的技术」。</div></div>
+    <div class="concept-item"><div class="term">《中国大百科全书·自动控制与系统工程卷》</div><div class="def">「系统工程是从整体出发，合理开发、设计、实施和运用系统的工程技术。它是<em>系统科学直接改造世界的工程技术</em>」。</div></div>
+  </div>
+  <div class="sub-title">综合定义（第 10 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">定义 1</div><div class="def">系统工程<em>以系统为研究对象</em>，通过对系统各要素进行组织和协调，从而更好地实现系统的整体目标。</div></div>
+    <div class="concept-item"><div class="term">定义 2</div><div class="def">系统工程是用来<em>开发、运行、革新一个大规模复杂系统</em>所需思想、程序、方法的总和（或总称）。</div></div>
+    <div class="concept-item"><div class="term">四个要点</div><div class="def">①把对象（社会、经济、管理等领域中的综合性问题）作为系统（实物为中心 → 系统为中心）；②是工程技术—应用学科，直接改造客观世界；③组织管理系统的全部活动；④具有普遍的适用性和科学性。</div></div>
+    <div class="concept-item"><div class="term">系统 / 系统工程（第四讲补充口径）</div><div class="def">系统：由两个以上相互联系的要素所构成，且具有特定功能、结构、环境的整体。SE：开发、运行、革新一个大规模复杂系统所需思想、程序、方法的总和。</div></div>
+  </div>
+  <div class="sec-title">二、从不同侧面理解（第 11 页）</div>
+  <table><tr><th>侧面</th><th>内容</th></tr>
+    <tr><td>字义</td><td>一是<strong>从系统看工程</strong>：用系统的观点和方法解决工程问题；二是<strong>从工程看系统</strong>：用工程的方法去建造系统。</td></tr>
+    <tr><td>与一般工程的区别</td><td>研究对象的综合性；应用知识综合性；考核效益综合性。</td></tr>
+    <tr><td>系统工程学的组成</td><td>系统思想或系统观点；程序体系；最优化方法。</td></tr>
+    <tr><td>组织管理</td><td>在已有科学技术基础上，将各种管理技术融合起来，形成一门新的学科体系。</td></tr>
+  </table>
+  <div class="sec-title">三、学科性质与研究内容特点（第 12–13 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">基本原则</div><div class="def">无论用哪一种系统工程方法，基本原则都是把研究对象作为一个系统，从<em>整体性角度</em>去分析、组织和管理它。</div></div>
+    <div class="concept-item"><div class="term">研究对象</div><div class="def">可以是具有普遍意义的系统，尤其是<em>大规模复杂系统</em>；复杂系统的研究更能体现系统工程的优势。</div></div>
+    <div class="concept-item"><div class="term">研究内容特点</div><div class="def">概念、原则、方法是主要的和本质的；具体的数学方法和计算技术是<em>工具和手段</em>；系统中的人是最重要的要素，强调<em>以人为中心</em>。</div></div>
+  </div>
+  <div class="alert alert-blue">第 12–13 页其余要点：解决问题的手段<strong>以软为主、软硬结合</strong>；目的为使系统达到「最优的开发、最优的设计、最优的管理和最优的运行」（总体最优或平衡协调观点）；研究内容「硬、软」兼施、涉及各种学科与领域，<strong>概念、原则、方法是主要的和本质的</strong>，具体数学方法和计算技术是工具和手段；<strong>系统中的人是最重要的要素，强调以人为中心</strong>。</div>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">专题一 · 1948 年「三论」（第 2–3 页）</div>
+  <table><tr><th>学者 / 理论</th><th>1948 年标志性成果与核心思想</th></tr>
+    <tr><td>维纳 · 控制论 (Cybernetics)</td><td>发表《控制论——或关于在动物和机器中控制和通信的科学》，指出<strong>信息（通信）和反馈（控制）的普遍性</strong>，以及在生命、机器和社会现象中的普遍存在。</td></tr>
+    <tr><td>香农 · 信息论 (Information theory)</td><td>发表「A Mathematical Theory of Communication」，提出<strong>信源编码定理等三个定律</strong>，被视为奠定（狭义）信息论。</td></tr>
+    <tr><td>贝塔朗菲 · 系统论 (Systems theory)</td><td>开始在美国讲授「General System Theory」，核心思想是提出系统的<strong>整体观念</strong>，包括开放性、自组织性、复杂性、整体关联性等。</td></tr>
+  </table>
+  <div class="alert alert-blue">系统论思想经历了从经验到哲学又到科学、从思辨到定性又到定量的发展过程；最早可追溯到古代——<strong>李冰父子组织建造的都江堰水利工程以及田忌赛马</strong>等。系统理论在管理科学和工程实践中的进一步应用，推动了系统工程学的创立和发展。</div>
+  <div class="sec-title">专题二 · 产生与发展的三个阶段（第 4–6 页）</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">萌芽阶段 · 特点：应用于个别重大项目研究</div><div class="tl-body">1940 年美国贝尔电话实验室首次提出「系统工程」名称；二战期间产生运筹学，被简单地认为就是系统工程；1940–1945 年美国提出「曼哈顿」计划；1945 年美国兰德公司发明系统分析方法；1950 年麻省理工学院开设系统工程——运用数学方法研究管理问题。</div></div>
+    <div class="tl-item"><div class="tl-date">发展阶段 · 特点：自觉地应用理论和方法得到发展</div><div class="tl-body">1957 年美国密执安大学哥德和麦克霍尔合著出版《系统工程》；1958 年北极星导弹研制——「PERT」计划评审技术；1962 年美国国防部提出「PPBS」系统（规划、计划、预算系统），大力推行系统工程，节约资金数百亿美元；1963 年美国大学相继设立系统工程系或专业，成立系统工程学科委员会，1964 年起举行系统工程年会。</div></div>
+    <div class="tl-item"><div class="tl-date">成熟并继续发展阶段 · 特点：应用范围不断扩大</div><div class="tl-body">1965 年《系统工程手册》出版，为成熟标志；1969 年「阿波罗登月计划」成功，实施多项系统工程技术，使系统工程大放异彩；20 世纪 70 年代以来应用远超传统工程概念，进入社会—技术系统乃至社会—经济系统的最优规划、最优控制和最优管理；1972 年美、苏、日等 17 个国家在维也纳成立「国际应用系统分析研究所」，研究人口、资源、能源、粮食、环保及国土开发；1978 年钱学森发表《一门组织管理的技术——系统工程》，1980 年成立中国系统工程学会。</div></div>
+  </div>
+  <div class="alert alert-gold">总述：系统工程<strong>20 世纪 40 年代产生于美国，70 年代末期基本形成体系</strong>。注意「1940 贝尔提出名称」与「1945 兰德发明系统分析」不要混淆。</div>
+  <div class="sec-title">专题三 · 典型事例：阿波罗登月计划（第 7–8 页）</div>
+  <div class="card"><div class="card-title">关键数字 <span class="badge badge-blue">高频填空</span></div>
+    <table><tr><th>项目</th><th>数据</th></tr>
+      <tr><td>时间与成果</td><td>20 世纪 60 年代初提出，经 8 年艰苦努力、连续发射 10 艘阿波罗飞船后，1969 年 7 月 16 日发射成功载人登月的阿波罗 11 号；先后达 11 年</td></tr>
+      <tr><td>投资</td><td>255 亿美元</td></tr>
+      <tr><td>参与规模</td><td>200 多所大学、机构 80 多个、承包企业 2 万多家、超过 30 万人</td></tr>
+      <tr><td>技术规模</td><td>研制零部件 1000 多万件，涉及上万种科学技术</td></tr>
+      <tr><td>管理方式</td><td>美国宇航局（NASA）采用<strong>分级综合计划管理</strong>运作</td></tr>
+    </table>
+  </div>
+  <div class="sec-title">专题四 · 系统工程的基本观点（第 14–17 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">① 系统观点（整体性观点）</div><div class="def">强调把对象作为系统；以系统思想为指导；避免简单分解简单相加，彻底摆脱传统方法的束缚。</div></div>
+    <div class="concept-item"><div class="term">② 整（总）体最优化观点</div><div class="def">从整体最优化出发考察和解决问题，<em>并不完全追求局部最优</em>，总是把整体最优化作为要达到的目标。</div></div>
+    <div class="concept-item"><div class="term">③ 满意性观点</div><div class="def">复杂系统目标多个甚至互相矛盾（如「物美价廉」），最优化并非易事，故不一定追求真正的「最优」，<em>只要大家认为都满意就可以</em>（如领导班子的组建）。</div></div>
+    <div class="concept-item"><div class="term">④ 综合运用技术的观点</div><div class="def">研究对象复杂、涉及方方面面因素，因此要<em>多学科综合运用</em>与<em>多方面专家协调配合</em>。</div></div>
+    <div class="concept-item"><div class="term">⑤ 定性与定量相结合</div><div class="def">系统工程是关于「关系」的学问。定性分析把握本质，定量分析更深刻、准确、更具说服力。马克思：一门科学，只有当他成功地应用了数学的时候，才真正达到了完善的地步。</div></div>
+    <div class="concept-item"><div class="term">⑥ 实践性观点</div><div class="def">要勇于实践、勇于探索，在实践中丰富、完善和发展系统工程。</div></div>
+  </div>
+  <div class="alert alert-red"><strong>眼前与长远的反面案例（第 15 页）：</strong>前苏联农业生产系统 1954–1960 年大规模开荒，谷物产量倍增，但以后旱、涝灾害四起，直到 70 年代末也未能完全消除；我国林业系统为满足国民经济建设需要过量采伐，80 年代出现生态平衡严重破坏，被迫实施天保工程。二者说明整体最优化必须处理眼前与长远的关系。</div>
+  <div class="sec-title">专题五 · 研究对象与应用领域（第 18–19 页）</div>
+  <p class="lead">系统工程重点研究对象：<strong>社会经济系统</strong>。泛指与人民生活、生产密切相关的系统，如社会系统、经济系统、生态环境系统等组成的系统（人是该类系统中的主体要素），是现实世界中最复杂的系统之一。</p>
+  <div class="card"><div class="card-title">社会经济系统的五条规律与特点</div><ul class="styled">
+    <li>遵循因果规律</li><li>具有多重反馈</li><li>存在反直观性</li><li>存在时滞（延迟）效应</li><li>不适合做直接试验</li>
+  </ul></div>
+  <div class="card"><div class="card-title">16 个应用领域</div><p>社会系统工程、经济系统工程、区域规划系统工程、环境生态系统工程、能源系统工程、水资源系统工程、交通运输系统工程、农业系统工程、企业系统工程、工程项目管理系统工程、科技管理系统工程、教育系统工程、人口系统工程、军事系统工程、信息系统工程、物流系统工程。</p></div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统工程产生于何时何地？经历了哪三个阶段？各阶段的标志事件有哪些？</div><div class="qa-a">20 世纪 40 年代产生于美国，70 年代末期基本形成体系。①<strong>萌芽阶段</strong>（应用于个别重大项目研究）：1940 贝尔电话实验室首次提出系统工程名称；二战产生运筹学；1940–1945 曼哈顿计划；1945 兰德公司发明系统分析方法；1950 MIT 开设系统工程。②<strong>发展阶段</strong>（自觉应用理论和方法）：1957 哥德与麦克霍尔《系统工程》；1958 北极星导弹 PERT；1962 国防部 PPBS；1963 设立系/专业与学科委员会，1964 起年会。③<strong>成熟并继续发展</strong>（应用范围扩大）：1965《系统工程手册》（成熟标志）；1969 阿波罗登月；70 年代进入社会—技术 / 社会—经济系统；1972 国际应用系统分析研究所（17 国，维也纳）；1978 钱学森发文、1980 中国系统工程学会成立。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么在「最优化观点」之下还要提出「满意性观点」？</div><div class="qa-a"><strong>为什么：</strong>对复杂系统的最优化并非易事，因为系统的目标是多个、甚至互相矛盾（如「物美价廉」），且要处理眼前与长远关系。<strong>是什么：</strong>不一定追求真正的「最优」，只要这个系统大家认为都满意就可以（如领导班子的组建）。<strong>注意：</strong>满意性并不否定整体最优化的目标导向，而是在多目标冲突下的现实取舍。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">社会经济系统有哪些特点？为什么它不适合做直接试验？</div><div class="qa-a">五条：遵循因果规律；具有多重反馈；存在反直观性；存在时滞（延迟）效应；不适合做直接试验。讲义只列出特点，<strong>未展开解释原因</strong>；可结合「人是该类系统中的主体要素」「现实世界中最复杂的系统之一」理解，也可联系第六讲系统仿真——对难以建立物理模型和数学模型的对象系统，可通过仿真模型解决预测、分析和评价问题。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统工程的学科性质与研究内容特点是什么？</div><div class="qa-a">基本原则：把研究对象作为一个系统，从整体性角度分析、组织和管理。研究对象：具有普遍意义的系统，尤其大规模复杂系统。手段：以软为主、软硬结合。目的：使系统达到「最优的开发、最优的设计、最优的管理和最优的运行」。研究内容：「硬、软」兼施；涉及各种学科、各种领域；概念、原则、方法是主要的和本质的，数学方法与计算技术是工具与手段；系统中的人是最重要的要素，强调以人为中心。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">比较四家系统工程定义的侧重点。</div><div class="qa-a">钱学森侧重<strong>组织管理的技术与科学方法</strong>（规划、研究、设计、制造、试验、使用）；切斯纳侧重<strong>按目标权衡求最优解/满意解</strong>并使组成部分互相适应；日本 JIS 侧重对<strong>构成要素、组织结构、信息流动、控制机构</strong>的分析与设计；《中国大百科全书》强调<strong>从整体出发</strong>、是系统科学直接改造世界的工程技术。综合定义：以系统为研究对象、组织协调各要素实现整体目标；是开发运行革新大规模复杂系统所需思想、程序、方法的总和。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">阿波罗计划为什么被作为系统工程的典型事例？</div><div class="qa-a">规模与复杂度：11 年、255 亿美元、200 多所大学、80 多个机构、2 万多家承包企业、超过 30 万人、1000 多万件零部件、上万种科学技术。NASA 采用<strong>分级综合计划管理</strong>运作，实施了多项系统工程技术，1969 年成功使系统工程「大放异彩，引起世界关注」。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">一、填空与简答</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>填空：系统工程于 20 世纪 ______ 年代产生于 ______，______ 年代末期基本形成体系；______ 年《系统工程手册》出版是成熟标志。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>40；美国；70；1965。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出 1948 年「三论」的代表人物、著作/成果与核心思想。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>维纳—《控制论》，信息与反馈的普遍性；香农—「A Mathematical Theory of Communication」，信源编码定理等三个定律；贝塔朗菲—讲授 General System Theory，系统的整体观念（开放性、自组织性、复杂性、整体关联性）。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>列举系统工程的六个基本观点。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>系统（整体性）观点、整体最优化观点、满意性观点、综合运用技术的观点、定性与定量相结合的观点、实践性观点。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>列举社会经济系统的五条规律与特点。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>遵循因果规律；具有多重反馈；存在反直观性；存在时滞（延迟）效应；不适合做直接试验。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>写出阿波罗登月计划的规模数据。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>先后 11 年、投资 255 亿美元、200 多所大学、机构 80 多个、承包企业 2 万多家、超过 30 万人、零部件 1000 多万件、上万种科学技术；NASA 采用分级综合计划管理。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>简答：从哪四个侧面可以理解系统工程？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>字义（从系统看工程 / 从工程看系统）；与一般工程的区别（研究对象、应用知识、考核效益三方面综合性）；系统工程学的组成（系统思想、程序体系、最优化方法）；组织管理侧面（融合各种管理技术形成新学科体系）。</div></div>
+  <div class="sec-title">二、辨析题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>「系统工程就是求最优解」这一说法是否准确？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>不准确。讲义先提出整体最优化观点，随后指出复杂系统目标多个甚至互相矛盾、最优化并非易事，因此在最优性观点之下提出「满意性」观点——不一定追求真正的「最优」，只要大家认为都满意即可。切斯纳定义中亦写「最优解（或满意解）」。</div></div>
+
+</div>
+
+<div class="section" id="section-keypoints">
+
+<div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>时间线</strong>：1940 贝尔 / 1945 兰德 / 1957《系统工程》/ 1958 PERT / 1962 PPBS / 1965 手册 / 1969 阿波罗 / 1972 IIASA / 1978 钱学森 / 1980 学会。年份与事件一一对应最易失分。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>四家定义 + 综合定义</strong>：注意 JIS 强调「信息流动和控制机构」，大百科强调「系统科学直接改造世界的工程技术」。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>六个基本观点</strong>，尤其是「并不完全追求局部最优」与「满意性观点」的因果关系，以及两个反面案例（前苏联开荒、我国过量采伐）。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>社会经济系统五特点</strong>与第六讲系统动力学（多重反馈、时滞、反直观性）直接呼应，是跨讲综合题的高频结合点。</div></div>
+  <div class="sec-title">易混点辨析</div>
+  <table><tr><th>易混</th><th>辨析</th></tr>
+    <tr><td>运筹学 vs 系统工程</td><td>二战期间产生运筹学，「被简单地认为就是系统工程」——这是萌芽阶段的早期认识，不等于两者等同。</td></tr>
+    <tr><td>系统论 vs 系统思想 vs 系统工程</td><td>贝塔朗菲系统论提出整体观念；系统思想是辩证思维工具（哲学表达 / 定量表述）；系统工程是组织管理系统的技术、直接改造世界的工程技术。</td></tr>
+    <tr><td>最优 vs 满意</td><td>整体最优化是目标导向；满意性是多目标冲突下的现实取舍。</td></tr>
+    <tr><td>1940 vs 1945</td><td>1940 贝尔首次提出「系统工程」名称；1945 兰德公司发明「系统分析方法」。</td></tr>
+  </table>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第三讲 · 系统工程概述</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E7%AC%AC%E4%B8%89%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B%E6%A6%82%E8%BF%B0.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E7%AC%AC%E4%B8%89%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B%E6%A6%82%E8%BF%B0.pdf" download="第三讲-系统工程概述.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E7%AC%AC%E4%B8%89%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B%E6%A6%82%E8%BF%B0.pdf" data-title="第三讲 · 系统工程概述"></div>
+</div>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" async></script>
+<script>
+
+  // 按需渲染原件，切走后保留已渲染结果
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.dataset.state) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      slot.dataset.state = 'busy';
+      slot.classList.add('busy');
+      slot.innerHTML = '<div class="pdfjs-loading">⏳ 正在加载…</div>';
+      renderPdf(slot, src);
+    });
+  }
+
+  function fallbackViewer(slot, src){
+    slot.innerHTML = '';
+    var f = document.createElement('iframe');
+    f.className = 'pdf-viewer';
+    f.src = src;
+    f.title = slot.dataset.title || '预览';
+    slot.appendChild(f);
+    slot.classList.add('loaded');
+    slot.dataset.state = 'done';
+  }
+
+  function waitForPdfJs(){
+    if(window.pdfjsLib) return Promise.resolve(true);
+    return new Promise(function(resolve){
+      var n = 0;
+      var timer = setInterval(function(){
+        n++;
+        if(window.pdfjsLib){ clearInterval(timer); resolve(true); }
+        else if(n > 160){ clearInterval(timer); resolve(false); }
+      }, 50);
+    });
+  }
+
+  async function renderPdf(slot, src){
+    var ready = await waitForPdfJs();
+    if(!ready){ fallbackViewer(slot, src); return; }
+    try{
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      var pdf = await pdfjsLib.getDocument({ url: src }).promise;
+      var total = pdf.numPages;
+      slot.innerHTML = '';
+      var wrap = document.createElement('div'); wrap.className = 'pdfjs-wrap';
+      var bar = document.createElement('div'); bar.className = 'pdfjs-toolbar';
+      bar.innerHTML = '<div class="pdfjs-toolbar-group">'
+        + '<span class="pdfjs-info"><span class="cur">1</span> / ' + total + '</span>'
+        + '</div><div class="pdfjs-toolbar-group">'
+        + '<button class="pdfjs-btn" data-act="out">− 缩小</button>'
+        + '<span class="pdfjs-info zoom">120%</span>'
+        + '<button class="pdfjs-btn" data-act="in">+ 放大</button>'
+        + '<a class="pdfjs-btn" href="' + src + '" download>↓ 下载</a>'
+        + '</div>';
+      wrap.appendChild(bar);
+      var box = document.createElement('div'); box.className = 'pdfjs-container';
+      wrap.appendChild(box);
+      slot.appendChild(wrap);
+
+      var st = { pdf:pdf, box:box, total:total, scale:1.2, cur:1, gen:0,
+                 zoomSpan:bar.querySelector('.zoom'), curSpan:bar.querySelector('.cur'),
+                 rendered:{}, pending:{}, slots:[], pageW:0, pageH:0, slotH:0, fit:1 };
+      var firstPage = await pdf.getPage(1);
+
+      function measure(){
+        var vp = firstPage.getViewport({ scale: st.scale });
+        st.pageW = vp.width; st.pageH = vp.height;
+        var avail = st.box.clientWidth - 16;
+        st.fit = (avail > 0) ? Math.min(1, avail / st.pageW) : 1;
+        st.slotH = Math.max(60, st.pageH * st.fit + 16);
+      }
+
+      function drawPage(n){
+        if(n < 1 || n > st.total || st.rendered[n] || st.pending[n]) return;
+        var gen = st.gen;
+        st.pending[n] = true;
+        (async function(){
+          try{
+            var page = await st.pdf.getPage(n);
+            if(gen !== st.gen) return;
+            var vp = page.getViewport({ scale: st.scale });
+            var cv = document.createElement('canvas'); cv.className = 'pdfjs-page';
+            cv.width = vp.width; cv.height = vp.height;
+            var ph = st.slots[n-1];
+            if(!ph) return;
+            ph.innerHTML = '';
+            ph.appendChild(cv);
+            await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+            if(gen !== st.gen) return;
+            st.rendered[n] = cv;
+          }catch(e){}
+          delete st.pending[n];
+        })();
+      }
+
+      function release(n){
+        var ph = st.slots[n-1];
+        if(ph) ph.innerHTML = '';
+        delete st.rendered[n];
+      }
+
+      function update(){
+        var top = st.box.scrollTop, h = st.box.clientHeight;
+        var first = Math.max(1, Math.floor(top / st.slotH) - 1);
+        var last = Math.min(st.total, Math.ceil((top + h) / st.slotH) + 1);
+        st.cur = Math.max(1, Math.min(st.total, Math.floor((top + h/2) / st.slotH) + 1));
+        st.curSpan.textContent = st.cur;
+        for(var n = first; n <= last; n++) drawPage(n);
+        Object.keys(st.rendered).forEach(function(k){
+          var m = +k;
+          if(m < first - 2 || m > last + 2) release(m);
+        });
+      }
+
+      function layout(){
+        st.gen++;
+        measure();
+        st.box.innerHTML = '';
+        st.rendered = {}; st.pending = {}; st.slots = [];
+        var frag = document.createDocumentFragment();
+        for(var i = 1; i <= st.total; i++){
+          var ph = document.createElement('div');
+          ph.className = 'pdfjs-page-slot';
+          ph.style.height = st.slotH + 'px';
+          frag.appendChild(ph);
+          st.slots.push(ph);
+        }
+        st.box.appendChild(frag);
+        st.zoomSpan.textContent = Math.round(st.scale * 100) + '%';
+        st.box.scrollTop = (st.cur - 1) * st.slotH;
+        update();
+      }
+
+      var scrollTimer = null;
+      st.box.addEventListener('scroll', function(){
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(update, 60);
+      });
+      bar.querySelector('[data-act="out"]').addEventListener('click', function(){
+        st.scale = Math.max(0.5, st.scale - 0.2); layout();
+      });
+      bar.querySelector('[data-act="in"]').addEventListener('click', function(){
+        st.scale = Math.min(3.0, st.scale + 0.2); layout();
+      });
+
+      layout();
+      slot.classList.add('loaded');
+      slot.dataset.state = 'done';
+    }catch(e){
+      fallbackViewer(slot, src);
+    }
+  }
+
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 编译两遍以更新总页数。
+\def\PaperLabel{6}
+\newif\ifsolutions
+\solutionsfalse
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.8cm,headheight=16pt]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem,xcolor,fancyhdr,lastpage}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={管理系统工程 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程 · 模拟试卷\PaperLabel}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{leftmargin=2.0em,labelsep=.5em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\blank}[1][2.3cm]{\underline{\hspace{#1}}}
+\newcommand{\examrule}{\par\noindent\rule{\linewidth}{0.6pt}\par}
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{\par\stepcounter{bigq}\vspace{7pt}{\large\bfseries \chinese{bigq}、#1}\par\vspace{2pt}}
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{\par\stepcounter{subq}\noindent\textbf{（\arabic{subq}）}\ignorespaces}
+\newcommand{\Part}[1]{\par\vspace{4pt}{\bfseries #1}\par}
+\newcommand{\pts}[1]{\nobreak\hfill\mbox{\small（#1 分）}}
+\newcommand{\flag}{\nobreak\hfill\mbox{（\hspace{1.4em}）}}
+\newcommand{\answerheading}[1]{{\large\bfseries #1}\par\vspace{2pt}}
+\newtcolorbox{answerbox}[1]{
+  breakable,colback=black!3,colframe=black!52,colbacktitle=black!10,coltitle=black,
+  fonttitle=\bfseries,title={#1},boxrule=.45pt,arc=0pt,left=7pt,right=7pt,
+  top=4pt,bottom=4pt,before skip=7pt,after skip=6pt
+}
+\newcommand{\judges}[1]{\begin{enumerate}[label=\arabic*.]#1\end{enumerate}}
+\newcommand{\judgek}[1]{\begin{enumerate}[label=\arabic*.,itemsep=0pt,topsep=0pt]#1\end{enumerate}}
+\newcommand{\parts}[1]{\begin{enumerate}[label=(\arabic*)]#1\end{enumerate}}
+\newcommand{\scored}[2]{\par\textbf{#1}\quad #2}
+\newcommand{\examend}{\vspace{10pt}\examrule\begin{center}\bfseries 试题到此结束，请检查作答。\end{center}}
+\newcommand{\referencehead}{%
+  \clearpage
+  \begin{center}{\LARGE\bfseries 参考答案与评分标准}\end{center}
+  \examrule
+}
+\tikzset{examarr/.style={-{Latex[length=2mm]},semithick},
+  concept/.style={draw,minimum height=7mm,minimum width=10mm,inner sep=2pt,align=center,font=\small},
+  rate/.style={draw,diamond,aspect=1.35,inner sep=1pt,align=center,font=\small},
+  info/.style={examarr,densely dashed},
+  diagramlabel/.style={font=\small,inner sep=2pt}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[7pt]
+  {\large\bfseries 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}\\[10pt]
+  建议用时 120 分钟 \qquad 满分 100 分\\[4pt]
+  请在答题纸上作答。综合题须写出演算过程，图中注明箭头方向。
+  \vspace{5pt}
+  \examrule
+  \vspace{4pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{1.42cm}|}}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分}\\\hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100\\\hline
+    \textbf{得分} & & & & & & \\\hline
+  \end{tabular}
+\end{center}
+\BigQ{填空题（每空 1 分，共 10 分）}
+\SubQ 补全霍尔时间维中的工作阶段\\
+\blank[1.65cm]、拟定方案、\blank[1.65cm]、生产阶段、\blank[1.65cm]、运行阶段、\blank[1.65cm]。
+
+\SubQ “老三论”中的理论依次为\\
+\blank[2cm]（维纳）、\blank[2cm]（香农）、\blank[2cm]（贝塔朗菲）。
+
+\SubQ DYNAMO 中，表示常量、赋初值和计算速率的方程依次为\\
+\blank[1.4cm]、\blank[1.4cm]、\blank[1.4cm]方程（填字母）。
+
+\examrule
+\BigQ{判断题（每小题 1 分，共 10 分）}
+正确的画“√”，错误的画“×”。
+\judges{
+\item 飞沙堰主要在渠首把岷江分成内江与外江。\flag
+\item 局部指标改善后，仍需检验整个系统的综合效益。\flag
+\item 同一个系统可以同时属于开放系统和动态系统。\flag
+\item 研究人员确定了工程的技术指标后，实施中的人因问题可以一概忽略。\flag
+\item 结构清楚且约束可量化的工程任务适合借助定量模型比较方案。\flag
+\item 系统分析的结果一经形成，就无需考虑决策时环境是否发生变化。\flag
+\item 判断两项任务是否有直接关系，可以先明确本次建模使用的关系含义。\flag
+\item 布尔矩阵乘法中，同一元素由两条路径同时到达时应记为 2。\flag
+\item 在途库存的数量等同于单位时间的到货数量。\flag
+\item 系统评价应说明使用的标准及其对应的目标。\flag
+}
+\clearpage
+\BigQ{简答题（每小题 10 分，共 20 分）}
+\SubQ 概括系统分析三个阶段分别做什么，并写出每阶段结束时备选方案的变化。若评价发现所有剩余方案均不满足安全约束，应如何反馈？
+
+\SubQ 比较霍尔与切克兰德方法论的适用对象、核心思路和分析方式，指出一项共同点。以“确定换热站管径”和“协调不同用户的供热时段”为例说明方法如何选择。
+
+\examrule
+\BigQ{综合题（每小题 15 分，共 30 分）}
+\Part{（1）解释结构模型（ISM）}
+某项检修工作有七个活动要素。经逐对判断，直接影响关系为下列有序对。
+行列按要素编号排列，\(a_{ij}=1\) 表示 \(S_i\) 直接影响 \(S_j\)。
+\[
+(S_7,S_4),\ (S_4,S_2),\ (S_7,S_2),\ (S_6,S_5),\ (S_5,S_3),\ (S_3,S_1).
+\]
+\parts{
+\item {\small\bfseries（4 分）}写出邻接矩阵 \(A\)，说明布尔运算规则，求可达矩阵 \(M\)。
+\item {\small\bfseries（5 分）}用可达集、先行集及其交集，判定区域并从上到下划分层级。
+\item {\small\bfseries（6 分）}写出骨架矩阵（注明行列顺序），画多级递阶有向图。比较两个区域的层次数，并说明为什么仍须分别进行级位划分。
+}
+\clearpage
+\answerheading{四、综合题（续）}
+\Part{（2）系统动力学（SD）}
+某库期初有实物库存 60 件、在途库存 0 件，期望实物库存为 100 件。订货进入在途库存，到货则由在途转入实物库存。用期初实物库存缺口除以 2 天确定订货率，缺口小于零时停止订货。到货率取期初在途库存除以 1 天。无领用。以 1 天为步长，用每步开始时的状态计算本步各速率。
+\parts{
+\item {\small\bfseries（5 分）}画库存流图，标明水准、速率、辅助量及实物流向和信息联系，指出库存差额回路的极性。
+\item {\small\bfseries（5 分）}建立离散仿真方程，写明初值和常量。等价的 DYNAMO 写法亦可。
+\item {\small\bfseries（5 分）}列出第 0 至第 4 天的实物库存与在途库存，画实物库存曲线，并用在途库存解释第 4 天的结果。
+}
+\examrule
+\BigQ{论述题（共 30 分）}
+\Part{技术路线不确定时的项目组织}
+曼哈顿计划的课程案例涉及技术路线尚未明朗时的项目组织。现有一项虚拟应急通信项目，需在时限内完成部署，两条技术路线都有未验证的关键环节。请将课程案例中的组织管理思想用于该项目。
+\parts{
+\item {\small\bfseries（6 分）}用案例说明并行探索与集中统筹分别解决什么问题。
+\item {\small\bfseries（8 分）}设计两条路线的试验安排，说明何时收敛以及如何衔接总体集成。
+\item {\small\bfseries（8 分）}说明如何以系统分析比较备选方案，并处理成本、进度与可靠性的冲突。
+\item {\small\bfseries（8 分）}说明怎样组织技术团队、现场使用者与决策者参与后续反馈。
+}
+\examrule
+\begingroup\small
+\setlength{\parskip}{2pt}
+\setlist[enumerate]{leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\noindent{\normalsize\bfseries 附加练习（10 分，单独计分）\quad 系统评价的 5W1H}\par
+某工厂的设备更新项目正在试运行。管理人员和一线员工代表要在两套培训方案中作选择，以改善效率、质量和安全。各类指标下面还可以细分多项指标。\par
+\parts{
+\item {\small\bfseries（5 分）}按 5W1H 写出本次评价的对象、主体、目的、时期和地点。
+\item {\small\bfseries（2 分）}给出一种课件列出的评价方法，并说明为什么适用于本情境。
+\item {\small\bfseries（3 分）}提出两个可观测的评价指标，并给出一项保证两套方案可比的安排。
+}
+\par\endgroup
+
+\examend
+
+\end{document}

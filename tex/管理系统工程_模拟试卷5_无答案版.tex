@@ -1,0 +1,152 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 编译两遍以更新总页数。
+\def\PaperLabel{5}
+\newif\ifsolutions
+\solutionsfalse
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.8cm,headheight=16pt]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem,xcolor,fancyhdr,lastpage}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={管理系统工程 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程 · 模拟试卷\PaperLabel}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{leftmargin=2.0em,labelsep=.5em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\blank}[1][2.3cm]{\underline{\hspace{#1}}}
+\newcommand{\examrule}{\par\noindent\rule{\linewidth}{0.6pt}\par}
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{\par\stepcounter{bigq}\vspace{7pt}{\large\bfseries \chinese{bigq}、#1}\par\vspace{2pt}}
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{\par\stepcounter{subq}\noindent\textbf{（\arabic{subq}）}\ignorespaces}
+\newcommand{\Part}[1]{\par\vspace{4pt}{\bfseries #1}\par}
+\newcommand{\pts}[1]{\nobreak\hfill\mbox{\small（#1 分）}}
+\newcommand{\flag}{\nobreak\hfill\mbox{（\hspace{1.4em}）}}
+\newcommand{\answerheading}[1]{{\large\bfseries #1}\par\vspace{2pt}}
+\newtcolorbox{answerbox}[1]{
+  breakable,colback=black!3,colframe=black!52,colbacktitle=black!10,coltitle=black,
+  fonttitle=\bfseries,title={#1},boxrule=.45pt,arc=0pt,left=7pt,right=7pt,
+  top=4pt,bottom=4pt,before skip=7pt,after skip=6pt
+}
+\newcommand{\judges}[1]{\begin{enumerate}[label=\arabic*.]#1\end{enumerate}}
+\newcommand{\judgek}[1]{\begin{enumerate}[label=\arabic*.,itemsep=0pt,topsep=0pt]#1\end{enumerate}}
+\newcommand{\parts}[1]{\begin{enumerate}[label=(\arabic*)]#1\end{enumerate}}
+\newcommand{\scored}[2]{\par\textbf{#1}\quad #2}
+\newcommand{\examend}{\vspace{10pt}\examrule\begin{center}\bfseries 试题到此结束，请检查作答。\end{center}}
+\newcommand{\referencehead}{%
+  \clearpage
+  \begin{center}{\LARGE\bfseries 参考答案与评分标准}\end{center}
+  \examrule
+}
+\tikzset{examarr/.style={-{Latex[length=2mm]},semithick},
+  concept/.style={draw,minimum height=7mm,minimum width=10mm,inner sep=2pt,align=center,font=\small},
+  rate/.style={draw,diamond,aspect=1.35,inner sep=1pt,align=center,font=\small},
+  info/.style={examarr,densely dashed},
+  diagramlabel/.style={font=\small,inner sep=2pt}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[7pt]
+  {\large\bfseries 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}\\[10pt]
+  建议用时 120 分钟 \qquad 满分 100 分\\[4pt]
+  请在答题纸上作答。综合题须写出演算过程，图中注明箭头方向。
+  \vspace{5pt}
+  \examrule
+  \vspace{4pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{1.42cm}|}}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分}\\\hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100\\\hline
+    \textbf{得分} & & & & & & \\\hline
+  \end{tabular}
+\end{center}
+\BigQ{填空题（每空 1 分，共 10 分）}
+\SubQ 霍尔逻辑维从弄清问题、目标选择、系统综合开始，随后依次是\\
+\blank[1.85cm]、\blank[1.85cm]、\blank[1.85cm]、\blank[1.85cm]。
+
+\SubQ 按主要表达方式，着重描述要素关系的为\blank[2.3cm]，用方程表示数量关系的为\blank[2.3cm]，可按规则运行并开展试验的为\blank[2.3cm]。
+
+\SubQ 在 SD 的“421”结构中，两个基本变量是\blank[2.3cm]和\blank[2.3cm]，一个基本思想是\blank[2.3cm]。
+
+\examrule
+\BigQ{判断题（每小题 1 分，共 10 分）}
+正确的画“√”，错误的画“×”。
+\judges{
+\item 都江堰鱼嘴改变内江与外江之间的来水分配。\flag
+\item 只要系统的组成要素相同，系统对外产生的功能就相同。\flag
+\item 人工系统的目的可用来检验其运行结果是否符合设计意图。\flag
+\item 香农的信息论主要研究机器和生物体如何借助反馈实现控制。\flag
+\item 贝尔实验室的系统工程部门可以把网络运行中的问题反馈给研究部门。\flag
+\item 笛卡儿把问题分解后，只需检查各局部答案各自是否正确。\flag
+\item 模型化时应根据分析目的保留与问题相关的主要因素。\flag
+\item 两个要素能够彼此到达，就应在 ISM 中分到上下两级。\flag
+\item 改变仿真模型的输入条件，可以比较系统在不同情境下的表现。\flag
+\item 某方案费用最低，就足以认定其系统评价结果最好。\flag
+}
+\clearpage
+\BigQ{简答题（每小题 10 分，共 20 分）}
+\SubQ 画出讲义的系统分析（SA）基本过程图，标出三个分析阶段与评价分支。列出三个必经环节。某方案仿真后未达到服务目标，说明应回查什么，并举一项可据此采取的调整。
+
+\SubQ 给出课程中的系统定义。以田忌赛马为例，说明案例中的要素、结构变化及功能结果，并概括结构与功能的关系。
+
+\examrule
+\BigQ{综合题（每小题 15 分，共 30 分）}
+\Part{（1）解释结构模型（ISM）}
+某设备维保流程包含六项任务，直接影响关系如下。
+行列按要素编号排列，\(a_{ij}=1\) 表示 \(S_i\) 直接影响 \(S_j\)。
+\[ A=\begin{bmatrix}0&0&0&0&0&0\\
+1&0&0&0&0&0\\
+0&1&0&0&0&0\\
+0&1&0&0&0&0\\
+1&0&0&0&0&0\\
+0&1&1&1&1&0\end{bmatrix}.\]
+\parts{
+\item {\small\bfseries（4 分）}写出求可达矩阵的布尔运算规则，并计算 \(M\)。
+\item {\small\bfseries（5 分）}用可达集、先行集及其交集，判定区域并从上到下划分层级。
+\item {\small\bfseries（6 分）}写出骨架矩阵（注明行列顺序），画多级递阶有向图。说明为什么应删除 \(S_6\to S_2\)，以及为什么 \(S_6\to S_5\) 跨级仍应保留。
+}
+\clearpage
+\answerheading{四、综合题（续）}
+\Part{（2）系统动力学（SD）}
+某零件库期初有 64 件，期望库存为 96 件，每天固定领用 8 件。每天按期初信息订货。订货率等于当天的领用率加上库存缺口除以 2 天所得的调整量。订货即时入库。库存缺口为期望库存减去实有库存。以 1 天为步长，用每步开始时的状态计算本步各速率。
+\parts{
+\item {\small\bfseries（5 分）}画库存流图，标明水准、速率、辅助量及实物流向和信息联系，指出库存差额回路的极性。
+\item {\small\bfseries（5 分）}建立离散仿真方程，写明初值和常量。等价的 DYNAMO 写法亦可。
+\item {\small\bfseries（5 分）}求第 0 至第 4 天的库存及前四期入库率，画库存曲线并说明趋势。
+}
+\examrule
+\BigQ{论述题（共 30 分）}
+\Part{从丁渭修宫到校园道路改造}
+丁渭修宫把取土、运料和处理废墟联结起来。某校改造道路也要安排挖填方、材料运输和施工废料处置，还须维持消防通行与上课秩序。请用系统工程的观点分析。
+\parts{
+\item {\small\bfseries（6 分）}概括丁渭方案的三项安排及其衔接关系。
+\item {\small\bfseries（8 分）}界定校园项目的系统边界，指出可协同的工序以及必须遵守的约束。
+\item {\small\bfseries（8 分）}提出两种可比较的组织方案，说明如何从整体目标评价方案。
+\item {\small\bfseries（8 分）}说明施工中怎样收集信息、协调人员并及时修正方案。
+}
+\examrule
+\begingroup\small
+\setlength{\parskip}{2pt}
+\setlist[enumerate]{leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\noindent{\normalsize\bfseries 附加练习（10 分，单独计分）\quad 用元素、关系和功能解释系统}\par
+某学校使用原来的教师和实验室，把各班独立预约改为共享排课，并把实验考核从笔试改为现场操作。学校希望更多学生能独立完成实验。\par
+\parts{
+\item {\small\bfseries（3 分）}从这个案例各举一例，说明什么是系统元素、关系和功能。
+\item {\small\bfseries（4 分）}指出哪两项关系发生变化，各说明它怎样影响实验教学。
+\item {\small\bfseries（3 分）}给出两项可观测的数据，用于检验实际功能是否向预期目标改善。
+}
+\par\endgroup
+
+\examend
+
+\end{document}

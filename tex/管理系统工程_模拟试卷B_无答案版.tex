@@ -1,0 +1,160 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 编译两遍以更新总页数。
+\def\PaperLabel{B}
+\newif\ifsolutions
+\solutionsfalse
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.8cm,headheight=16pt]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem,xcolor,fancyhdr,lastpage}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={管理系统工程 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程 · 模拟试卷\PaperLabel}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{leftmargin=2.0em,labelsep=.5em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\blank}[1][2.3cm]{\underline{\hspace{#1}}}
+\newcommand{\examrule}{\par\noindent\rule{\linewidth}{0.6pt}\par}
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{\par\stepcounter{bigq}\vspace{7pt}{\large\bfseries \chinese{bigq}、#1}\par\vspace{2pt}}
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{\par\stepcounter{subq}\noindent\textbf{（\arabic{subq}）}\ignorespaces}
+\newcommand{\Part}[1]{\par\vspace{4pt}{\bfseries #1}\par}
+\newcommand{\pts}[1]{\nobreak\hfill\mbox{\small（#1 分）}}
+\newcommand{\flag}{\nobreak\hfill\mbox{（\hspace{1.4em}）}}
+\newcommand{\answerheading}[1]{{\large\bfseries #1}\par\vspace{2pt}}
+\newtcolorbox{answerbox}[1]{
+  breakable,colback=black!3,colframe=black!52,colbacktitle=black!10,coltitle=black,
+  fonttitle=\bfseries,title={#1},boxrule=.45pt,arc=0pt,left=7pt,right=7pt,
+  top=4pt,bottom=4pt,before skip=7pt,after skip=6pt
+}
+\newcommand{\judges}[1]{\begin{enumerate}[label=\arabic*.]#1\end{enumerate}}
+\newcommand{\judgek}[1]{\begin{enumerate}[label=\arabic*.,itemsep=0pt,topsep=0pt]#1\end{enumerate}}
+\newcommand{\parts}[1]{\begin{enumerate}[label=(\arabic*)]#1\end{enumerate}}
+\newcommand{\scored}[2]{\par\textbf{#1}\quad #2}
+\newcommand{\examend}{\vspace{10pt}\examrule\begin{center}\bfseries 试题到此结束，请检查作答。\end{center}}
+\newcommand{\referencehead}{%
+  \clearpage
+  \begin{center}{\LARGE\bfseries 参考答案与评分标准}\end{center}
+  \examrule
+}
+\tikzset{examarr/.style={-{Latex[length=2mm]},semithick},
+  concept/.style={draw,minimum height=7mm,minimum width=10mm,inner sep=2pt,align=center,font=\small},
+  rate/.style={draw,diamond,aspect=1.35,inner sep=1pt,align=center,font=\small},
+  info/.style={examarr,densely dashed},
+  diagramlabel/.style={font=\small,inner sep=2pt}}
+\newcommand{\stockplot}[2]{%
+  \begin{tikzpicture}[x=1.24cm,y=.042cm]
+    \draw[examarr] (0,0)--(4.72,0) node[right,diagramlabel] {时间（天）};
+    \draw[examarr] (0,0)--(0,108) node[above,diagramlabel] {库存（件）};
+    \foreach \x in {0,...,4}{
+      \draw (\x,0)--(\x,-2) node[below,diagramlabel] {\x};
+    }
+    \foreach \y/\value in {10/#1,30/\ticktwo,50/\tickthree,70/\tickfour,90/\tickfive}{
+      \draw (-.06,\y)--(0,\y) node[left=.8mm,diagramlabel] {\value};
+    }
+    \draw[dashed] (0,90)--(4.35,90) node[right,diagramlabel] {期望库存};
+    \draw[semithick,mark=*,mark size=1.65pt] plot coordinates {#2};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[7pt]
+  {\large\bfseries 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}\\[10pt]
+  建议用时 120 分钟 \qquad 满分 100 分\\[4pt]
+  请在答题纸上作答。综合题须写出演算过程，图中注明箭头方向。
+  \vspace{5pt}
+  \examrule
+  \vspace{4pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{1.42cm}|}}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分}\\\hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100\\\hline
+    \textbf{得分} & & & & & & \\\hline
+  \end{tabular}
+\end{center}
+\BigQ{填空题（每空 1 分，共 10 分）}
+\SubQ 霍尔三维结构的时间维包括以下七个工作阶段\\
+\blank[1.8cm]、拟定方案、\blank[1.8cm]、生产阶段、\blank[1.8cm]、运行阶段、\blank[1.8cm]。
+
+\SubQ 讲义归纳的定义认为，系统工程是用来\\
+\blank[1.45cm]、\blank[1.45cm]、\blank[1.45cm]一个大规模复杂系统所需思想、程序、方法的总和。
+
+\SubQ 请填写三位学者所代表的“老三论”\\
+\blank[2.2cm]（维纳）、\blank[2.2cm]（香农）、\blank[2.2cm]（贝塔朗菲）。
+
+\examrule
+\BigQ{判断题（每小题 1 分，共 10 分）}
+正确的画“√”，错误的画“×”。
+\judges{
+  \item 对于人造系统，目的性是理解其构成和运行的一项基本属性。\flag
+  \item 丁渭修宫时，取土、运料和回填三项任务各自选址、独立实施。\flag
+  \item 阿波罗计划的管理只涉及运载火箭研制，无须协调通信、测控等配套系统。\flag
+  \item 笛卡尔方法要求对分解后解决的各部分进行综合检验。\flag
+  \item 曼哈顿计划以并行探索和集中统筹应对技术路线的不确定性。\flag
+  \item 在 ISM 中，只要 \(S_i\) 能通过中间要素到达 \(S_j\)，邻接矩阵的 \(a_{ij}\) 就一定是 1。\flag
+  \item 库存量和每日入库率都是水准变量。\flag
+  \item 流图中的信息箭头可以表示库存量对订货决策的影响。\flag
+  \item 系统评价的标准可以反映决策者对不同目标的价值取向。\flag
+  \item 系统分析只在认识问题阶段考察系统环境。\flag
+}
+\clearpage
+\BigQ{简答题（每小题 10 分，共 20 分）}
+\SubQ 从适用对象、核心思路、基本方法三个方面比较霍尔三维结构与切克兰德方法论，写出一项共同点。某医院同时面临“技术参数已知的管网改造”和“医护与患者对挂号流程有不同诉求”两项任务，说明两项任务各宜优先采用哪种方法论及理由。
+
+\SubQ 针对医院门诊排队问题，分别说明结构模型、数学模型、仿真模型可以表达什么，各举一个具体例子。再写出建立并检验模型的至少四个有先后关系的环节。
+
+\examrule
+\BigQ{综合题（每小题 15 分，共 30 分）}
+\Part{（1）解释结构模型（ISM）}
+某系统有 6 个要素，邻接矩阵 \(A\) 的行、列按 \(S_1,\ldots,S_6\) 排列。\(a_{ij}=1\) 表示 \(S_i\) 直接影响 \(S_j\)。请按 ISM 规范方法完成建模。
+\[
+A=\begin{bmatrix}
+0&1&1&0&0&1\\
+0&0&0&1&0&0\\
+0&0&0&1&1&0\\
+0&0&0&0&0&1\\
+0&0&0&0&0&1\\
+0&0&0&0&0&0
+\end{bmatrix}.
+\]
+\parts{
+  \item 写出布尔运算求可达矩阵的规则，并求 \(M\)。\pts{4}
+  \item 根据可达集、先行集及其交集判定区域数，逐级给出从上到下的层次。\pts{5}
+  \item 指出是否有强连接要素组以及应删除的冗余关系，写出骨架矩阵（注明行列顺序），绘制多级递阶有向图。\pts{6}
+}
+\clearpage
+\answerheading{四、综合题（续）}
+\Part{（2）系统动力学（SD）}
+某仓库的期望实物库存为 160 件。初始实物库存 80 件，初始在途库存 40 件。订单下达后进入在途库存，到货时由在途库存转入实物库存。每期订货率由期初的实物库存缺口除以 4 天得到，缺口等于期望实物库存减去实际实物库存。每期到货率由期初在途库存除以 2 天得到。模拟期间无领用。以 1 天为步长，所有速率均用该步开始时的状态计算。
+\parts{
+  \item 画出库存流图，标明两个水准变量、速率变量及相应的流向，指出由实物库存差额触发的反馈回路及其极性。\pts{5}
+  \item 建立离散仿真方程，写明初值和参数。\pts{5}
+  \item 计算第 \(0\) 至 \(4\) 天各时点的实物库存与在途库存，画出实物库存曲线并描述这四天的变化。\pts{5}
+}
+
+\examrule
+\BigQ{论述题（共 30 分）}
+\Part{都江堰的系统结构与运行维护}
+都江堰需要统筹引水灌溉、防洪、排沙等需求。设某灌区拟借鉴其工程思想，面对季节性来水变化和河道淤积，制定一套长期运行与维护方案。
+\parts{
+  \item 说明鱼嘴、飞沙堰、宝瓶口的主要功能及其配合关系。\pts{8}
+  \item 从系统边界、开放性和环境适应性出发，解释丰枯变化、泥沙和灌溉需求如何影响系统运行。\pts{8}
+  \item 结合系统分析，提出两种可比较的运维方案，说明要采集哪些信息、按什么指标评价以及如何处理目标冲突。\pts{8}
+  \item 结合霍尔时间维中的运行与更新阶段，提出可执行的监测、维护和调整安排，并明确参与方的职责。\pts{6}
+}
+\examend
+
+\end{document}

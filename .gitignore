@@ -1,0 +1,12 @@
+# 打包产物（冗余，不入库）
+*.zip
+
+# 内部项目数据 / 记忆，不发布
+.workbuddy/
+管理系统工程_md/
+
+# 操作系统/编辑器杂项
+Thumbs.db
+.DS_Store
+desktop.ini
+*.swp

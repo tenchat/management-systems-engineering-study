@@ -1,0 +1,360 @@
+\documentclass[12pt, a4paper]{article}
+
+% ---- 中文支持 ----
+\usepackage[UTF8]{ctex}
+
+% ---- 数学 ----
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+
+% ---- 页面布局 ----
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+
+% ---- 表格 ----
+\usepackage{booktabs, array, multirow, makecell}
+\usepackage{tabularx}
+
+% ---- 页眉页脚 ----
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程·期末模拟试题（二）}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+
+% ---- 计数器与样式 ----
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ---- 填空线 ----
+\newcommand{\blank}[1]{\underline{\hspace{#1}}}
+
+% ---- 答案盒子 ----
+\newtcolorbox{answerbox}[1][]{
+  breakable,
+  colback=gray!6,
+  colframe=gray!50,
+  fonttitle=\bfseries\small,
+  title=参考答案,
+  #1
+}
+
+% ---- 题号格式 ----
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{%
+  \stepcounter{bigq}%
+  \vspace{6pt}%
+  \noindent{\large\bfseries 第\chinese{bigq}大题\quad #1}%
+  \vspace{4pt}\par
+}
+
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{%
+  \stepcounter{subq}%
+  \noindent\textbf{（\arabic{subq}）}\quad
+}
+
+% 分隔线
+\newcommand{\examrule}{\noindent\rule{\linewidth}{0.6pt}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[8pt]
+  {\large\bfseries 期末模拟试题（二）}\\[8pt]
+  {\small 含参考答案与评分标准}\\[14pt]
+  \begin{tabular}{lll}
+    考试时间：120 分钟 & \quad & 满分：100 分 \\[4pt]
+    \multicolumn{3}{l}{注意事项：请将答案写在答题纸指定区域，写在本卷上无效。}
+  \end{tabular}
+  \vspace{6pt}
+
+  \examrule
+
+  \vspace{6pt}
+  \begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分} \\
+    \hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100 \\
+    \hline
+    \textbf{得分} & & & & & & \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\vspace{10pt}
+\examrule
+\vspace{6pt}
+\BigQ{填空题（每空 1 分，共 10 分）}
+
+\SubQ 系统的形式化描述为 $S=\langle A,R\rangle$，其中 $A$ 表示 \blank{2.1cm}，$R$ 表示 \blank{2.1cm}，且 $A$ 中不存在相对于 $R$ 的孤立元。
+
+\vspace{6pt}
+\SubQ 系统思想的演变经历了古代朴素唯物主义、\blank{1.9cm} 和辩证唯物主义三个阶段，整体上是「从经验到哲学再到 \blank{1.9cm}」的过程。
+
+\vspace{6pt}
+\SubQ 霍尔三维结构时间维的七个阶段中，位于「生产阶段」之后、「运行阶段」之前的是 \blank{1.9cm}；最后一个阶段是 \blank{1.9cm}。
+
+\vspace{6pt}
+\SubQ 系统动力学的四个基本要素是状态、信息、决策和 \blank{1.9cm}；两个基本变量是水准变量 L 和 \blank{2.1cm}。
+
+\vspace{6pt}
+\SubQ ISM 中，可达矩阵里行、列元素值分别完全相同的两个要素构成 \blank{1.9cm} 关系；骨架矩阵的计算式为 $A'=$ \blank{2.3cm}。
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{判断题（每小题 1 分，共 10 分；正确打「√」，错误打「×」）}
+
+\SubQ 田忌赛马中马的数量与质量都没有改变，仅改变出场顺序（结构），比赛结果就由 0:3 变为 2:1。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 丁渭修宫「一举三役济」的巧妙之处，是把取土、运输、清理废墟三个子目标放到同一个结构里一次性解决，而不是分别优化。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 1940 年美国兰德公司首次提出「系统工程」名称，1945 年贝尔电话实验室发明了系统分析方法。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 切克兰德方法论的核心不是寻求最优化，而是「调查、比较」或者说学习，从模型与现状的比较中寻求改善途径。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 系统仿真方法基本分为连续系统仿真与离散（事件）系统仿真两大类，系统动力学就等同于其中的连续系统仿真。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 在反馈控制回路中，两个水准（L）变量之间或两个速率（R）变量之间不能直接相连。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 简单库存控制系统是一阶正反馈回路，库存量会随时间持续加速增长。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 系统评价的本质是对系统要素的层次结构进行评判，属于 ISM 综合分析阶段的工作。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 曼哈顿计划由科学界主导而非军方主导，格罗夫斯负责科学核心、奥本海默负责行政管理。（\blank{1.0cm}）
+
+\vspace{4pt}
+\SubQ 「满意性」观点认为复杂系统目标多且可能互相冲突，不一定追求真正的最优，各方认为满意即可。（\blank{1.0cm}）
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{简答题（每小题 10 分，共 20 分）}
+
+\SubQ（10 分）写出 ISM 实用化方法的 6 个步骤与规范方法的 4 个阶段，并默写规范方法的矩阵变换主线，说明每一步对应的操作。
+
+\vspace{10pt}
+\SubQ（10 分）写出系统仿真的实质（三条）与作用（四条），并说明系统动力学为什么把社会系统当作「非线性（多重）信息反馈系统」来研究。
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{综合题（每小题 15 分，共 30 分）}
+
+\SubQ（15 分）已知某系统由 6 个要素 $S_1,\ldots,S_6$ 组成，邻接矩阵（行影响列）如下。试用 ISM 规范方法：\textcircled{1}求可达矩阵 $M$；\textcircled{2}列出各要素的可达集、先行集与共同集；\textcircled{3}判断区域是否可分；\textcircled{4}作级位划分；\textcircled{5}给出骨架矩阵的提取思路、最终分级结果与多级递阶有向图（可用文字描述有向弧）。
+\[
+A=\begin{bmatrix}
+0&1&1&0&0&0\\
+0&0&0&1&0&0\\
+0&0&0&1&0&0\\
+0&0&0&0&1&0\\
+0&0&0&0&0&0\\
+0&0&0&0&1&0
+\end{bmatrix}
+\]
+
+\vspace{16pt}
+\SubQ（15 分）某仓库期望库存 $Y=5000$ 件，初始库存 $I=1000$ 件，订货调整时间 $Z=4$ 周，仿真步长 $DT=1$ 周。库存差额 $D=Y-I$，订货（入库）速率 $R_1=D/Z$，库存量按 $R_1$ 逐期累积。
+要求：\textcircled{1}画出因果回路图、标注极性并判断回路性质；\textcircled{2}区分 L、R、A、C、N 变量；\textcircled{3}写出完整的 DYNAMO 方程组；\textcircled{4}演算 $t=0,1,2,3$ 各时刻的 $I$、$D$、$R_1$ 并描述输出曲线；\textcircled{5}若进一步考虑「途中存货量 $G$」与「交货延迟 $W$」，说明系统变为几阶，并写出新增的变量与方程。
+
+\vspace{10pt}
+\examrule
+
+% ---------------------------------------------------------------
+\BigQ{论述题（30 分）}
+
+\noindent 用文字描述「系统 $\to$ 系统工程 $\to$ 方法论 $\to$ 结构模型 $\to$ 仿真 $\to$ 应用」这条课程主线，说明每一环节解决什么问题、彼此如何衔接；重点比较 ISM 与 SD 对「反馈」的不同处理，并结合一个课程案例说明为什么社会经济系统既需要层次结构分析，又需要动态仿真。要求：概念准确、对比清晰、案例与结论对应。
+
+\vspace{18pt}
+\vspace{16pt}
+\examrule
+\vspace{4pt}
+\begin{center}
+  {\large\bfseries ——试题到此结束，请认真检查——}
+\end{center}
+\vspace{4pt}
+\examrule
+\newpage
+\setcounter{bigq}{0}
+
+\begin{center}
+  {\LARGE\bfseries 参考答案与评分标准}
+\end{center}
+\vspace{8pt}
+\examrule
+\vspace{4pt}
+\BigQ{填空题参考答案}
+
+\begin{answerbox}
+
+\noindent\textbf{1.} $A$：系统全部元素构成的集合；$R$：所有（元素间）关系的集合。\par
+\noindent\textbf{2.} 形而上学（自然观）；科学（从思辨到定性再到定量）。\par
+\noindent\textbf{3.} 安装阶段；更新阶段。\par
+\noindent\textbf{4.} 行动；速率变量 R（Rate）。\par
+\noindent\textbf{5.} 强连接（回路集，要素间具有替换性）；$M''(L)-I$。\par
+\vspace{3pt}
+\noindent 每空 1 分，共 10 分。第 5 题第二空写「剔除超级二元关系后的矩阵减去单位矩阵」同样给分。
+
+\end{answerbox}
+
+% ---------------------------------------------------------------
+\BigQ{判断题参考答案}
+
+\begin{answerbox}
+
+\begin{tabular}{c|c|p{10.6cm}}
+\hline
+题号 & 判断 & 依据与订正 \\
+\hline
+1 & √ & 要素不变、只改变结构即可改变功能与结果，说明功能对结构有极大依赖性。 \\
+2 & √ & 挖路取土烧砖、引水成路运料、填沟复路处理废墟，三环节环环紧扣。 \\
+3 & × & 1940 年美国贝尔电话实验室首次提出「系统工程」名称；1945 年美国兰德公司发明系统分析方法，两者被颠倒了。 \\
+4 & √ & 切克兰德追求「可行且满意」，核心是调查、比较或学习，是对霍尔方法论的修正。 \\
+5 & × & 连续 / 离散是两类基本方法；系统动力学与蒙特卡洛方法是在此基础上用于社会经济、管理系统仿真的特殊有效方法，不等同于连续仿真。 \\
+6 & √ & 两个 L 或两个 R 不能直接相连；为降低阶次还应尽量减少回路中 L 变量的个数。 \\
+7 & × & 简单库存控制是一阶\textbf{负}反馈，库存逐步趋向期望库存；持续加速增长是简单人口问题（一阶正反馈）的行为。 \\
+8 & × & 系统评价的本质是对对象的\textbf{价值}进行评判，处于系统分析的综合分析部分；层次结构划分属于 ISM。 \\
+9 & × & 曼哈顿计划由军方主导：格罗夫斯任军方主管，奥本海默是科学核心，题干把两者对调了。 \\
+10 & √ & 多目标冲突（如「物美价廉」）下最优化并非易事，大家认为满意即可。 \\
+\hline
+\end{tabular}
+
+\vspace{4pt}
+\noindent 每小题 1 分，共 10 分。
+
+\end{answerbox}
+
+% ---------------------------------------------------------------
+\BigQ{简答题参考答案与评分建议}
+
+\begin{answerbox}
+
+\noindent\textbf{1.（10 分）}\par
+实用化 6 步：\textcircled{1}找出主要因素，用方格图（V / A / X）判定要素间直接（相邻）影响关系；\textcircled{2}考虑传递性，建立可达矩阵（布尔矩阵）；\textcircled{3}考虑强连接关系，只保留代表要素，形成缩减矩阵 $M'$；\textcircled{4}对 $M'$ 层次化处理（按每行「1」的个数由少到多重排成下三角阵，再从左上到右下依次分解最大阶单位矩阵定层次）；\textcircled{5}绘制多级递阶有向图（分层排布、补回被缩减要素、自下而上连弧、补越级关系）；\textcircled{6}直接转换为解释结构模型。\par
+规范方法 4 阶段：区域划分 $\to$ 级位划分 $\to$ 提取骨架矩阵 $\to$ 绘制多级递阶有向图。\par
+矩阵变换主线：$M\to M(P)$（区域划分，块对角）$\to M(L)$（级位划分，区域块三角）$\to M'(L)$（强连接要素缩减）$\to M''(L)$（剔除超级二元关系）$\to A'=M''(L)-I$（去掉自身关系）$\to D(A')$（绘图）。\par
+评分建议：实用化 6 步 3 分；规范 4 阶段 3 分；矩阵主线 4 分（每步及其操作合计给分，答出 5 条以上且逻辑自洽即可满分）。
+
+\vspace{6pt}
+\noindent\textbf{2.（10 分）}\par
+实质三条：\textcircled{1}对系统问题求数值解的计算技术，尤其当系统无法通过建立数学模型求解时能有效处理；\textcircled{2}一种人为的试验手段，不依据实际环境，而在作为实际系统映像的系统模型及相应「人造」环境下进行（这是仿真的主要功能）；\textcircled{3}可以比较真实地描述系统的运行、演变及发展过程。\par
+作用四条：仿真过程也是实验与系统收集、积累信息的过程（复杂随机问题常是唯一令人满意的信息提供方法）；可对难以建立物理模型与数学模型的对象系统解决预测、分析、评价问题；可把复杂系统分解成若干子系统便于分析；能启发新思想或新策略、暴露原系统隐藏的问题。\par
+SD 的依据：SD 的研究对象是社会系统，其三个结构特点为抉择性（具有决策环节，人与信息）、自律性（具有反馈环节）、非线性（具有延迟环节）；社会经济系统还具有多重反馈、反直观性、时滞效应、不适合直接试验等特点，故 SD 把社会系统当作非线性（多重）信息反馈系统来研究，用流图与 DYNAMO 方程刻画结构、功能与行为之间的动态关系。\par
+评分建议：实质 3 分、作用 3 分、SD 结构特点与核心判断 4 分。
+
+\end{answerbox}
+
+% ---------------------------------------------------------------
+\BigQ{综合题参考答案与评分建议}
+
+\begin{answerbox}
+
+\noindent\textbf{1.（15 分）ISM 规范方法}\par
+\textbf{\textcircled{1} 可达矩阵。} 由 $M=(A+I)^r$ 按布尔代数迭代，$(A+I)^3=(A+I)^4$，故
+\[
+M=(A+I)^3=\begin{bmatrix}
+1&1&1&1&1&0\\
+0&1&0&1&1&0\\
+0&0&1&1&1&0\\
+0&0&0&1&1&0\\
+0&0&0&0&1&0\\
+0&0&0&0&1&1
+\end{bmatrix}
+\]
+\textbf{\textcircled{2} 三个集合}（以要素下标表示）：
+\begin{center}
+\begin{tabular}{c|l|l|l}
+\hline
+$S_i$ & $R(S_i)$ & $A(S_i)$ & $C(S_i)$ \\
+\hline
+$S_1$ & $\{1,2,3,4,5\}$ & $\{1\}$ & $\{1\}$ \\
+$S_2$ & $\{2,4,5\}$ & $\{1,2\}$ & $\{2\}$ \\
+$S_3$ & $\{3,4,5\}$ & $\{1,3\}$ & $\{3\}$ \\
+$S_4$ & $\{4,5\}$ & $\{1,2,3,4\}$ & $\{4\}$ \\
+$S_5$ & $\{5\}$ & $\{1,2,3,4,5,6\}$ & $\{5\}$ \\
+$S_6$ & $\{5,6\}$ & $\{6\}$ & $\{6\}$ \\
+\hline
+\end{tabular}
+\end{center}
+起始集 $B(S)=\{S_1,S_6\}$。\par
+\textbf{\textcircled{3} 区域划分。} $R(S_1)\cap R(S_6)=\{1,2,3,4,5\}\cap\{5,6\}=\{5\}\ne\varnothing$，故两要素及其可达要素属于同一区域，区域不可分，$\prod(S)=P_1=\{S_1,\ldots,S_6\}$，$M(P)=M$。\par
+\textbf{\textcircled{4} 级位划分。} 按 $C(S_i)=R(S_i)$ 逐轮提取：$L_1=\{S_5\}$；去掉 $S_5$ 后 $L_2=\{S_4,S_6\}$；再去掉后 $L_3=\{S_2,S_3\}$；最后 $L_4=\{S_1\}$。\par
+\textbf{\textcircled{5} 骨架矩阵与递阶图。} 本题无强连接要素，故 $M'(L)=M(L)$；剔除越级的超级二元关系（$S_1\to S_4$、$S_1\to S_5$、$S_2\to S_5$、$S_3\to S_5$），只保留相邻级间的 $S_1\to S_2$、$S_1\to S_3$、$S_2\to S_4$、$S_3\to S_4$、$S_4\to S_5$、$S_6\to S_5$；再减单位矩阵得 $A'=M''(L)-I$。\par
+最终分级：第 1 级 $S_5$；第 2 级 $S_4,S_6$；第 3 级 $S_2,S_3$；第 4 级 $S_1$。多级递阶有向图为四层结构，有向弧自下而上：$S_1\to S_2$、$S_1\to S_3$；$S_2\to S_4$、$S_3\to S_4$；$S_4\to S_5$、$S_6\to S_5$。\par
+评分建议：可达矩阵 4 分；三个集合 3 分；区域与级位划分 4 分；骨架矩阵思路 2 分；分级与递阶图 2 分。
+
+\vspace{8pt}
+\noindent\textbf{2.（15 分）库存控制系统动力学}\par
+\textbf{\textcircled{1} 因果回路：} $R_1\xrightarrow{+} I$，$I\xrightarrow{-} D=Y-I$，$D\xrightarrow{+} R_1$，构成\textbf{负反馈（$-$）回路}，一阶负反馈，趋向期望库存。\par
+\textbf{\textcircled{2} 变量类型：} L：库存量 $I$；R：订货（入库）速率 $R_1$；A：库存差额 $D$；C：$Y=5000$、$Z=4$；N：$I=1000$。\par
+\textbf{\textcircled{3} DYNAMO 方程组：}
+\[
+\begin{aligned}
+\text{L}\quad & I.K = I.J + DT*(R1.JK) \\
+\text{N}\quad & I = 1000 \\
+\text{R}\quad & R1.KL = D.K/Z \\
+\text{A}\quad & D.K = Y - I.K \\
+\text{C}\quad & Z = 4 \\
+\text{C}\quad & Y = 5000
+\end{aligned}
+\]
+\textbf{\textcircled{4} 演算（$DT=1$）：}
+\begin{center}
+\begin{tabular}{c|ccc}
+\hline
+$t$ & $I$ & $D$ & $R_1$ \\
+\hline
+0 & 1000 & 4000 & 1000 \\
+1 & 2000 & 3000 & 750 \\
+2 & 2750 & 2250 & 562.5 \\
+3 & 3312.5 & 1687.5 & 421.875 \\
+\hline
+\end{tabular}
+\end{center}
+曲线：库存量单调上升、增幅递减，渐进趋向 5000；差额与订货速率按 $1-DT/Z=0.75$ 的比例衰减，属一阶负反馈的寻的行为。\par
+\textbf{\textcircled{5} 考虑交货延迟的扩展：} 系统由一阶变为\textbf{二阶负反馈}（含两个负反馈回路）。新增水准变量「途中存货量 $G$」（$L$）、速率变量「入库量 $R_2$」（$R$）与常量「交货延迟 $W$」（$C$，如 $W=10$），并给出 $G$ 的初值。方程组为
+\[
+\begin{aligned}
+\text{L}\quad & G.K = G.J + DT*(R1.KL - R2.JK) \\
+\text{L}\quad & I.K = I.J + DT*(R2.JK) \\
+\text{R}\quad & R1.KL = D/Z,\qquad R2.JK = G.K/W \\
+\text{A}\quad & D = Y - I.K \\
+\text{C}\quad & Y = 5000,\quad W = 10,\quad Z = 4,\quad I = 1000,\quad G = 10000
+\end{aligned}
+\]
+此时库存量可能出现振荡与超调，体现时滞（延迟环节）带来的反直观性。\par
+评分建议：回路图与极性 2 分；变量分类 2 分；方程组 4 分；演算与曲线 4 分；二阶扩展 3 分。
+
+\end{answerbox}
+
+% ---------------------------------------------------------------
+\BigQ{论述题评分要点}
+
+\begin{answerbox}
+
+\noindent 本题为开放性论述题，按要点给分，意思相近、逻辑自洽即可。\par
+\textbf{（1）全书主线（约 10 分）：} 系统是什么（第 2 讲：定义、六大属性、结构与功能、系统思想三阶段）$\to$ 系统工程是什么（第 3 讲：定义、老三论、六个基本观点、以人为本）$\to$ 怎么按程序做（第 4 讲：霍尔三维结构、切克兰德软系统方法论、SA 基本过程与系统评价）$\to$ 怎么把静态结构建出来（第 5 讲：ISM 的可达矩阵、区域与级位划分、多级递阶结构）$\to$ 怎么把动态行为仿出来（第 6 讲：SD 流图、DYNAMO 方程、正负反馈与仿真）$\to$ 在真实复杂系统中验证（曼哈顿计划、贝尔实验室、都江堰、港珠澳大桥、ISM 应用文献）。能说明「前一环节的输出是后一环节的输入」「结构性认识先于行为仿真」等衔接关系。\par
+\textbf{（2）ISM 与 SD 对反馈的处理（约 10 分）：} ISM 把要素关系层次化，建立多级递阶结构模型，是静态的、无反馈回路的层次结构，其缺点之一正是「级与级间不存在反馈回路」，且以推移律（传递性）假定为前提；SD 把社会系统当作非线性（多重）信息反馈系统，以因果回路图与流图刻画反馈，强调抉择性（决策环节）、自律性（反馈环节）、非线性（延迟环节），能表现时滞、反直观性与动态演化。二者一静一动、一层次一回路，互为补充。\par
+\textbf{（3）案例论证（约 6 分）：} 例如都江堰——鱼嘴、飞沙堰、宝瓶口可用 ISM 思路作层次结构与功能分解，而「无坝引水、自动调控」「分四六，平潦旱」体现的是水位—分流—排沙之间的负反馈与时滞，必须用 SD 的回路与延迟才能解释；又如社会经济系统具有多重反馈、反直观性、时滞、不适合直接试验，故既需要 ISM 明确要素层次，又需要仿真代替直接试验做政策分析。曼哈顿计划的并行策略与组织协同、贝尔实验室的系统集成亦可作论据。\par
+\textbf{（4）结构与条理（约 4 分）：} 主线完整、对比维度清晰、案例与结论对应、逻辑自洽。\par
+
+\end{answerbox}
+
+\end{document}

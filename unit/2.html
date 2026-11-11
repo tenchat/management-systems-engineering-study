@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二讲 系统与系统思想 · 管理系统工程复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; min-height:600px; }
+  .pdf-slot::before { content:'📄 加载中…'; display:flex; align-items:center; justify-content:center;
+    min-height:600px; color:#999; font-size:13px; letter-spacing:.5px;
+    border:1px dashed var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot.busy::before, .pdf-slot.loaded::before { content:none; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  /* 原件在线预览 */
+  .pdfjs-wrap { border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; overflow:hidden; }
+  .pdfjs-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:8px 14px; background:var(--blue-light); border-bottom:1px solid var(--border);
+    font-size:13px; color:var(--ink); }
+  .pdfjs-toolbar-group { display:flex; align-items:center; gap:6px; }
+  .pdfjs-btn { display:inline-flex; align-items:center; padding:4px 10px; background:var(--paper);
+    border:1px solid var(--border); border-radius:4px; cursor:pointer; font-size:13px;
+    color:var(--ink); font-family:inherit; text-decoration:none; }
+  .pdfjs-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .pdfjs-btn:disabled { opacity:.5; cursor:not-allowed; }
+  .pdfjs-info { color:var(--blue); font-weight:600; }
+  .pdfjs-container { width:100%; height:78vh; min-height:600px; overflow:auto;
+    background:var(--paper); text-align:center; }
+  .pdfjs-page-slot { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .pdfjs-page { display:block; max-width:100%; max-height:100%; width:auto; height:auto;
+    box-shadow:0 1px 4px rgba(0,0,0,.08); background:#fff; }
+  .pdfjs-loading { display:flex; align-items:center; justify-content:center; height:78vh;
+    min-height:600px; color:#999; font-size:13px; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdfjs-container, .pdfjs-loading { height:60vh; min-height:400px; }
+    .pdf-slot::before { min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+    .exam-banner, .exam-legend { flex-direction:column; align-items:flex-start; }
+  }
+  /* ── 考点星级 ── */
+  .star { font-weight:700; letter-spacing:1px; white-space:nowrap; }
+  .star.s3 { color:var(--red); }
+  .star.s2 { color:var(--gold); }
+  .star.s1 { color:#8a8073; }
+  .exam-banner { background:var(--red-light); border-left:4px solid var(--red); border-radius:0 6px 6px 0;
+    padding:11px 16px; margin:0 0 20px; font-size:13.5px; color:#7a1c12; display:flex; gap:10px;
+    flex-wrap:wrap; align-items:center; }
+  .exam-banner strong { color:var(--red); }
+  .exam-legend { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 16px; }
+  .exam-legend div { background:var(--paper); border:1px solid var(--border); border-radius:6px;
+    padding:8px 13px; font-size:12.5px; line-height:1.7; }
+  table.exam-table th:nth-child(2), table.exam-table td:nth-child(2) { white-space:nowrap; }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Management Systems Engineering · Lecture 2</div>
+  <h1>第二讲 系统与系统思想</h1>
+  <div class="subtitle">系统定义与属性 · 系统分类 · 结构与功能 · 系统思想的演变</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="exam" onclick="switchTab('exam')">🎯 考点星级</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🧭 专题内容</div>
+  <div class="nav-tab" data-tab="cases" onclick="switchTab('cases')">🏛 经典案例</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="keypoints" onclick="switchTab('keypoints')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="exam-banner"><span class="star s3">★★★</span><strong>必考核心 5 项</strong><span class="star s2">★★</span><span>重点掌握 2 项</span><span class="star s1">★</span><span>了解 1 项</span></div>
+
+  <div class="sec-title">本讲知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">第二讲 · 系统与系统思想</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">1. 系统的概念和属性</div><ul class="branch-body">
+        <li>贝塔朗菲、钱学森的定义</li><li>六大属性：集合、目的、相关、整体、层次、环境适应</li>
+        <li>形式化描述 S = &lt;A, R&gt;</li><li>系统科学的基本命题：世界皆系统</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">2. 系统分类</div><ul class="branch-body">
+        <li>按自然属性 / 与环境关系 / 所处状态 / 形态</li>
+        <li>按自然发展层次 / 规模 / 结构简单与否</li>
+        <li>简单系统 → 简单巨系统 → 复杂巨系统</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">3. 系统的结构和功能</div><ul class="branch-body">
+        <li>结构＝内在组织方式（内部秩序）</li><li>功能＝外在活动形式（外部秩序）</li>
+        <li>功能对结构有极大依赖性，又有相对独立性</li><li>田忌赛马：结构改变、结果改变</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">4. 系统思想</div><ul class="branch-body">
+        <li>古代朴素唯物主义 → 形而上学 → 辩证唯物主义</li>
+        <li>丁渭修宫：一举三役济</li><li>系统思维 vs 传统思维五点区别</li>
+        <li>20 世纪中期：定量化 + 电子计算机</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="sec-title">复习抓手</div>
+  <div class="card"><ul class="styled">
+    <li>两条定义要能对照复述，尤其是钱学森定义中「又是它所从属的更大系统的组成部分」这一<strong>层次性</strong>含义。</li>
+    <li>六大属性要与田忌赛马、丁渭修宫两个案例对应起来，不要只背名词。</li>
+    <li>系统思想演化的三阶段与「先见森林再见树木 → 只见树木不见森林 → 只见森林不见树木」的图示（第 25 页）是高频简答点。</li>
+  </ul></div>
+
+</div>
+
+<div class="section" id="section-exam">
+
+<div class="sec-title">考点等级</div>
+<div class="exam-legend">
+<div><span class="star s3">★★★</span> 必考核心 · 论述、综合、填空高频，必须能默写与运用</div>
+<div><span class="star s2">★★</span> 重点掌握 · 简答、判断，要求表述准确</div>
+<div><span class="star s1">★</span> 了解 · 常识与背景，能辨识即可</div>
+</div>
+  <div class="sec-title">考点清单</div>
+<table class="exam-table"><tr><th>考点</th><th>等级</th><th>题型</th><th>掌握要求</th></tr>
+<tr><td>系统的定义与对系统的理解</td><td><span class="star s3">★★★</span></td><td>论述 / 填空</td><td>面对复杂事物第一反应视为系统，并说明如何理解与拆解</td></tr>
+<tr><td>系统的六大属性</td><td><span class="star s3">★★★</span></td><td>填空 / 简答</td><td>逐条默写，能结合实例判断</td></tr>
+<tr><td>系统结构与功能的关系</td><td><span class="star s3">★★★</span></td><td>论述 / 判断</td><td>功能对结构有极大依赖性又存在相对独立性；结构改变而要素不变</td></tr>
+<tr><td>田忌赛马与丁渭修宫</td><td><span class="star s3">★★★</span></td><td>论述 / 判断</td><td>马阵 A 与马阵 B 的 0:3 与 2:1；一举三役济、省费以亿万计</td></tr>
+<tr><td>系统思想演变三阶段</td><td><span class="star s3">★★★</span></td><td>简答 / 论述</td><td>经验 → 哲学 → 科学；古代朴素唯物主义 → 形而上学 → 辩证唯物主义；思辨 → 定性 → 定量</td></tr>
+<tr><td>系统分类</td><td><span class="star s2">★★</span></td><td>填空 / 判断</td><td>按规模分小型、中型、大型、巨型；简单系统与复杂系统、简单巨系统、复杂巨系统</td></tr>
+<tr><td>系统思维与传统思维五点区别</td><td><span class="star s2">★★</span></td><td>简答</td><td>从总体到局部、先见森林再见树木等对照</td></tr>
+<tr><td>人与自然关系的演变、支点与杠杆</td><td><span class="star s1">★</span></td><td>了解</td><td>技术改造自然并反向作用于人类</td></tr>
+</table>
+  <div class="sec-title">必考精讲</div>
+<div class="sec-title">系统的结构与功能</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">系统的结构</div><div class="def">系统诸要素相互联系与作用的内在组织方式，或称<em>内部的秩序</em>。</div></div>
+    <div class="concept-item"><div class="term">系统的功能</div><div class="def">系统同环境相互联系与作用的外在活动形式，或称<em>外部的秩序</em>。</div></div>
+  </div>
+  <div class="alert alert-red"><strong>核心结论：</strong>系统的功能对其结构有着极大依赖性，同时又存在相对独立性。田忌与齐王赛马中，马的数量和质量都没改变，只改变出场顺序，结果由 0:3 变为 2:1——启示是要不断变阵、改变结构。</div>
+  <div class="sec-title">田忌赛马的两种马阵</div>
+  <table><tr><th>马阵</th><th>齐王出场</th><th>田忌出场</th><th>结果</th></tr>
+    <tr><td>A</td><td>上马 1、中马 1、下马 1</td><td>上马 2、中马 2、下马 2</td><td>0 : 3</td></tr>
+    <tr><td>B</td><td>上马 1、中马 1、下马 1</td><td>下马 2、上马 2、中马 2</td><td>2 : 1</td></tr>
+  </table>
+  <div class="sec-title">丁渭修宫：三个难题一个方案</div>
+  <div class="card"><p>北宋真宗时期皇宫失火，丁渭主持修复，面临三大难题：如何就近取土烧砖、如何运输建筑材料、如何清理废墟。</p>
+    <ol class="styled"><li>挖路取土就近烧砖，引河水形成水路。</li><li>利用水路运输大型建筑材料。</li><li>填沟复路处理废墟。</li></ol>
+    <p>三个环节环环紧扣、巧妙结合，可谓<strong>一举三役济</strong>、<strong>省费以亿万计</strong>。分别解决三个难题，成本与工期都会大幅增加。</p></div>
+  <div class="sec-title">系统思想的三条演化线</div>
+  <div class="flow"><span>经验</span><i>→</i><span>哲学</span><i>→</i><span>科学</span></div>
+  <div class="flow"><span>古代朴素唯物主义</span><i>→</i><span>形而上学</span><i>→</i><span>辩证唯物主义</span></div>
+  <div class="flow"><span>思辨</span><i>→</i><span>定性</span><i>→</i><span>定量</span></div>
+  <div class="card"><p>系统思想是进行分析与综合的辩证思维工具：在辩证唯物主义那里取得了哲学的表达形式，在运筹学等科学那里取得了定量表述形式，在系统工程那里获得了丰富的实践内容。电子计算机为定量化系统思想的实际应用提供了计算工具。</p></div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">一、系统的定义</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">贝塔朗菲</div><div class="def">系统是「<em>相互作用的多元素的复合体</em>」。</div></div>
+    <div class="concept-item"><div class="term">钱学森 / 系统概念（讲义采用）</div><div class="def">系统是由若干<em>相互联系与作用</em>的组成部分所组成的，具有一定<em>结构和功能</em>的有机整体。这个整体本身又是它所从属的<em>更大系统的组成部分</em>。</div></div>
+    <div class="concept-item"><div class="term">系统科学的基本命题</div><div class="def">系统是一切事物存在的方式之一（<em>世界皆系统</em>），都可用系统观点来考察，用系统方法来描述。洞察世界的方式从「以实物为中心」转变为「以系统为中心」。</div></div>
+    <div class="concept-item"><div class="term">形式化描述</div><div class="def">令 A 记系统 S 中全部元素构成的集合，以 r 记元素之间的关系，R 是所有关系的集合，A 中不存在相对于 R 的孤立的元，则有 <code class="inline">S = &lt;A, R&gt;</code>。</div></div>
+  </div>
+  <div class="sec-title">二、系统的六大属性（第 6 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">集合性</div><div class="def">系统是有<em>两个以上可区别</em>的要素构成的。</div></div>
+    <div class="concept-item"><div class="term">目的性</div><div class="def">针对<em>人造系统</em>而言，都有其目的性。</div></div>
+    <div class="concept-item"><div class="term">相关性</div><div class="def">组成部分之间特有的<em>相互依赖与作用</em>的关系。</div></div>
+    <div class="concept-item"><div class="term">整体性</div><div class="def">是系统所有组分构成的<em>统一整体</em>。</div></div>
+    <div class="concept-item"><div class="term">层次性</div><div class="def">是系统所有元素整合为整体过程中的<em>涌现等级</em>。</div></div>
+    <div class="concept-item"><div class="term">环境适应性</div><div class="def">环境对系统的作用和影响还没有使系统发生<em>质的改变</em>时，系统相对稳定，处于对环境的适应状态。</div></div>
+  </div>
+  <div class="sec-title">三、结构与功能（第 11 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">系统的结构</div><div class="def">系统诸要素相互联系与作用的<em>内在组织方式</em>，或称<em>内部的秩序</em>。</div></div>
+    <div class="concept-item"><div class="term">系统的功能</div><div class="def">系统同环境相互联系与作用的<em>外在活动形式</em>，或称<em>外部的秩序</em>。</div></div>
+    <div class="concept-item"><div class="term">二者关系</div><div class="def">系统的功能对其结构有着<em>极大依赖性</em>，同时又存在<em>相对独立性</em>。</div></div>
+    <div class="concept-item"><div class="term">掌握关系的意义</div><div class="def">要素不变，仅改变结构即可改变系统功能与结果（田忌赛马：0:3 → 2:1）。</div></div>
+  </div>
+  <div class="alert alert-blue">易混点：<strong>结构看内部、功能看外部</strong>；「依赖性」说明结构决定功能，「相对独立性」说明同构可异功、异构可同功。田忌赛马只改变出场顺序（结构），马的数量和质量都没改变，却取得了负与胜的质变，启示「要不断变阵—改变结构」。</div>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">专题一 · 系统分类（第 8–10 页）</div>
+  <table><tr><th>划分依据</th><th>类别</th></tr>
+    <tr><td>按系统组成要素的自然属性</td><td>自然系统 / 人工系统 / 复合系统</td></tr>
+    <tr><td>按系统与环境的关系</td><td>开放系统 / 封闭系统（图示含输入、处理、输出与物质、能量、信息、反馈，称「完善的系统模式」）</td></tr>
+    <tr><td>按系统所处的状态</td><td>静态系统 / 动态系统</td></tr>
+    <tr><td>按系统形态</td><td>实体系统 / 概念（抽象）系统</td></tr>
+    <tr><td>按系统的自然发展层次</td><td>无机系统 / 生物系统 / 社会系统</td></tr>
+    <tr><td>按系统的规模</td><td>小型 / 中型 / 大型 / 巨型系统</td></tr>
+    <tr><td>按结构简单与否</td><td>简单系统 / 复杂系统</td></tr>
+  </table>
+  <div class="sub-title">按复杂性递进的分类图示（第 10 页）</div>
+  <div class="flow"><span>小系统</span><i>→</i><span>大系统</span><i>→</i><span>简单巨系统</span><i>→</i><span>一般复杂巨系统</span><i>→</i><span>特殊复杂巨系统</span></div>
+  <table><tr><th>类型</th><th>原文特征</th></tr>
+    <tr><td>简单系统（小 / 大系统）</td><td>仅一个层次；牛顿力学描述；满足叠加原理；得到确定性结果。</td></tr>
+    <tr><td>简单巨系统</td><td>子系统数目较多；作用关系不复杂；不适合叠加原理；状态用熵来描述。</td></tr>
+    <tr><td>复杂巨系统</td><td>有物质、能量和信息的交换，是开放的；子系统很多，成万上亿，是巨系统；子系统种类繁多，成百上千种，是复杂的。</td></tr>
+  </table>
+  <div class="alert alert-gold">讲义结论：「<strong>复杂巨系统的最大特点是复杂性，仍然是当前研究的重中之重</strong>。」</div>
+  <div class="sec-title">专题二 · 系统思想的演变（第 15–26 页）</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">古代朴素唯物主义 · 系统思想的萌芽</div><div class="tl-body">把自然界当作统一的整体；古中国、古希腊、古罗马哲学著作中随处可见。古代农事、工程、医药、天文知识与成就，都不同程度反映了朴素系统概念的自发应用。局限：虽强调整体性、统一性，但缺少理论和工具，缺乏对局部、细节、侧面的认识能力，认识不完全、不深刻。</div></div>
+    <div class="tl-item"><div class="tl-date">十五世纪下半叶起 · 形而上学 · 系统思想的贡献</div><div class="tl-body">生产发展提供望远镜、显微镜、气压计、温度计等物资条件，力学、天文学、物理学、化学、生物学从混为一体的哲学中分离出来形成自然科学；实验、解剖、观察的分析方法把细节从总的自然联系中抽出来分门别类研究，移植到哲学中形成形而上学思维方式。评价：在细节考察方面比古代哲学是进步，300 多年间对科技文化发展起了不可磨灭的作用；但「只见树而不见林」。</div></div>
+    <div class="tl-item"><div class="tl-date">十九世纪下半叶以后 · 辩证唯物主义 · 系统思想的精髓</div><div class="tl-body">自然科学三大发现（能量转换、细胞学说、进化论）揭示客观世界的普遍联系；马、恩创立辩证唯物主义。认为世界是由无数相互关联、相互依赖、相互制约和相互作用的过程所形成的统一整体；这种普遍联系和整体性的思想就是科学系统思想的实质。按系统思想处理问题，总是把对象当作由若干部分组成的整体，并从整体与部分、部分与部分、整体与环境的相互联系与作用中探索对象整体的本质特征和运动规律。</div></div>
+    <div class="tl-item"><div class="tl-date">20 世纪中期 · 演化为专门的科学</div><div class="tl-body">系统思想的定量化：成为一套具有数学理论、能够定量处理系统各组成部分相互关系的科学方法；电子计算机为定量化系统思想的实际应用提供了强有力的计算工具。概括：系统思想是进行分析与综合的辩证思维工具，在辩证唯物主义那里取得哲学表达形式，在运筹学等科学那里取得定量表述形式，在系统工程那里获得丰富的实践内容。</div></div>
+  </div>
+  <div class="formula-box"><div class="formula-name">演化路径（第 26 页）</div><div class="formula-body">朴素唯物主义自然观 → 形而上学自然观 → 辩证唯物主义自然观 → 定量表达与计算工具
+（系统思想从经验到哲学到科学，从思辨到定性到定量）</div></div>
+  <div class="alert alert-blue">第 25 页图示口诀：<strong>先见森林，再见树木 → 只见树木，不见森林 → 只见森林，不见树木</strong>。注意最后一阶段并非退回古代，而是在细节研究基础上重建整体与部分之间的桥梁，形成科学的系统观。</div>
+  <div class="sec-title">专题三 · 系统思维 vs 传统思维（第 24 页，五点区别）</div>
+  <table><tr><th>对比项</th><th>系统思维方法</th><th>传统思维方法</th></tr>
+    <tr><td>(1) 出发点</td><td>以整体为出发点</td><td>以部分为出发点</td></tr>
+    <tr><td>(2) 研究基点</td><td>以各组成部分的关系为基点</td><td>以部分为基点</td></tr>
+    <tr><td>(3) 研究顺序</td><td>从整体到局部分解，再由局部向整体综合</td><td>从部分到整体</td></tr>
+    <tr><td>(4) 局部与整体目标</td><td>局部目标必须服从整体目标；整体目标是局部目标的综合</td><td>以局部利益为基础形成局部目标，然后叠加形成整体目标</td></tr>
+    <tr><td>(5) 系统状态</td><td>动态地研究事物全过程</td><td>静态地研究事物的单一过程</td></tr>
+  </table>
+
+</div>
+
+<div class="section" id="section-cases">
+
+<div class="sec-title">案例一 · 田忌与齐王赛马（第 12–14 页）</div>
+  <div class="card"><div class="card-title">马阵 A <span class="badge badge-red">比赛结果 0 : 3</span></div>
+    <p>齐王：上马₁、中马₁、下马₁；田忌：上马₂、中马₂、下马₂；按同等级对位出场。</p></div>
+  <div class="card"><div class="card-title">马阵 B <span class="badge badge-green">比赛结果 2 : 1</span></div>
+    <p>齐王：上马₁、中马₁、下马₁；田忌：上马₂、中马₂、下马₂；改变出场顺序（变阵）。</p></div>
+  <div class="alert alert-green"><strong>原文结论：</strong>马的数量和质量都没改变，却取得了负与胜质的变化。启示：<strong>要不断变阵—改变结构</strong>。这正是「系统的功能对其结构有极大依赖性」的直观例证。</div>
+  <div class="sec-title">案例二 · 丁渭修宫（第 17–20 页）</div>
+  <p class="lead">《梦溪笔谈》记载，北宋真宗时期皇宫失火、宫殿焚毁，皇帝派大臣丁渭主持修复。当时面临三大难题：①如何就近取土烧砖？②如何运输建筑材料？③如何清理废墟？</p>
+  <div class="steps">
+    <div class="step">挖路取土就近烧砖，引河水形成水路</div>
+    <div class="step">利用水路运输大型建筑材料</div>
+    <div class="step">填沟复路处理废墟</div>
+  </div>
+  <div class="formula-box"><div class="formula-name">皇宫修复工程的系统分析（第 19 页）</div><div class="formula-body">修复皇宫 → 取土 / 运输 / 置废 → 挖沟 / 水沟 / 填沟</div>
+    <div class="formula-note">丁渭的方案三个环节环环紧扣、巧妙结合，可谓「一举三役济」「省费以亿万计」。讲义设问：「试想：三个难题分别做会怎么样？」</div></div>
+  <div class="alert alert-blue">该实例既反映古代劳动人民的智慧，也反映系统思想的自发应用与由来已久。它体现的是：<strong>把多个子目标放到同一个结构里一次性解决</strong>，而非分别优化。</div>
+  <div class="sec-title">课堂讨论 · 三个石匠（第 27 页）</div>
+  <div class="card"><div class="card-title">原文情境</div>
+    <p>有三个石匠在打石头。路人问他们在做什么。第一个说：「我在打石头，养家糊口。」第二个说：「我在做全国最好的石匠活。」第三个抬起头，眼里闪烁着光芒，说：「我在建造一座大教堂。」</p>
+    <p><strong>提问：</strong>假设你是这三个石匠的领导，他们是你手下的三个员工。请问，哪一个石匠最让你放心？哪一个石匠最让你担心？【请每个小组 2 个人，扮演石匠和领导】</p>
+  </div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">简述系统的定义，并说明钱学森定义中包含哪些系统属性。</div><div class="qa-a">贝塔朗菲：系统是「相互作用的多元素的复合体」。钱学森：系统是由若干相互联系与作用的组成部分所组成的，具有一定结构和功能的有机整体，这个整体本身又是它所从属的更大系统的组成部分。其中「若干相互联系与作用」对应<strong>集合性、相关性</strong>，「具有一定结构和功能」对应<strong>整体性、结构性</strong>，「又是更大系统的组成部分」对应<strong>层次性、环境适应性</strong>；「有机整体」隐含<strong>目的性</strong>（对人造系统而言）。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统的结构与功能是什么关系？用田忌赛马说明。</div><div class="qa-a"><strong>是什么：</strong>结构是系统诸要素相互联系与作用的内在组织方式（内部秩序）；功能是系统同环境相互联系与作用的外在活动形式（外部秩序）。<strong>关系：</strong>功能对结构有极大依赖性，同时存在相对独立性。<strong>案例：</strong>马阵 A 同等级对位出场，0:3 负；马阵 B 改变出场顺序，2:1 胜。马的数量和质量都没改变，仅结构变化就产生了质变，启示「要不断变阵—改变结构」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统思想经历了哪三个阶段？各自的贡献与局限是什么？</div><div class="qa-a">①<strong>古代朴素唯物主义</strong>：把自然界当作统一整体，是系统思想的萌芽，古代农事、工程、医药、天文中有自发应用；局限是缺少理论和工具，对整体性、统一性的认识不完全、不深刻。②<strong>形而上学</strong>：近代自然科学用实验、解剖、观察把细节从总的自然联系中抽出分门别类研究，在深入细节方面是进步，300 多年间对科技文化贡献不可磨灭；局限是「只见树而不见林」。③<strong>辩证唯物主义</strong>：三大发现揭示客观世界的普遍联系，马恩创立辩证唯物主义，认为世界是无数相互关联、依赖、制约、作用的过程形成的统一整体，普遍联系和整体性的思想就是科学系统思想的实质。20 世纪中期进一步定量化并借助电子计算机，使系统思想演化为专门科学。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">系统思维方法与传统思维方法有哪五点区别？</div><div class="qa-a">①出发点：整体 vs 部分；②研究基点：各组成部分的关系 vs 部分；③研究顺序：整体→局部→整体综合 vs 部分→整体；④局部与整体目标：局部服从整体、整体是局部的综合 vs 由局部利益叠加成整体目标；⑤系统状态：动态研究全过程 vs 静态研究单一过程。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">丁渭修宫体现了怎样的系统思想？</div><div class="qa-a"><strong>是什么：</strong>三个难题（取土烧砖、运输材料、清理废墟）在一个方案里环环紧扣解决。<strong>怎么用：</strong>挖路取土就近烧砖并引河水形成水路 → 借水路运输大型建材 → 填沟复路处理废墟，即「一举三役济」「省费以亿万计」。<strong>注意：</strong>它属于古代朴素系统思想的<em>自发应用</em>，尚缺理论与工具，不同于现代定量化系统方法。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">什么是复杂巨系统？为什么它是研究重点？</div><div class="qa-a">原文特征：有物质、能量和信息的交换，是开放的；子系统很多，成万上亿，是巨系统；子系统种类繁多，成百上千种，是复杂的。讲义明确指出「复杂巨系统的最大特点是复杂性，仍然是当前研究的重中之重」。相较之下，简单系统仅一个层次、可用牛顿力学描述、满足叠加原理、得到确定性结果；简单巨系统子系统数目较多但作用关系不复杂，不适合叠加原理，状态用熵描述。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">一、简答与辨析</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>列举系统的六大属性，并各用一句话解释。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>集合性（两个以上可区别要素构成）；目的性（人造系统都有目的）；相关性（组成部分间相互依赖与作用）；整体性（所有组分构成统一整体）；层次性（元素整合为整体过程中的涌现等级）；环境适应性（环境作用未使系统发生质变时系统相对稳定的状态）。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>写出系统的形式化描述，并说明符号含义。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>S = &lt;A, R&gt;。A 为系统 S 中全部元素构成的集合，r 记元素之间的关系，R 是所有关系的集合；A 中不存在相对于 R 的孤立的元。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>系统分类共有哪七种划分依据？分别分成哪些类别？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①自然属性：自然 / 人工 / 复合；②与环境关系：开放 / 封闭；③所处状态：静态 / 动态；④形态：实体 / 概念（抽象）；⑤自然发展层次：无机 / 生物 / 社会；⑥规模：小型 / 中型 / 大型 / 巨型；⑦结构简单与否：简单 / 复杂系统。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>填空：系统的结构是 ______ 组织方式，或称 ______ 秩序；系统的功能是 ______ 活动形式，或称 ______ 秩序。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>内在；内部；外在；外部。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>简述丁渭修复皇宫的三个环节与评价。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①挖路取土就近烧砖，引河水形成水路；②利用水路运输大型建筑材料；③填沟复路处理废墟。三个环节环环紧扣、巧妙结合，「一举三役济」「省费以亿万计」。</div></div>
+  <div class="sec-title">二、讨论题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>第 18 页：「试想：三个难题分别做会怎么样？」</div></div><div class="pq-a"><span class="ans-tag">要点</span>可从「分别做需要三套资源、三条流程，而丁渭用一条流程同时满足三个子目标」角度对比；</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>第 27 页：三个石匠，哪一个最让你放心？哪一个最让你担心？</div></div><div class="pq-a"><span class="ans-tag">要点</span>要求每小组 2 人扮演石匠和领导。可结合「局部目标必须服从整体目标」「系统思维以整体为出发点」组织观点；</div></div>
+
+</div>
+
+<div class="section" id="section-keypoints">
+
+<div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>六大属性 + 两条定义</strong>：常以简答或填空出现，注意「目的性仅针对人造系统」「层次性是涌现等级」「环境适应性以未发生质的改变为界」。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>结构与功能</strong>：内/外秩序的对应关系，以及田忌赛马 0:3 → 2:1 所证明的「功能对结构的极大依赖性」。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>系统思想三阶段</strong>：要能写出每阶段的时间、特征、贡献与局限，并复述演化路径「从经验到哲学到科学，从思辨到定性到定量」。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>五点区别</strong>：系统思维与传统思维，尤其第 (3)(4) 条常被用来解释案例。</div></div>
+  <div class="sec-title">易混点辨析</div>
+  <table><tr><th>易混</th><th>辨析</th></tr>
+    <tr><td>结构 vs 功能</td><td>内在组织方式（内部秩序） vs 同环境联系的外在活动形式（外部秩序）。</td></tr>
+    <tr><td>简单巨系统 vs 复杂巨系统</td><td>前者子系统多但作用关系不复杂、状态用熵描述；后者开放、子系统成万上亿且种类繁多。</td></tr>
+    <tr><td>古代朴素整体观 vs 现代系统观</td><td>前者缺少理论与工具、认识不深刻（只见森林不见树木）；后者在细节研究基础上建立整体与部分之间的桥梁。</td></tr>
+    <tr><td>形而上学 vs 辩证唯物主义</td><td>分门别类孤立研究（只见树木不见森林） vs 普遍联系与整体性。</td></tr>
+  </table>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第二讲 · 系统与系统思想</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E7%AC%AC%E4%BA%8C%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%B3%BB%E7%BB%9F%E6%80%9D%E6%83%B3.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E7%AC%AC%E4%BA%8C%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%B3%BB%E7%BB%9F%E6%80%9D%E6%83%B3.pdf" download="第二讲-系统与系统思想.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E7%AC%AC%E4%BA%8C%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%B3%BB%E7%BB%9F%E6%80%9D%E6%83%B3.pdf" data-title="第二讲 · 系统与系统思想"></div>
+</div>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" async></script>
+<script>
+
+  // 按需渲染原件，切走后保留已渲染结果
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.dataset.state) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      slot.dataset.state = 'busy';
+      slot.classList.add('busy');
+      slot.innerHTML = '<div class="pdfjs-loading">⏳ 正在加载…</div>';
+      renderPdf(slot, src);
+    });
+  }
+
+  function fallbackViewer(slot, src){
+    slot.innerHTML = '';
+    var f = document.createElement('iframe');
+    f.className = 'pdf-viewer';
+    f.src = src;
+    f.title = slot.dataset.title || '预览';
+    slot.appendChild(f);
+    slot.classList.add('loaded');
+    slot.dataset.state = 'done';
+  }
+
+  function waitForPdfJs(){
+    if(window.pdfjsLib) return Promise.resolve(true);
+    return new Promise(function(resolve){
+      var n = 0;
+      var timer = setInterval(function(){
+        n++;
+        if(window.pdfjsLib){ clearInterval(timer); resolve(true); }
+        else if(n > 160){ clearInterval(timer); resolve(false); }
+      }, 50);
+    });
+  }
+
+  async function renderPdf(slot, src){
+    var ready = await waitForPdfJs();
+    if(!ready){ fallbackViewer(slot, src); return; }
+    try{
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      var pdf = await pdfjsLib.getDocument({ url: src }).promise;
+      var total = pdf.numPages;
+      slot.innerHTML = '';
+      var wrap = document.createElement('div'); wrap.className = 'pdfjs-wrap';
+      var bar = document.createElement('div'); bar.className = 'pdfjs-toolbar';
+      bar.innerHTML = '<div class="pdfjs-toolbar-group">'
+        + '<span class="pdfjs-info"><span class="cur">1</span> / ' + total + '</span>'
+        + '</div><div class="pdfjs-toolbar-group">'
+        + '<button class="pdfjs-btn" data-act="out">− 缩小</button>'
+        + '<span class="pdfjs-info zoom">120%</span>'
+        + '<button class="pdfjs-btn" data-act="in">+ 放大</button>'
+        + '<a class="pdfjs-btn" href="' + src + '" download>↓ 下载</a>'
+        + '</div>';
+      wrap.appendChild(bar);
+      var box = document.createElement('div'); box.className = 'pdfjs-container';
+      wrap.appendChild(box);
+      slot.appendChild(wrap);
+
+      var st = { pdf:pdf, box:box, total:total, scale:1.2, cur:1, gen:0,
+                 zoomSpan:bar.querySelector('.zoom'), curSpan:bar.querySelector('.cur'),
+                 rendered:{}, pending:{}, slots:[], pageW:0, pageH:0, slotH:0, fit:1 };
+      var firstPage = await pdf.getPage(1);
+
+      function measure(){
+        var vp = firstPage.getViewport({ scale: st.scale });
+        st.pageW = vp.width; st.pageH = vp.height;
+        var avail = st.box.clientWidth - 16;
+        st.fit = (avail > 0) ? Math.min(1, avail / st.pageW) : 1;
+        st.slotH = Math.max(60, st.pageH * st.fit + 16);
+      }
+
+      function drawPage(n){
+        if(n < 1 || n > st.total || st.rendered[n] || st.pending[n]) return;
+        var gen = st.gen;
+        st.pending[n] = true;
+        (async function(){
+          try{
+            var page = await st.pdf.getPage(n);
+            if(gen !== st.gen) return;
+            var vp = page.getViewport({ scale: st.scale });
+            var cv = document.createElement('canvas'); cv.className = 'pdfjs-page';
+            cv.width = vp.width; cv.height = vp.height;
+            var ph = st.slots[n-1];
+            if(!ph) return;
+            ph.innerHTML = '';
+            ph.appendChild(cv);
+            await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+            if(gen !== st.gen) return;
+            st.rendered[n] = cv;
+          }catch(e){}
+          delete st.pending[n];
+        })();
+      }
+
+      function release(n){
+        var ph = st.slots[n-1];
+        if(ph) ph.innerHTML = '';
+        delete st.rendered[n];
+      }
+
+      function update(){
+        var top = st.box.scrollTop, h = st.box.clientHeight;
+        var first = Math.max(1, Math.floor(top / st.slotH) - 1);
+        var last = Math.min(st.total, Math.ceil((top + h) / st.slotH) + 1);
+        st.cur = Math.max(1, Math.min(st.total, Math.floor((top + h/2) / st.slotH) + 1));
+        st.curSpan.textContent = st.cur;
+        for(var n = first; n <= last; n++) drawPage(n);
+        Object.keys(st.rendered).forEach(function(k){
+          var m = +k;
+          if(m < first - 2 || m > last + 2) release(m);
+        });
+      }
+
+      function layout(){
+        st.gen++;
+        measure();
+        st.box.innerHTML = '';
+        st.rendered = {}; st.pending = {}; st.slots = [];
+        var frag = document.createDocumentFragment();
+        for(var i = 1; i <= st.total; i++){
+          var ph = document.createElement('div');
+          ph.className = 'pdfjs-page-slot';
+          ph.style.height = st.slotH + 'px';
+          frag.appendChild(ph);
+          st.slots.push(ph);
+        }
+        st.box.appendChild(frag);
+        st.zoomSpan.textContent = Math.round(st.scale * 100) + '%';
+        st.box.scrollTop = (st.cur - 1) * st.slotH;
+        update();
+      }
+
+      var scrollTimer = null;
+      st.box.addEventListener('scroll', function(){
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(update, 60);
+      });
+      bar.querySelector('[data-act="out"]').addEventListener('click', function(){
+        st.scale = Math.max(0.5, st.scale - 0.2); layout();
+      });
+      bar.querySelector('[data-act="in"]').addEventListener('click', function(){
+        st.scale = Math.min(3.0, st.scale + 0.2); layout();
+      });
+
+      layout();
+      slot.classList.add('loaded');
+      slot.dataset.state = 'done';
+    }catch(e){
+      fallbackViewer(slot, src);
+    }
+  }
+
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

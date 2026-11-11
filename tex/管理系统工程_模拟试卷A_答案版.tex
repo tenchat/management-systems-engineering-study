@@ -1,0 +1,299 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 编译两遍以更新总页数。
+\def\PaperLabel{A}
+\newif\ifsolutions
+\solutionstrue
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.8cm,headheight=16pt]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem,xcolor,fancyhdr,lastpage}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={管理系统工程 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\lhead{\small 管理系统工程 · 模拟试卷\PaperLabel}
+\rhead{\small 共 \pageref{LastPage} 页}
+\cfoot{\small 第 \thepage\ 页}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{leftmargin=2.0em,labelsep=.5em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\blank}[1][2.3cm]{\underline{\hspace{#1}}}
+\newcommand{\examrule}{\par\noindent\rule{\linewidth}{0.6pt}\par}
+\newcounter{bigq}
+\newcommand{\BigQ}[1]{\par\stepcounter{bigq}\vspace{7pt}{\large\bfseries \chinese{bigq}、#1}\par\vspace{2pt}}
+\newcounter{subq}[bigq]
+\newcommand{\SubQ}{\par\stepcounter{subq}\noindent\textbf{（\arabic{subq}）}\ignorespaces}
+\newcommand{\Part}[1]{\par\vspace{4pt}{\bfseries #1}\par}
+\newcommand{\pts}[1]{\nobreak\hfill\mbox{\small（#1 分）}}
+\newcommand{\flag}{\nobreak\hfill\mbox{（\hspace{1.4em}）}}
+\newcommand{\answerheading}[1]{{\large\bfseries #1}\par\vspace{2pt}}
+\newtcolorbox{answerbox}[1]{
+  breakable,colback=black!3,colframe=black!52,colbacktitle=black!10,coltitle=black,
+  fonttitle=\bfseries,title={#1},boxrule=.45pt,arc=0pt,left=7pt,right=7pt,
+  top=4pt,bottom=4pt,before skip=7pt,after skip=6pt
+}
+\newcommand{\judges}[1]{\begin{enumerate}[label=\arabic*.]#1\end{enumerate}}
+\newcommand{\judgek}[1]{\begin{enumerate}[label=\arabic*.,itemsep=0pt,topsep=0pt]#1\end{enumerate}}
+\newcommand{\parts}[1]{\begin{enumerate}[label=(\arabic*)]#1\end{enumerate}}
+\newcommand{\scored}[2]{\par\textbf{#1}\quad #2}
+\newcommand{\examend}{\vspace{10pt}\examrule\begin{center}\bfseries 试题到此结束，请检查作答。\end{center}}
+\newcommand{\referencehead}{%
+  \clearpage
+  \begin{center}{\LARGE\bfseries 参考答案与评分标准}\end{center}
+  \examrule
+}
+\tikzset{examarr/.style={-{Latex[length=2mm]},semithick},
+  concept/.style={draw,minimum height=7mm,minimum width=10mm,inner sep=2pt,align=center,font=\small},
+  rate/.style={draw,diamond,aspect=1.35,inner sep=1pt,align=center,font=\small},
+  info/.style={examarr,densely dashed},
+  diagramlabel/.style={font=\small,inner sep=2pt}}
+\newcommand{\stockplot}[2]{%
+  \begin{tikzpicture}[x=1.24cm,y=.042cm]
+    \draw[examarr] (0,0)--(4.72,0) node[right,diagramlabel] {时间（天）};
+    \draw[examarr] (0,0)--(0,108) node[above,diagramlabel] {库存（件）};
+    \foreach \x in {0,...,4}{
+      \draw (\x,0)--(\x,-2) node[below,diagramlabel] {\x};
+    }
+    \foreach \y/\value in {10/#1,30/\ticktwo,50/\tickthree,70/\tickfour,90/\tickfive}{
+      \draw (-.06,\y)--(0,\y) node[left=.8mm,diagramlabel] {\value};
+    }
+    \draw[dashed] (0,90)--(4.35,90) node[right,diagramlabel] {期望库存};
+    \draw[semithick,mark=*,mark size=1.65pt] plot coordinates {#2};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 管理系统工程}\\[7pt]
+  {\large\bfseries 模拟试卷\PaperLabel\ifsolutions（答案版）\else（无答案版）\fi}\\[10pt]
+  建议用时 120 分钟 \qquad 满分 100 分\\[4pt]
+  请在答题纸上作答。综合题须写出演算过程，图中注明箭头方向。
+  \vspace{5pt}
+  \examrule
+  \vspace{4pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{1.42cm}|}}
+    \hline
+    \textbf{题号} & 一 & 二 & 三 & 四 & 五 & \textbf{总分}\\\hline
+    \textbf{满分} & 10 & 10 & 20 & 30 & 30 & 100\\\hline
+    \textbf{得分} & & & & & & \\\hline
+  \end{tabular}
+\end{center}
+\BigQ{填空题（每空 1 分，共 10 分）}
+\SubQ 霍尔三维结构的逻辑维包含七个步骤，依次为\\
+\blank[1.85cm]、\blank[1.85cm]、\blank[1.85cm]、\blank[1.85cm]、最优化、决策、实施。
+
+\SubQ 系统动力学结构模型化原理的四个基本要素依次为\\
+\blank[2cm]、\blank[2cm]、\blank[2cm]、\blank[2cm]，两个基本变量是\\
+\blank[2.7cm]和\blank[2.7cm]，基本思想是反馈控制。
+
+\examrule
+\BigQ{判断题（每小题 1 分，共 10 分）}
+正确的画“√”，错误的画“×”。
+\judges{
+  \item 世界观主要解决世界“是什么”的问题，方法论主要解决“怎么办”的问题。\flag
+  \item 都江堰的分水鱼嘴主要控制进入灌区的流量，宝瓶口主要把岷江分为内江和外江。\flag
+  \item 维纳的控制论强调反馈在控制过程中的作用。\flag
+  \item 按系统与环境的关系分类，可以把系统分为静态系统和动态系统。\flag
+  \item 贝尔实验室设置系统工程部门，发挥了连接基础研究与工程需求的作用。\flag
+  \item 系统的组成要素相同，内部组织方式怎样改变都不会影响系统功能。\flag
+  \item 用邻接矩阵求可达矩阵时，按普通数值加法累加矩阵元素即可得到所需的 0、1 矩阵。\flag
+  \item 系统仿真可以通过对系统模型进行实验来研究系统行为。\flag
+  \item 系统分析人员在排出备选方案的次序后，即可代替决策者作出最终选择。\flag
+  \item 系统评价涉及依据既定目标和评价标准对方案价值作出判断。\flag
+}
+\clearpage
+\BigQ{简答题（每小题 10 分，共 20 分）}
+\SubQ 画出讲义中的系统分析（SA）基本过程图，标出初步 SA、规范分析、综合分析及评价后的反馈。简述三个阶段的主要任务，并写出不可省略的三个环节。
+
+\SubQ 写出课程对系统工程的定义。以城市轨道交通调度引入 AI 决策支持为例，从目标设定、运行干预和效果评价三个方面各说明一项体现以人为本的做法。
+
+\examrule
+\BigQ{综合题（每小题 15 分，共 30 分）}
+\Part{（1）解释结构模型（ISM）}
+某系统有 7 个要素，邻接矩阵 \(A\) 的行、列按 \(S_1,\ldots,S_7\) 排列。\(a_{ij}=1\) 表示 \(S_i\) 直接影响 \(S_j\)。请按 ISM 规范方法完成建模。
+\[
+A=\begin{bmatrix}
+0&1&1&0&0&0&0\\
+0&0&0&1&0&0&0\\
+0&0&0&0&0&0&0\\
+0&1&1&0&0&0&0\\
+0&0&0&0&0&1&0\\
+0&0&0&0&0&0&1\\
+0&0&0&0&0&0&0
+\end{bmatrix}.
+\]
+\parts{
+  \item 写出布尔运算求可达矩阵的规则，并求 \(M\)。\pts{4}
+  \item 根据可达集、先行集及其交集完成区域划分和级位划分，写出判定依据。\pts{5}
+  \item 指出强连接要素及所选代表，写出骨架矩阵（注明行列顺序），绘制多级递阶有向图。\pts{6}
+}
+\clearpage
+\answerheading{四、综合题（续）}
+\Part{（2）系统动力学（SD）}
+某备件仓库拟把库存从 100 件补到期望库存 180 件。补货按当前库存与期望库存之间的缺口制定，取“期望库存减实际库存”所得差额，除以 2 天的调整时间，作为当期订货率。订货即时到货，订货率等于入库率。模拟期间无领用。以 1 天为步长，用每步开始时的状态计算该步的速率。
+\parts{
+  \item 画出库存流图，标明水准变量、速率变量、辅助变量和实物流、信息流，注明反馈回路的极性。\pts{5}
+  \item 建立离散仿真方程，写明初值和参数。\pts{5}
+  \item 计算第 \(0\) 至 \(4\) 天各时点的库存量与前四个时段的订货率，画出库存变化曲线并说明趋势。\pts{5}
+}
+
+\examrule
+\BigQ{论述题（共 30 分）}
+\Part{校园食堂高峰拥堵与餐食浪费}
+某校食堂午间排队时间长，但闭餐时仍有餐食剩余。后厨希望控制损耗与用工成本，学生希望用餐选择多、等待短，学校还需保障食品安全和供餐公平。试用系统工程方法设计一套改进方案。
+\parts{
+  \item 界定系统边界，指出主要参与者、环境约束及两个可能冲突的目标。\pts{6}
+  \item 结合系统分析的基本过程，说明如何识别问题、获取数据、形成至少两个备选方案并开展试点。\pts{8}
+  \item 给出至少四项可观测指标，说明如何权衡指标并选择方案。\pts{8}
+  \item 说明怎样把学生与一线员工纳入改进过程，并设计一项实施后的监测、反馈和调整机制。\pts{8}
+}
+\examend
+\referencehead
+\begin{answerbox}{一、填空题（10 分）}
+（1）弄清问题、目标选择、系统综合、系统分析。\\
+（2）四个要素为状态、信息、决策、行动。两个变量为水准变量、速率变量。\\
+每空 1 分。表意一致的表述可得分。
+\end{answerbox}
+
+\begin{answerbox}{二、判断题（10 分）}
+每小题 1 分。
+\judgek{
+  \item √\quad 世界观侧重认识，方法论侧重认识和改造世界的方法。
+  \item ×\quad 鱼嘴负责内外江分流，宝瓶口控制进入灌区的水量。
+  \item √\quad 反馈把系统状态的信息送回控制环节。
+  \item ×\quad 按与环境的关系分开放系统和封闭系统。静态、动态按所处状态划分。
+  \item √\quad 系统工程部门将工程问题反馈给研究部门，并评估研究成果的应用。
+  \item ×\quad 改变要素间的组织方式可以改变系统功能，田忌赛马就是一例。
+  \item ×\quad 矩阵幂采用布尔运算，如 \(1\lor1=1\)。
+  \item √\quad 仿真通过改变输入、参数或方案，在模型上观察系统行为。
+  \item ×\quad 系统分析提供依据，最终决策由有权的决策者作出。
+  \item √\quad 系统评价依据目标和标准对方案作价值评判。
+}
+\end{answerbox}
+
+\begin{answerbox}{三、简答题（1）\quad 系统分析基本过程（10 分）}
+\begin{center}
+\begin{tikzpicture}[x=1.87cm,y=1cm]
+  \node[concept] (p) at (0,0) {认识\\问题};
+  \node[concept] (t) at (1,0) {探寻\\目标};
+  \node[concept] (s) at (2,0) {综合\\方案};
+  \node[concept] (m) at (3,0) {模型化};
+  \node[concept] (o) at (4,0) {优化或\\仿真分析};
+  \node[concept] (e) at (5,0) {系统\\评价};
+  \node[concept] (d) at (6,0) {决策\\（分析）};
+  \foreach \from/\dest in {p/t,t/s,s/m,m/o,o/e}{\draw[examarr] (\from)--(\dest);}
+  \draw[examarr] (e)--node[above,diagramlabel] {通过} (d);
+  \draw[info] (e.south)--(5,-.88) node[midway,right,diagramlabel] {未通过}
+     --(0,-.88)--(p.south);
+  \draw[info] (2,-.88)--(s.south);
+  \node[diagramlabel] at (1,-1.25) {初步 SA};
+  \node[diagramlabel] at (3.5,-1.25) {规范分析};
+  \node[diagramlabel] at (5.5,-1.25) {综合分析};
+\end{tikzpicture}
+\end{center}
+\scored{过程图（4 分）}{主流程及箭头 3 分，画出评价未通过后返回适当前序环节的反馈 1 分。}
+\scored{阶段任务（3 分）}{初步 SA 澄清现状、目标并形成可行方案。规范分析借助模型和优化或仿真分析筛选方案。综合分析评价方案并为决策提供依据。}
+\scored{必经环节（3 分）}{认识问题、综合方案、系统评价，各 1 分。}
+\end{answerbox}
+
+\clearpage
+\begin{answerbox}{三、简答题（2）\quad 系统工程与以人为本（10 分）}
+\scored{定义（4 分）}{系统工程是用来开发、运行、革新一个大规模复杂系统所需思想、程序、方法的总和。表述为以系统为对象，组织协调系统各要素以实现整体目标，也可得分。}
+\scored{应用（6 分）}{每方面 2 分。目标设定时让乘客和一线调度人员参与，明确安全、候车和无障碍需求。运行时保留调度员的人工接管权，明确异常时的接管条件和责任。评价时综合考察乘客等待、安全事件及调度员工作负荷，据反馈修正规则。}
+\end{answerbox}
+
+\begin{answerbox}{四、综合题（1）\quad ISM 规范建模（15 分）}
+\scored{可达矩阵（4 分）}{令 \(B=A\lor I\)，布尔乘积采用“与”后取“或”。\(B^2\) 新增 \(1\to4,\,2\to3,\,5\to7\)，且 \(B^2=B^3=M\)。}
+{\small\setlength{\arraycolsep}{4pt}
+\[
+M=\begin{bmatrix}
+1&1&1&1&0&0&0\\0&1&1&1&0&0&0\\0&0&1&0&0&0&0\\0&1&1&1&0&0&0\\
+0&0&0&0&1&1&1\\0&0&0&0&0&1&1\\0&0&0&0&0&0&1
+\end{bmatrix}.
+\]}
+\scored{区域和级位（5 分）}{令 \(R_i\) 为按行读取的可达集，\(P_i\) 为按列读取的先行集，\(C_i=R_i\cap P_i\)。由 \(P_i=C_i\) 得起始要素 \(S_1,S_5\)，其可达集分别为 \(\{1,2,3,4\}\)、\(\{5,6,7\}\)，两者不相交，划为两个区域（2 分）。各区域每轮取 \(R_i=C_i\) 的要素为当前最高级，并从剩余集合中删去。从上到下，第一区域为 \(\{3\},\{2,4\},\{1\}\)，第二区域为 \(\{7\},\{6\},\{5\}\)（3 分）。}
+\scored{骨架及有向图（6 分）}{\(S_2,S_4\) 互达，取 \(S_2\) 为代表。去掉自达和可经中间节点实现的 \(1\to3,\ 5\to7\)。按 \(3,2,1,7,6,5\) 排列得到 \(A'\)（3 分）。绘图时还原 \(S_4\) 及原有强连接（3 分）。}
+\begin{center}
+\begin{minipage}{.43\linewidth}\centering
+\(A'=\begin{bmatrix}
+0&0&0&0&0&0\\1&0&0&0&0&0\\0&1&0&0&0&0\\
+0&0&0&0&0&0\\0&0&0&1&0&0\\0&0&0&0&1&0
+\end{bmatrix}\)
+\end{minipage}\hfill
+\begin{minipage}{.53\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=.95cm]
+  \node[diagramlabel] at (0,2) {第 1 级};
+  \node[diagramlabel] at (0,1) {第 2 级};
+  \node[diagramlabel] at (0,0) {第 3 级};
+  \node[concept] (s3) at (3.2,2) {\(S_3\)};
+  \node[concept] (s2) at (1.8,1) {\(S_2\)};
+  \node[concept] (s4) at (3.2,1) {\(S_4\)};
+  \node[concept] (s1) at (1.8,0) {\(S_1\)};
+  \node[concept] (s7) at (4.8,2) {\(S_7\)};
+  \node[concept] (s6) at (4.8,1) {\(S_6\)};
+  \node[concept] (s5) at (4.8,0) {\(S_5\)};
+  \foreach \from/\dest in {s1/s2,s4/s3,s5/s6,s6/s7}{\draw[examarr] (\from)--(\dest);}
+  \draw[examarr] (s2) to[bend left=24] (s4);
+  \draw[examarr] (s4) to[bend left=24] (s2);
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\end{answerbox}
+
+\clearpage
+\begin{answerbox}{四、综合题（2）\quad 即时补货的库存控制（15 分）}
+\scored{流图（5 分）}{\(I\) 是水准变量，\(Q\) 是订货兼入库率，\(D\) 是辅助变量（3 分）。沿 \(I\to D\to Q\to I\) 的作用符号依次为 \(-,+,+\)，构成负反馈（2 分）。实线为实物流，虚线为信息流。}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[diagramlabel] (src) at (0,0) {外部供货源};
+  \node[rate] (q) at (2.7,0) {\(Q\)};
+  \node[concept] (i) at (5,0) {库存 \(I\)};
+  \node[diagramlabel] (d) at (4,1.25) {差额 \(D\)};
+  \node[diagramlabel] (y) at (5.9,1.25) {期望 \(Y\)};
+  \node[diagramlabel] (z) at (1.6,1.25) {调整时间 \(Z\)};
+  \draw[examarr] (src)--(q);
+  \draw[examarr] (q)--node[below,diagramlabel]{\(+\)}(i);
+  \draw[info] (i.north)--node[right,diagramlabel]{\(-\)}(d.south east);
+  \draw[info] (d.south west)--node[left,diagramlabel]{\(+\)}(q.north);
+  \draw[info] (y.west)--node[above,diagramlabel]{\(+\)}(d.east);
+  \draw[info] (z.south)--(q.north west);
+\end{tikzpicture}
+\end{center}
+\scored{离散方程（5 分）}{\(D_n=Y-I_n,\quad Q_n=D_n/Z\)（2 分）。\\
+\(I_{n+1}=I_n+\Delta t\,Q_n\)（2 分）。\\
+\(I_0=100\) 件，\(Y=180\) 件，\(Z=2\) 天，\(\Delta t=1\) 天（1 分）。}
+\scored{演算与趋势（5 分）}{首步 \(Q_0=(180-100)/2=40\) 件/天，\(I_1=100+1\times40=140\) 件。数值 3 分，曲线 1 分，趋势 1 分。}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+时点 \(n\)（天） &0&1&2&3&4\\
+\midrule
+库存 \(I_n\)（件） &100&140&160&170&175\\
+订货率 \(Q_n\)（件/天） &40&20&10&5&—\\
+\bottomrule
+\end{tabular}
+\par\vspace{7pt}
+\def\ticktwo{120}\def\tickthree{140}\def\tickfour{160}\def\tickfive{180}
+\stockplot{100}{(0,10) (1,50) (2,70) (3,80) (4,85)}
+\end{center}
+每步库存缺口减半，库存从 100 件单调上升并趋向 180 件，订货率逐步下降。
+\end{answerbox}
+
+\clearpage
+\begin{answerbox}{五、论述题\quad 校园食堂的系统改进（30 分）}
+\scored{1. 边界、参与者与目标（6 分）}{把午餐的需求预测、备料出餐、排队取餐及餐后余量处置纳入边界（2 分）。主要参与者包括学生、后厨、窗口人员和校方，校历、课表、供货条件及食品安全要求是重要的外部条件（2 分）。指出一组具体冲突即可，如维持菜品齐全与减少闭餐剩余（2 分）。}
+\scored{2. 系统分析与方案试点（8 分）}{按窗口和时段采集到达人数、出餐量、等候时间、售罄及剩余量，并定位排队和备餐瓶颈（2 分）。方案一按时段分批制作，并依据即时销量调整补餐。方案二设置预约与独立取餐窗口，同时为现场学生留出供应份额（4 分）。以现行方式为基线，在课表与就餐规模相近的工作日试点，比较高峰表现（2 分）。}
+\scored{3. 指标与取舍（8 分）}{指标示例包括高峰等待时长的第 90 百分位数、每百份售餐的剩余重量、闭餐前售罄率、每百份供餐的用工时数（每个可观测指标 1 分，共 4 分）。先筛除违反食品安全和基本供餐公平要求的方案，再结合各方认可的阈值权衡排队、浪费与人工成本。例如在两方案等待时间均达标时，优先选择剩余量更低且用工可承受的方案，并说明选择依据（4 分）。}
+\scored{4. 参与与反馈（8 分）}{由学生代表、一线厨工和窗口员工参与设定试点目标，收集现场就餐者对预约便利性和获取餐食机会的反馈（4 分）。每周复盘等待、剩余及售罄数据，设定持续超标的触发条件，由食堂负责人调整备餐批量或窗口排班，下一周复核效果（4 分）。}
+\end{answerbox}
+\par\small 可接受符合题意且推理自洽的其他方案。综合题按建模、演算和图示分别给过程分。
+\par\vspace{8pt}\examrule
+\par\small\textbf{复习对应}\quad 第三讲系统工程概述，第四讲系统分析，第五讲 ISM 规范方法，第六讲库存控制，课堂案例与讨论。
+\end{document}

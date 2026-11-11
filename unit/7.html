@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例研讨 · 曼哈顿计划 · 管理系统工程复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; min-height:600px; }
+  .pdf-slot::before { content:'📄 加载中…'; display:flex; align-items:center; justify-content:center;
+    min-height:600px; color:#999; font-size:13px; letter-spacing:.5px;
+    border:1px dashed var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot.busy::before, .pdf-slot.loaded::before { content:none; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  /* 原件在线预览 */
+  .pdfjs-wrap { border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; overflow:hidden; }
+  .pdfjs-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:8px 14px; background:var(--blue-light); border-bottom:1px solid var(--border);
+    font-size:13px; color:var(--ink); }
+  .pdfjs-toolbar-group { display:flex; align-items:center; gap:6px; }
+  .pdfjs-btn { display:inline-flex; align-items:center; padding:4px 10px; background:var(--paper);
+    border:1px solid var(--border); border-radius:4px; cursor:pointer; font-size:13px;
+    color:var(--ink); font-family:inherit; text-decoration:none; }
+  .pdfjs-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .pdfjs-btn:disabled { opacity:.5; cursor:not-allowed; }
+  .pdfjs-info { color:var(--blue); font-weight:600; }
+  .pdfjs-container { width:100%; height:78vh; min-height:600px; overflow:auto;
+    background:var(--paper); text-align:center; }
+  .pdfjs-page-slot { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .pdfjs-page { display:block; max-width:100%; max-height:100%; width:auto; height:auto;
+    box-shadow:0 1px 4px rgba(0,0,0,.08); background:#fff; }
+  .pdfjs-loading { display:flex; align-items:center; justify-content:center; height:78vh;
+    min-height:600px; color:#999; font-size:13px; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdfjs-container, .pdfjs-loading { height:60vh; min-height:400px; }
+    .pdf-slot::before { min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+    .exam-banner, .exam-legend { flex-direction:column; align-items:flex-start; }
+  }
+  /* ── 考点星级 ── */
+  .star { font-weight:700; letter-spacing:1px; white-space:nowrap; }
+  .star.s3 { color:var(--red); }
+  .star.s2 { color:var(--gold); }
+  .star.s1 { color:#8a8073; }
+  .exam-banner { background:var(--red-light); border-left:4px solid var(--red); border-radius:0 6px 6px 0;
+    padding:11px 16px; margin:0 0 20px; font-size:13.5px; color:#7a1c12; display:flex; gap:10px;
+    flex-wrap:wrap; align-items:center; }
+  .exam-banner strong { color:var(--red); }
+  .exam-legend { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 16px; }
+  .exam-legend div { background:var(--paper); border:1px solid var(--border); border-radius:6px;
+    padding:8px 13px; font-size:12.5px; line-height:1.7; }
+  table.exam-table th:nth-child(2), table.exam-table td:nth-child(2) { white-space:nowrap; }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Management Systems Engineering · Case 1</div>
+  <h1>案例研讨 · 曼哈顿计划</h1>
+  <div class="subtitle">并行策略 · 集中决策与分散执行 · 系统集成 · 系统伦理</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 案例概览</div>
+  <div class="nav-tab" data-tab="exam" onclick="switchTab('exam')">🎯 考点星级</div>
+  <div class="nav-tab" data-tab="facts" onclick="switchTab('facts')">📅 时间线与关键事实</div>
+  <div class="nav-tab" data-tab="analysis" onclick="switchTab('analysis')">🔍 系统工程解读</div>
+  <div class="nav-tab" data-tab="ethics" onclick="switchTab('ethics')">⚖️ 伦理反思</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 讨论题</div>
+  <div class="nav-tab" data-tab="keypoints" onclick="switchTab('keypoints')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="exam-banner"><span class="star s3">★★★</span><strong>必考核心 0 项</strong><span class="star s2">★★</span><span>重点掌握 2 项</span><span class="star s1">★</span><span>了解 1 项</span></div>
+
+  <div class="sec-title">一句话定位</div>
+  <div class="lead">曼哈顿计划既是系统工程<strong>「并行策略 + 集中决策、分散执行、科学自主」</strong>的成功典范，也是最具争议的复杂系统案例——它提醒我们：系统工程本身不决定系统建设的目标。</div>
+  <div class="sec-title">案例结构</div>
+  <div class="mindmap"><div class="mindmap-center">曼哈顿计划 · 系统工程解读</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">背景与启动</div><ul class="branch-body">
+        <li>1938 核裂变发现、1939 爱因斯坦致信罗斯福</li>
+        <li>1941.10.9 批准启动，由陆军主导</li>
+        <li>1942.6 项目启动，1945.7 首次核试验，历时约三年</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">规模与布局</div><ul class="branch-body">
+        <li>13 万余人、近 20 亿美元（≈2024 年 302 亿美元）</li>
+        <li>超九成经费用于建厂与生产可裂变物质</li>
+        <li>橡树岭 / 汉福德 / 洛斯阿拉莫斯三地分工</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">方法论启示</div><ul class="branch-body">
+        <li>不可预见的不确定性 → 多方案并行</li>
+        <li>集中决策、分散执行、科学自主</li>
+        <li>知识集成需要物理集中</li>
+        <li>识别系统「重心」：核材料生产而非炸弹设计</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">反思</div><ul class="branch-body">
+        <li>科学家与管理者、工业合作方的协同</li>
+        <li>系统伦理与负责任创新</li>
+        <li>「正确完成任务」vs「完成正确的任务」</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="sec-title">复习抓手</div>
+  <div class="card"><ul class="styled">
+    <li>能把每个关键数字与它支撑的系统工程结论对应起来（不要只背数字）。</li>
+    <li>能解释「为什么由军方而非科学界主导」与「为什么采用并行策略」。</li>
+    <li>能用霍尔 / 切克兰德 / 系统分析的术语复述案例。</li>
+  </ul></div>
+
+</div>
+
+<div class="section" id="section-exam">
+
+<div class="sec-title">考点等级</div>
+<div class="exam-legend">
+<div><span class="star s3">★★★</span> 必考核心 · 论述、综合、填空高频，必须能默写与运用</div>
+<div><span class="star s2">★★</span> 重点掌握 · 简答、判断，要求表述准确</div>
+<div><span class="star s1">★</span> 了解 · 常识与背景，能辨识即可</div>
+</div>
+  <div class="sec-title">考点清单</div>
+<table class="exam-table"><tr><th>考点</th><th>等级</th><th>题型</th><th>掌握要求</th></tr>
+<tr><td>曼哈顿计划中的系统工程观点</td><td><span class="star s2">★★</span></td><td>判断</td><td>案例常识，描述可能被颠倒</td></tr>
+<tr><td>大规模复杂工程的组织与协调</td><td><span class="star s2">★★</span></td><td>简答</td><td>系统整体性、并行与集成</td></tr>
+<tr><td>时间线、人物与关键数字</td><td><span class="star s1">★</span></td><td>了解</td><td>背景性常识</td></tr>
+</table>
+  <div class="sec-title">必考精讲</div>
+<div class="card"><p>判断题多来自课程案例中的常识内容，不会刻意出偏题，但可能存在描述颠倒的情况；案例中「谁、做了什么、体现哪条系统思想」是判断点。</p></div>
+
+</div>
+
+<div class="section" id="section-facts">
+
+<div class="sec-title">时间线</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">1938 – 1939</div><div class="tl-body">德国科学家奥托·哈恩与弗里茨·斯特拉斯曼发现核裂变现象；1939 年德国在原子分裂实验领域取得突破，从理论层面证明制造新型核武器具备可行性。大量逃离纳粹德国的科学家移居美国并担忧德国抢先。</div></div>
+    <div class="tl-item"><div class="tl-date">1939</div><div class="tl-body">爱因斯坦在匈牙利物理学家利奥·西拉德劝说下签署致罗斯福总统信件，警示风险并建议启动核研究；罗斯福批准初步研究计划，但进展缓慢。</div></div>
+    <div class="tl-item"><div class="tl-date">1941 年 10 月 9 日</div><div class="tl-body">罗斯福批准启动原子弹开发项目；决定由<strong>陆军主导</strong>，原因是军方拥有大型建设项目管理的成熟经验。</div></div>
+    <div class="tl-item"><div class="tl-date">1942 年 6 月 / 9 月 / 11 月</div><div class="tl-body">6 月项目启动；9 月格罗夫斯被任命为曼哈顿计划主管（刚完成五角大楼建设工程）；11 月格罗夫斯主持决定性会议，确定铀浓缩技术路线，决策<strong>并行推进</strong>气体扩散法、反应堆法、气态扩散法与电磁分离法，直接启动全面规模化建设，跳过中间试验厂。</div></div>
+    <div class="tl-item"><div class="tl-date">1942 年春 / 1944 年 3 月</div><div class="tl-body">奥本海默 1942 年春受邀赴芝加哥大学参与讨论，被任命为「金属计划」理论部主任，经康普顿等推荐任新原子弹实验室主任；1944 年 3 月确定转向内爆式设计。</div></div>
+    <div class="tl-item"><div class="tl-date">1945 年 7 月 16 日 / 8 月</div><div class="tl-body">人类首次核试验「三位一体」在新墨西哥州阿拉莫戈多附近实施，引爆一颗钚弹；同年 8 月两颗原子弹投送至广岛与长崎。1945 年 7 月完成首次核试验，距 1942 年 6 月启动<strong>历时约三年</strong>。</div></div>
+  </div>
+  <div class="sec-title">规模与投入（第 2–3 页）</div>
+  <table><tr><th>项目</th><th>数据</th></tr>
+    <tr><td>人员</td><td>总计雇佣 <strong>13 万余人</strong>；截至 1945 年洛斯阿拉莫斯有 2000 余名文职研究人员、3000 余名军事人员，科学家超 1000 名</td></tr>
+    <tr><td>经费</td><td>总花费接近 <strong>20 亿美元</strong>，折合 2024 年币值约 <strong>302 亿美元</strong>；<strong>超过九成</strong>用于建设工厂与生产可裂变物质，不到一成用于武器研发与生产</td></tr>
+    <tr><td>地点</td><td>分散于美国境内 <strong>10 余处</strong>；橡树岭（田纳西，铀浓缩与钚生产）、汉福德（华盛顿，钚生产反应堆与化学分离厂）、洛斯阿拉莫斯（新墨西哥，理论设计与总装）</td></tr>
+    <tr><td>资源占用</td><td>橡树岭核工厂一度消耗美国全国 <strong>10%</strong> 的电力供应；建成总面积达 <strong>20 万平方米</strong>的工厂</td></tr>
+    <tr><td>技术路线</td><td>铀-235 与钚-239 <strong>两条路线并行</strong>且最终均成功（铀弹「小男孩」用铀-235，钚弹「胖子」用钚-239）；铀-235 分离同步推进电磁分离法、气体扩散法、离心机分离法和热扩散法</td></tr>
+    <tr><td>合作契约</td><td>杜邦公司仅要求结算实际成本并收取 <strong>一美元</strong>报酬，承诺战后退出核武器相关业务、将专利移交美国政府</td></tr>
+  </table>
+  <div class="card"><div class="card-title">人物与选址细节</div><p>格罗夫斯（军方负责人）、奥本海默（科学核心）、费米、泰勒、玻尔、贝特、劳伦斯、杜邦公司。洛斯阿拉莫斯距最近城镇约 48 千米；奥本海默最初估计仅需 6 名物理学家和 100 余名工程技术人员。汉福德因充足水源电力、远离人口密集区，由橡树岭迁来，综合考量安全、资源、运输。</p></div>
+
+</div>
+
+<div class="section" id="section-analysis">
+
+<div class="sec-title">一、为什么由军方而非科学界主导（第 2 页）</div>
+  <div class="alert alert-blue">项目涉及<strong>数十万人员、数十亿美元投资、分布于多个地点</strong>，核心是<strong>组织协调与管理能力</strong>而非科研能力。军方拥有大型建设项目管理的成熟经验。</div>
+  <div class="sec-title">二、「不可预见的不确定性」与并行策略（第 6–7、11–12 页）</div>
+  <div class="card"><p>1942 年无人能确认：铀-235 分离能否工业规模实现、钚反应堆能否稳定运行、「枪式」与「内爆式」哪条路径成功。做法是<strong>同时开展多个可行方案，待信息足够再筛选</strong>；且管理者无需「二选一」，可组合方案、纳入新方案。</p>
+    <p style="margin-bottom:0">具体表现：铀-235 与钚-239 两条材料路线并行；四种铀浓缩方法同步推进；跳过中间试验厂直接进入全面工程建设。</p></div>
+  <div class="sec-title">三、组织管理体系三关键词（第 7–8、13 页）</div>
+  <div class="compare-grid">
+    <div class="compare-card"><div class="compare-head b">集中决策</div><div class="compare-body">军方主导重大路线与资源决策，1942 年 11 月一次会议确定并行技术路线。</div></div>
+    <div class="compare-card"><div class="compare-head g">分散执行</div><div class="compare-body">橡树岭、汉福德、洛斯阿拉莫斯三地分工，10 余处地点并行建设。</div></div>
+    <div class="compare-card"><div class="compare-head r">科学自主</div><div class="compare-body">加州大学任洛斯阿拉莫斯名义管理单位以保内部自由讨论；军方仅负责建设、后勤与安保。</div></div>
+  </div>
+  <div class="alert alert-green">形成「<strong>军事管理提供基础保障、科学自治保障创新活力</strong>」「<strong>外部封闭、内部开放</strong>」的模式。</div>
+  <div class="sec-title">四、知识集成与物理集中（第 8–9 页）</div>
+  <div class="card"><p>因不同实验室中子截面测量数值差异显著、条块分割，奥本海默认为须将研究团队集中一处随时校正。启示：<strong>当系统复杂性主要来源于知识集成时，物理层面的集中布局比分散布局更为有效</strong>。</p></div>
+  <div class="sec-title">五、识别系统「重心」（第 2、10–13 页）</div>
+  <div class="card"><p>超九成经费投向工厂与可裂变物质生产，说明<strong>最大挑战不是炸弹设计而是足量核材料生产</strong>；系统集成与规模化生产是最大重心。系统工程师需要识别系统的「重心」——这与第一讲泡茶问题识别「唯一可节约的资源是时间」是同一种能力。</p></div>
+  <div class="sec-title">六、选址的系统性（第 10 页）</div>
+  <div class="card"><p>汉福德因充足水源电力、远离人口密集区，由橡树岭迁来，综合考量<strong>安全、资源、运输</strong>；橡树岭消耗全国 10% 电力，也说明能源供给被纳入系统边界。</p></div>
+  <div class="sec-title">七、科学家与管理者协同（第 13–14 页）</div>
+  <div class="card"><p>科学家明确「<strong>什么是可能实现的</strong>」，管理者推进「<strong>什么是落地可行的</strong>」；工业合作方不仅是执行者，更是<strong>共同设计者</strong>。</p></div>
+
+</div>
+
+<div class="section" id="section-ethics">
+
+<div class="sec-title">双刃剑：系统伦理与负责任创新（第 14–15 页）</div>
+  <div class="alert alert-red"><strong>核心命题：</strong>系统工程本身<strong>不决定系统建设目标</strong>；追求「<strong>正确完成任务</strong>」不能忽视「<strong>完成正确的任务</strong>」。</div>
+  <div class="card"><div class="card-title">原文强调的三层反思</div><ul class="styled">
+    <li>强调「<strong>系统伦理</strong>」与「<strong>负责任创新</strong>」。</li>
+    <li>复杂系统决策涉及<strong>科学家、军方、政治家、普通民众</strong>的多方价值冲突。</li>
+    <li>曼哈顿计划既是成功典范又最具争议——作为系统工程专业的学习者，应当如何看待这一问题（原文第 14 页设问）。</li>
+  </ul></div>
+  <div class="card"><div class="card-title">与其他单元的联系</div>
+    <p>①第三讲「系统中的人是最重要的要素，强调以人为中心」；②第三讲「整体最优化要处理眼前与长远关系」，并给出前苏联开荒、我国过量采伐的反面案例；③第四讲切克兰德软系统方法论强调「比较学习」而非最优化，适用于价值冲突难以量化的情境；④第九单元港珠澳大桥讨论中的「权衡（Trade-off）」与「可行且满意」。</p></div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">曼哈顿计划为什么选择军方而非科学界主导？</div><div class="qa-a">项目涉及数十万人员、数十亿美元投资、分布于多个地点，核心是<strong>组织协调与管理能力</strong>而非科研能力；军方拥有大型建设项目管理的成熟经验，罗斯福因此决定由陆军主导。格罗夫斯刚完成五角大楼建设工程即被任命为主管。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">什么是「不可预见的不确定性」？曼哈顿计划如何应对？</div><div class="qa-a"><strong>是什么：</strong>1942 年无人能确认铀-235 分离能否工业规模实现、钚反应堆能否稳定运行、枪式与内爆式哪条路径成功。<strong>怎么做：</strong>同时开展多个可行方案，待信息足够再筛选；管理者无需二选一，可组合方案、纳入新方案。具体为铀-235 与钚-239 两条路线并行，四种铀浓缩方法同步推进，并跳过中间试验厂直接进入全面工程建设。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「超九成经费用于建厂与生产可裂变物质」说明了什么系统工程道理？</div><div class="qa-a">说明最大挑战不是炸弹设计，而是<strong>足量核材料的生产</strong>；系统集成与规模化生产才是系统重心。系统工程师必须识别系统的「重心」，把资源投向真正的瓶颈，而不是最容易看见的环节。可与第一讲泡茶问题「唯一可节约的资源是时间」对照。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「集中决策、分散执行、科学自主」具体如何落地？</div><div class="qa-a">集中决策：军方主导重大路线与资源决策（1942 年 11 月会议一次确定并行技术路线）；分散执行：橡树岭、汉福德、洛斯阿拉莫斯三地分工，10 余处地点并行建设；科学自主：加州大学任洛斯阿拉莫斯名义管理单位以保内部自由讨论，军方仅负责建设、后勤与安保。由此形成「军事管理提供基础保障、科学自治保障创新活力」「外部封闭、内部开放」。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么奥本海默坚持把研究团队集中到一处？</div><div class="qa-a">不同实验室的中子截面测量数值差异显著、条块分割，需要把团队集中一处随时校正。启示：<strong>当系统复杂性主要来源于知识集成时，物理层面的集中布局比分散布局更为有效</strong>。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">曼哈顿计划带来的系统伦理反思是什么？</div><div class="qa-a">系统工程本身不决定系统建设目标；追求「正确完成任务」不能忽视「完成正确的任务」；强调「系统伦理」与「负责任创新」；复杂系统决策涉及科学家、军方、政治家、普通民众的多方价值冲突。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">（一）讨论问题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>如果曼哈顿计划没有采取并行策略，而是集中资源仅推进一种铀浓缩方法，结果会如何？</div></div><div class="pq-a"><span class="ans-tag">要点</span>第 6–7、11–12 页：1942 年三条技术不确定性均无法预判；并行策略的作用是待信息足够再筛选、可组合方案、可纳入新方案；1942 年 11 月跳过中间试验厂直接全面建设。另可引用「铀-235 与钚-239 两条路线最终均成功」。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>曼哈顿计划中「军方管理提供保障、科学自治保证创新」的模式，对当代大型科研项目的组织有何启示？</div></div><div class="pq-a"><span class="ans-tag">要点</span>第 7–8、13–14 页：三关键词、加州大学名义管理单位、「外部封闭、内部开放」、科学家明确「什么是可能实现的」/管理者推进「什么是落地可行的」、工业合作方是共同设计者。</div></div>
+  <div class="sec-title">（二）延伸思考</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>当代人工智能大模型研发能否借鉴曼哈顿计划的并行策略？</div></div><div class="pq-a"><span class="ans-tag">要点</span>可对照「不可预见的不确定性」的适用条件：当技术路线结果不可预判、且资源允许同时试错时，并行策略更有价值。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>选取一个你所熟悉的现代复杂系统（例如芯片制造、新药研发等），分析其当前面临的不确定性类型，以及应当采用何种系统工程策略。</div></div><div class="pq-a"><span class="ans-tag">要点</span>不确定性类型 → 并行/集中/知识集成/识别重心。</div></div>
+  <div class="sec-title">补充设问（原文正文中的提问）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>为何选择军方而非科学界主导该项目？（第 2 页）</div></div><div class="pq-a"><span class="ans-tag">要点</span>规模：数十万人员、数十亿美元、多地点；核心是组织协调与管理能力；军方有大型建设项目管理经验。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>作为系统工程专业的学习者，我们应当如何看待这一问题（既是成功典范又最具争议）？（第 14 页）</div></div><div class="pq-a"><span class="ans-tag">要点</span>「正确完成任务」vs「完成正确的任务」、系统伦理、负责任创新、多方价值冲突。</div></div>
+
+</div>
+
+<div class="section" id="section-keypoints">
+
+<div class="sec-title">必须记住的数字</div>
+  <div class="card"><ul class="styled">
+    <li>13 万余人；近 20 亿美元 ≈ 2024 年 302 亿美元；<strong>超九成</strong>经费用于建厂与生产可裂变物质。</li>
+    <li>1941.10.9 批准、1942.6 启动、1945.7.16 首次核试验，约三年；1942.9 格罗夫斯、1942.11 并行路线会议。</li>
+    <li>10 余处地点；橡树岭耗全国 10% 电力、20 万平方米工厂；洛斯阿拉莫斯距最近城镇约 48 千米。</li>
+    <li>杜邦「一美元报酬」；铀弹「小男孩」/ 钚弹「胖子」。</li>
+  </ul></div>
+  <div class="sec-title">八个方法论要点</div>
+  <div class="steps">
+    <div class="step">军方主导的理由：组织协调与管理能力</div>
+    <div class="step">不可预见的不确定性与并行策略</div>
+    <div class="step">集中决策、分散执行、科学自主</div>
+    <div class="step">知识集成需要物理集中</div>
+    <div class="step">识别系统重心：核材料生产</div>
+    <div class="step">选址的系统性：安全、资源、运输</div>
+    <div class="step">科学家与管理者、工业合作方协同</div>
+    <div class="step">系统伦理与负责任创新</div>
+  </div>
+  <div class="alert alert-red"><strong>易错：</strong>把「并行策略」简单说成「多花钱」——原文强调的是在结果不可预判时保留选项、待信息足够再筛选，且可组合方案、纳入新方案。<br><strong>易错：</strong>把「九成经费」记成用于武器研发——恰恰相反，用于<strong>建厂与生产可裂变物质</strong>。</div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 曼哈顿计划</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E6%9B%BC%E5%93%88%E9%A1%BF%E8%AE%A1%E5%88%92-S.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E6%9B%BC%E5%93%88%E9%A1%BF%E8%AE%A1%E5%88%92-S.pdf" download="曼哈顿计划-S.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E6%9B%BC%E5%93%88%E9%A1%BF%E8%AE%A1%E5%88%92-S.pdf" data-title="曼哈顿计划"></div>
+</div>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" async></script>
+<script>
+
+  // 按需渲染原件，切走后保留已渲染结果
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.dataset.state) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      slot.dataset.state = 'busy';
+      slot.classList.add('busy');
+      slot.innerHTML = '<div class="pdfjs-loading">⏳ 正在加载…</div>';
+      renderPdf(slot, src);
+    });
+  }
+
+  function fallbackViewer(slot, src){
+    slot.innerHTML = '';
+    var f = document.createElement('iframe');
+    f.className = 'pdf-viewer';
+    f.src = src;
+    f.title = slot.dataset.title || '预览';
+    slot.appendChild(f);
+    slot.classList.add('loaded');
+    slot.dataset.state = 'done';
+  }
+
+  function waitForPdfJs(){
+    if(window.pdfjsLib) return Promise.resolve(true);
+    return new Promise(function(resolve){
+      var n = 0;
+      var timer = setInterval(function(){
+        n++;
+        if(window.pdfjsLib){ clearInterval(timer); resolve(true); }
+        else if(n > 160){ clearInterval(timer); resolve(false); }
+      }, 50);
+    });
+  }
+
+  async function renderPdf(slot, src){
+    var ready = await waitForPdfJs();
+    if(!ready){ fallbackViewer(slot, src); return; }
+    try{
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      var pdf = await pdfjsLib.getDocument({ url: src }).promise;
+      var total = pdf.numPages;
+      slot.innerHTML = '';
+      var wrap = document.createElement('div'); wrap.className = 'pdfjs-wrap';
+      var bar = document.createElement('div'); bar.className = 'pdfjs-toolbar';
+      bar.innerHTML = '<div class="pdfjs-toolbar-group">'
+        + '<span class="pdfjs-info"><span class="cur">1</span> / ' + total + '</span>'
+        + '</div><div class="pdfjs-toolbar-group">'
+        + '<button class="pdfjs-btn" data-act="out">− 缩小</button>'
+        + '<span class="pdfjs-info zoom">120%</span>'
+        + '<button class="pdfjs-btn" data-act="in">+ 放大</button>'
+        + '<a class="pdfjs-btn" href="' + src + '" download>↓ 下载</a>'
+        + '</div>';
+      wrap.appendChild(bar);
+      var box = document.createElement('div'); box.className = 'pdfjs-container';
+      wrap.appendChild(box);
+      slot.appendChild(wrap);
+
+      var st = { pdf:pdf, box:box, total:total, scale:1.2, cur:1, gen:0,
+                 zoomSpan:bar.querySelector('.zoom'), curSpan:bar.querySelector('.cur'),
+                 rendered:{}, pending:{}, slots:[], pageW:0, pageH:0, slotH:0, fit:1 };
+      var firstPage = await pdf.getPage(1);
+
+      function measure(){
+        var vp = firstPage.getViewport({ scale: st.scale });
+        st.pageW = vp.width; st.pageH = vp.height;
+        var avail = st.box.clientWidth - 16;
+        st.fit = (avail > 0) ? Math.min(1, avail / st.pageW) : 1;
+        st.slotH = Math.max(60, st.pageH * st.fit + 16);
+      }
+
+      function drawPage(n){
+        if(n < 1 || n > st.total || st.rendered[n] || st.pending[n]) return;
+        var gen = st.gen;
+        st.pending[n] = true;
+        (async function(){
+          try{
+            var page = await st.pdf.getPage(n);
+            if(gen !== st.gen) return;
+            var vp = page.getViewport({ scale: st.scale });
+            var cv = document.createElement('canvas'); cv.className = 'pdfjs-page';
+            cv.width = vp.width; cv.height = vp.height;
+            var ph = st.slots[n-1];
+            if(!ph) return;
+            ph.innerHTML = '';
+            ph.appendChild(cv);
+            await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+            if(gen !== st.gen) return;
+            st.rendered[n] = cv;
+          }catch(e){}
+          delete st.pending[n];
+        })();
+      }
+
+      function release(n){
+        var ph = st.slots[n-1];
+        if(ph) ph.innerHTML = '';
+        delete st.rendered[n];
+      }
+
+      function update(){
+        var top = st.box.scrollTop, h = st.box.clientHeight;
+        var first = Math.max(1, Math.floor(top / st.slotH) - 1);
+        var last = Math.min(st.total, Math.ceil((top + h) / st.slotH) + 1);
+        st.cur = Math.max(1, Math.min(st.total, Math.floor((top + h/2) / st.slotH) + 1));
+        st.curSpan.textContent = st.cur;
+        for(var n = first; n <= last; n++) drawPage(n);
+        Object.keys(st.rendered).forEach(function(k){
+          var m = +k;
+          if(m < first - 2 || m > last + 2) release(m);
+        });
+      }
+
+      function layout(){
+        st.gen++;
+        measure();
+        st.box.innerHTML = '';
+        st.rendered = {}; st.pending = {}; st.slots = [];
+        var frag = document.createDocumentFragment();
+        for(var i = 1; i <= st.total; i++){
+          var ph = document.createElement('div');
+          ph.className = 'pdfjs-page-slot';
+          ph.style.height = st.slotH + 'px';
+          frag.appendChild(ph);
+          st.slots.push(ph);
+        }
+        st.box.appendChild(frag);
+        st.zoomSpan.textContent = Math.round(st.scale * 100) + '%';
+        st.box.scrollTop = (st.cur - 1) * st.slotH;
+        update();
+      }
+
+      var scrollTimer = null;
+      st.box.addEventListener('scroll', function(){
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(update, 60);
+      });
+      bar.querySelector('[data-act="out"]').addEventListener('click', function(){
+        st.scale = Math.max(0.5, st.scale - 0.2); layout();
+      });
+      bar.querySelector('[data-act="in"]').addEventListener('click', function(){
+        st.scale = Math.min(3.0, st.scale + 0.2); layout();
+      });
+
+      layout();
+      slot.classList.add('loaded');
+      slot.dataset.state = 'done';
+    }catch(e){
+      fallbackViewer(slot, src);
+    }
+  }
+
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

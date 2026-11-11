@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模拟试题 · 管理系统工程复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; min-height:600px; }
+  .pdf-slot::before { content:'📄 加载中…'; display:flex; align-items:center; justify-content:center;
+    min-height:600px; color:#999; font-size:13px; letter-spacing:.5px;
+    border:1px dashed var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot.busy::before, .pdf-slot.loaded::before { content:none; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  /* 原件在线预览 */
+  .pdfjs-wrap { border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; overflow:hidden; }
+  .pdfjs-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:8px 14px; background:var(--blue-light); border-bottom:1px solid var(--border);
+    font-size:13px; color:var(--ink); }
+  .pdfjs-toolbar-group { display:flex; align-items:center; gap:6px; }
+  .pdfjs-btn { display:inline-flex; align-items:center; padding:4px 10px; background:var(--paper);
+    border:1px solid var(--border); border-radius:4px; cursor:pointer; font-size:13px;
+    color:var(--ink); font-family:inherit; text-decoration:none; }
+  .pdfjs-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .pdfjs-btn:disabled { opacity:.5; cursor:not-allowed; }
+  .pdfjs-info { color:var(--blue); font-weight:600; }
+  .pdfjs-container { width:100%; height:78vh; min-height:600px; overflow:auto;
+    background:var(--paper); text-align:center; }
+  .pdfjs-page-slot { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .pdfjs-page { display:block; max-width:100%; max-height:100%; width:auto; height:auto;
+    box-shadow:0 1px 4px rgba(0,0,0,.08); background:#fff; }
+  .pdfjs-loading { display:flex; align-items:center; justify-content:center; height:78vh;
+    min-height:600px; color:#999; font-size:13px; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdfjs-container, .pdfjs-loading { height:60vh; min-height:400px; }
+    .pdf-slot::before { min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+    .exam-banner, .exam-legend { flex-direction:column; align-items:flex-start; }
+  }
+  /* ── 考点星级 ── */
+  .star { font-weight:700; letter-spacing:1px; white-space:nowrap; }
+  .star.s3 { color:var(--red); }
+  .star.s2 { color:var(--gold); }
+  .star.s1 { color:#8a8073; }
+  .exam-banner { background:var(--red-light); border-left:4px solid var(--red); border-radius:0 6px 6px 0;
+    padding:11px 16px; margin:0 0 20px; font-size:13.5px; color:#7a1c12; display:flex; gap:10px;
+    flex-wrap:wrap; align-items:center; }
+  .exam-banner strong { color:var(--red); }
+  .exam-legend { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 16px; }
+  .exam-legend div { background:var(--paper); border:1px solid var(--border); border-radius:6px;
+    padding:8px 13px; font-size:12.5px; line-height:1.7; }
+  table.exam-table th:nth-child(2), table.exam-table td:nth-child(2) { white-space:nowrap; }
+
+  /* 试卷单元 */
+  .exam-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; margin:16px 0 24px; }
+  .exam-card { display:block; background:var(--paper); border:1px solid var(--border); border-radius:8px;
+    padding:15px 17px; cursor:pointer; transition:.2s; text-decoration:none; }
+  .exam-card:hover { border-color:var(--blue); background:var(--blue-light); transform:translateY(-2px); }
+  .exam-title { font-size:14px; font-weight:600; color:var(--blue); margin-bottom:6px; }
+  .exam-meta { display:flex; gap:10px; font-size:12.5px; color:#777; flex-wrap:wrap; }
+  .paper-block { margin-bottom:28px; }
+  .paper-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .paper-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .paper-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .paper-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px;
+    background:var(--bg); white-space:nowrap; }
+  .paper-btn:hover { background:var(--blue-light); }
+  .paper-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .paper-btn.primary:hover { background:#a83224; }
+  @media (max-width:640px) {
+    .paper-head { flex-direction:column; align-items:flex-start; }
+    .exam-list { grid-template-columns:1fr; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Management Systems Engineering · Exam</div>
+  <h1>模拟试题</h1>
+  <div class="subtitle">9 套试卷</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 全部试卷</div>
+  <div class="nav-tab" data-tab="p1" onclick="switchTab('p1')">试卷 1</div>
+  <div class="nav-tab" data-tab="p2" onclick="switchTab('p2')">试卷 2</div>
+  <div class="nav-tab" data-tab="p3" onclick="switchTab('p3')">试卷 3</div>
+  <div class="nav-tab" data-tab="p4" onclick="switchTab('p4')">试卷 4</div>
+  <div class="nav-tab" data-tab="p5" onclick="switchTab('p5')">试卷 5</div>
+  <div class="nav-tab" data-tab="p6" onclick="switchTab('p6')">试卷 6</div>
+  <div class="nav-tab" data-tab="p7" onclick="switchTab('p7')">试卷 7</div>
+  <div class="nav-tab" data-tab="p8" onclick="switchTab('p8')">试卷 8</div>
+  <div class="nav-tab" data-tab="p9" onclick="switchTab('p9')">试卷 9</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">全部试卷</div>
+<div class="exam-list">
+<a class="exam-card" onclick="switchTab('p1')">
+  <div class="exam-title">📘 试卷 1</div>
+</a>
+<a class="exam-card" onclick="switchTab('p2')">
+  <div class="exam-title">📘 试卷 2</div>
+</a>
+<a class="exam-card" onclick="switchTab('p3')">
+  <div class="exam-title">📘 试卷 3</div>
+</a>
+<a class="exam-card" onclick="switchTab('p4')">
+  <div class="exam-title">📘 试卷 4</div>
+</a>
+<a class="exam-card" onclick="switchTab('p5')">
+  <div class="exam-title">📘 试卷 5</div>
+</a>
+<a class="exam-card" onclick="switchTab('p6')">
+  <div class="exam-title">📘 试卷 6</div>
+</a>
+<a class="exam-card" onclick="switchTab('p7')">
+  <div class="exam-title">📘 试卷 7</div>
+</a>
+<a class="exam-card" onclick="switchTab('p8')">
+  <div class="exam-title">📘 试卷 8</div>
+</a>
+<a class="exam-card" onclick="switchTab('p9')">
+  <div class="exam-title">📘 试卷 9</div>
+</a>
+</div>
+
+</div>
+
+<div class="section" id="section-p1">
+
+<div class="paper-block">
+  <div class="paper-head">
+    <div class="paper-name">试卷 1</div>
+    <div class="paper-actions">
+      <a class="paper-btn" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B71_%E7%AD%94%E6%A1%88%E7%89%88.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="paper-btn primary" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B71_%E7%AD%94%E6%A1%88%E7%89%88.pdf" download="管理系统工程_模拟试卷1_答案版.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B71_%E7%AD%94%E6%A1%88%E7%89%88.pdf"></div>
+</div>
+
+</div>
+
+<div class="section" id="section-p2">
+
+<div class="paper-block">
+  <div class="paper-head">
+    <div class="paper-name">试卷 2</div>
+    <div class="paper-actions">
+      <a class="paper-btn" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B72_%E7%AD%94%E6%A1%88%E7%89%88.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="paper-btn primary" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B72_%E7%AD%94%E6%A1%88%E7%89%88.pdf" download="管理系统工程_模拟试卷2_答案版.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B72_%E7%AD%94%E6%A1%88%E7%89%88.pdf"></div>
+</div>
+
+</div>
+
+<div class="section" id="section-p3">
+
+<div class="paper-block">
+  <div class="paper-head">
+    <div class="paper-name">试卷 3</div>
+    <div class="paper-actions">
+      <a class="paper-btn" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E9%A2%983_%E7%AD%94%E6%A1%88%E7%89%88.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="paper-btn primary" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E9%A2%983_%E7%AD%94%E6%A1%88%E7%89%88.pdf" download="管理系统工程_模拟试题3_答案版.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E9%A2%983_%E7%AD%94%E6%A1%88%E7%89%88.pdf"></div>
+</div>
+
+</div>
+
+<div class="section" id="section-p4">
+
+<div class="paper-block">
+  <div class="paper-head">
+    <div class="paper-name">试卷 4</div>
+    <div class="paper-actions">
+      <a class="paper-btn" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E9%A2%984_%E7%AD%94%E6%A1%88%E7%89%88.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="paper-btn primary" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E9%A2%984_%E7%AD%94%E6%A1%88%E7%89%88.pdf" download="管理系统工程_模拟试题4_答案版.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E9%A2%984_%E7%AD%94%E6%A1%88%E7%89%88.pdf"></div>
+</div>
+
+</div>
+
+<div class="section" id="section-p5">
+
+<div class="paper-block">
+  <div class="paper-head">
+    <div class="paper-name">试卷 5</div>
+    <div class="paper-actions">
+      <a class="paper-btn" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B75_%E7%AD%94%E6%A1%88%E7%89%88.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="paper-btn primary" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B75_%E7%AD%94%E6%A1%88%E7%89%88.pdf" download="管理系统工程_模拟试卷5_答案版.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B75_%E7%AD%94%E6%A1%88%E7%89%88.pdf"></div>
+</div>
+
+</div>
+
+<div class="section" id="section-p6">
+
+<div class="paper-block">
+  <div class="paper-head">
+    <div class="paper-name">试卷 6</div>
+    <div class="paper-actions">
+      <a class="paper-btn" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B76_%E7%AD%94%E6%A1%88%E7%89%88.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="paper-btn primary" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B76_%E7%AD%94%E6%A1%88%E7%89%88.pdf" download="管理系统工程_模拟试卷6_答案版.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B76_%E7%AD%94%E6%A1%88%E7%89%88.pdf"></div>
+</div>
+
+</div>
+
+<div class="section" id="section-p7">
+
+<div class="paper-block">
+  <div class="paper-head">
+    <div class="paper-name">试卷 7</div>
+    <div class="paper-actions">
+      <a class="paper-btn" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B77_%E7%AD%94%E6%A1%88%E7%89%88.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="paper-btn primary" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B77_%E7%AD%94%E6%A1%88%E7%89%88.pdf" download="管理系统工程_模拟试卷7_答案版.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B77_%E7%AD%94%E6%A1%88%E7%89%88.pdf"></div>
+</div>
+
+</div>
+
+<div class="section" id="section-p8">
+
+<div class="paper-block">
+  <div class="paper-head">
+    <div class="paper-name">试卷 8</div>
+    <div class="paper-actions">
+      <a class="paper-btn" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B78_%E7%AD%94%E6%A1%88%E7%89%88.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="paper-btn primary" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B78_%E7%AD%94%E6%A1%88%E7%89%88.pdf" download="管理系统工程_模拟试卷8_答案版.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B78_%E7%AD%94%E6%A1%88%E7%89%88.pdf"></div>
+</div>
+
+</div>
+
+<div class="section" id="section-p9">
+
+<div class="paper-block">
+  <div class="paper-head">
+    <div class="paper-name">试卷 9</div>
+    <div class="paper-actions">
+      <a class="paper-btn" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B79_%E7%AD%94%E6%A1%88%E7%89%88.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="paper-btn primary" href="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B79_%E7%AD%94%E6%A1%88%E7%89%88.pdf" download="管理系统工程_模拟试卷9_答案版.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../exam/%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B_%E6%A8%A1%E6%8B%9F%E8%AF%95%E5%8D%B79_%E7%AD%94%E6%A1%88%E7%89%88.pdf"></div>
+</div>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" async></script>
+<script>
+
+  // 按需渲染原件，切走后保留已渲染结果
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.dataset.state) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      slot.dataset.state = 'busy';
+      slot.classList.add('busy');
+      slot.innerHTML = '<div class="pdfjs-loading">⏳ 正在加载…</div>';
+      renderPdf(slot, src);
+    });
+  }
+
+  function fallbackViewer(slot, src){
+    slot.innerHTML = '';
+    var f = document.createElement('iframe');
+    f.className = 'pdf-viewer';
+    f.src = src;
+    f.title = slot.dataset.title || '预览';
+    slot.appendChild(f);
+    slot.classList.add('loaded');
+    slot.dataset.state = 'done';
+  }
+
+  function waitForPdfJs(){
+    if(window.pdfjsLib) return Promise.resolve(true);
+    return new Promise(function(resolve){
+      var n = 0;
+      var timer = setInterval(function(){
+        n++;
+        if(window.pdfjsLib){ clearInterval(timer); resolve(true); }
+        else if(n > 160){ clearInterval(timer); resolve(false); }
+      }, 50);
+    });
+  }
+
+  async function renderPdf(slot, src){
+    var ready = await waitForPdfJs();
+    if(!ready){ fallbackViewer(slot, src); return; }
+    try{
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      var pdf = await pdfjsLib.getDocument({ url: src }).promise;
+      var total = pdf.numPages;
+      slot.innerHTML = '';
+      var wrap = document.createElement('div'); wrap.className = 'pdfjs-wrap';
+      var bar = document.createElement('div'); bar.className = 'pdfjs-toolbar';
+      bar.innerHTML = '<div class="pdfjs-toolbar-group">'
+        + '<span class="pdfjs-info"><span class="cur">1</span> / ' + total + '</span>'
+        + '</div><div class="pdfjs-toolbar-group">'
+        + '<button class="pdfjs-btn" data-act="out">− 缩小</button>'
+        + '<span class="pdfjs-info zoom">120%</span>'
+        + '<button class="pdfjs-btn" data-act="in">+ 放大</button>'
+        + '<a class="pdfjs-btn" href="' + src + '" download>↓ 下载</a>'
+        + '</div>';
+      wrap.appendChild(bar);
+      var box = document.createElement('div'); box.className = 'pdfjs-container';
+      wrap.appendChild(box);
+      slot.appendChild(wrap);
+
+      var st = { pdf:pdf, box:box, total:total, scale:1.2, cur:1, gen:0,
+                 zoomSpan:bar.querySelector('.zoom'), curSpan:bar.querySelector('.cur'),
+                 rendered:{}, pending:{}, slots:[], pageW:0, pageH:0, slotH:0, fit:1 };
+      var firstPage = await pdf.getPage(1);
+
+      function measure(){
+        var vp = firstPage.getViewport({ scale: st.scale });
+        st.pageW = vp.width; st.pageH = vp.height;
+        var avail = st.box.clientWidth - 16;
+        st.fit = (avail > 0) ? Math.min(1, avail / st.pageW) : 1;
+        st.slotH = Math.max(60, st.pageH * st.fit + 16);
+      }
+
+      function drawPage(n){
+        if(n < 1 || n > st.total || st.rendered[n] || st.pending[n]) return;
+        var gen = st.gen;
+        st.pending[n] = true;
+        (async function(){
+          try{
+            var page = await st.pdf.getPage(n);
+            if(gen !== st.gen) return;
+            var vp = page.getViewport({ scale: st.scale });
+            var cv = document.createElement('canvas'); cv.className = 'pdfjs-page';
+            cv.width = vp.width; cv.height = vp.height;
+            var ph = st.slots[n-1];
+            if(!ph) return;
+            ph.innerHTML = '';
+            ph.appendChild(cv);
+            await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+            if(gen !== st.gen) return;
+            st.rendered[n] = cv;
+          }catch(e){}
+          delete st.pending[n];
+        })();
+      }
+
+      function release(n){
+        var ph = st.slots[n-1];
+        if(ph) ph.innerHTML = '';
+        delete st.rendered[n];
+      }
+
+      function update(){
+        var top = st.box.scrollTop, h = st.box.clientHeight;
+        var first = Math.max(1, Math.floor(top / st.slotH) - 1);
+        var last = Math.min(st.total, Math.ceil((top + h) / st.slotH) + 1);
+        st.cur = Math.max(1, Math.min(st.total, Math.floor((top + h/2) / st.slotH) + 1));
+        st.curSpan.textContent = st.cur;
+        for(var n = first; n <= last; n++) drawPage(n);
+        Object.keys(st.rendered).forEach(function(k){
+          var m = +k;
+          if(m < first - 2 || m > last + 2) release(m);
+        });
+      }
+
+      function layout(){
+        st.gen++;
+        measure();
+        st.box.innerHTML = '';
+        st.rendered = {}; st.pending = {}; st.slots = [];
+        var frag = document.createDocumentFragment();
+        for(var i = 1; i <= st.total; i++){
+          var ph = document.createElement('div');
+          ph.className = 'pdfjs-page-slot';
+          ph.style.height = st.slotH + 'px';
+          frag.appendChild(ph);
+          st.slots.push(ph);
+        }
+        st.box.appendChild(frag);
+        st.zoomSpan.textContent = Math.round(st.scale * 100) + '%';
+        st.box.scrollTop = (st.cur - 1) * st.slotH;
+        update();
+      }
+
+      var scrollTimer = null;
+      st.box.addEventListener('scroll', function(){
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(update, 60);
+      });
+      bar.querySelector('[data-act="out"]').addEventListener('click', function(){
+        st.scale = Math.max(0.5, st.scale - 0.2); layout();
+      });
+      bar.querySelector('[data-act="in"]').addEventListener('click', function(){
+        st.scale = Math.min(3.0, st.scale + 0.2); layout();
+      });
+
+      layout();
+      slot.classList.add('loaded');
+      slot.dataset.state = 'done';
+    }catch(e){
+      fallbackViewer(slot, src);
+    }
+  }
+
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

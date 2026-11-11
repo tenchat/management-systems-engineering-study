@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五讲 系统结构化模型 · 管理系统工程复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; min-height:600px; }
+  .pdf-slot::before { content:'📄 加载中…'; display:flex; align-items:center; justify-content:center;
+    min-height:600px; color:#999; font-size:13px; letter-spacing:.5px;
+    border:1px dashed var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot.busy::before, .pdf-slot.loaded::before { content:none; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  /* 原件在线预览 */
+  .pdfjs-wrap { border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; overflow:hidden; }
+  .pdfjs-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:8px 14px; background:var(--blue-light); border-bottom:1px solid var(--border);
+    font-size:13px; color:var(--ink); }
+  .pdfjs-toolbar-group { display:flex; align-items:center; gap:6px; }
+  .pdfjs-btn { display:inline-flex; align-items:center; padding:4px 10px; background:var(--paper);
+    border:1px solid var(--border); border-radius:4px; cursor:pointer; font-size:13px;
+    color:var(--ink); font-family:inherit; text-decoration:none; }
+  .pdfjs-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .pdfjs-btn:disabled { opacity:.5; cursor:not-allowed; }
+  .pdfjs-info { color:var(--blue); font-weight:600; }
+  .pdfjs-container { width:100%; height:78vh; min-height:600px; overflow:auto;
+    background:var(--paper); text-align:center; }
+  .pdfjs-page-slot { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .pdfjs-page { display:block; max-width:100%; max-height:100%; width:auto; height:auto;
+    box-shadow:0 1px 4px rgba(0,0,0,.08); background:#fff; }
+  .pdfjs-loading { display:flex; align-items:center; justify-content:center; height:78vh;
+    min-height:600px; color:#999; font-size:13px; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdfjs-container, .pdfjs-loading { height:60vh; min-height:400px; }
+    .pdf-slot::before { min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+    .exam-banner, .exam-legend { flex-direction:column; align-items:flex-start; }
+  }
+  /* ── 考点星级 ── */
+  .star { font-weight:700; letter-spacing:1px; white-space:nowrap; }
+  .star.s3 { color:var(--red); }
+  .star.s2 { color:var(--gold); }
+  .star.s1 { color:#8a8073; }
+  .exam-banner { background:var(--red-light); border-left:4px solid var(--red); border-radius:0 6px 6px 0;
+    padding:11px 16px; margin:0 0 20px; font-size:13.5px; color:#7a1c12; display:flex; gap:10px;
+    flex-wrap:wrap; align-items:center; }
+  .exam-banner strong { color:var(--red); }
+  .exam-legend { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 16px; }
+  .exam-legend div { background:var(--paper); border:1px solid var(--border); border-radius:6px;
+    padding:8px 13px; font-size:12.5px; line-height:1.7; }
+  table.exam-table th:nth-child(2), table.exam-table td:nth-child(2) { white-space:nowrap; }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Management Systems Engineering · Lecture 5</div>
+  <h1>第五讲 系统结构化模型</h1>
+  <div class="subtitle">模型化基础 · 邻接/可达/缩减矩阵 · ISM 实用方法 · ISM 规范方法</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="exam" onclick="switchTab('exam')">🎯 考点星级</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="matrix" onclick="switchTab('matrix')">🔢 结构的表达与矩阵</div>
+  <div class="nav-tab" data-tab="practical" onclick="switchTab('practical')">🛠 ISM 实用方法</div>
+  <div class="nav-tab" data-tab="normative" onclick="switchTab('normative')">📐 ISM 规范方法</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="keypoints" onclick="switchTab('keypoints')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="exam-banner"><span class="star s3">★★★</span><strong>必考核心 4 项</strong><span class="star s2">★★</span><span>重点掌握 3 项</span><span class="star s1">★</span><span>了解 1 项</span></div>
+
+  <div class="sec-title">本讲目录（讲义第 1 页）</div>
+  <div class="flow"><span>一 模型与模型化</span><i>→</i><span>二 系统结构化模型基础</span><i>→</i><span>三 解释结构模型 ISM</span><i>→</i><span>四 ISM 实用方法</span><i>→</i><span>五 ISM 规范方法</span></div>
+  <div class="sec-title">知识地图</div>
+  <div class="mindmap"><div class="mindmap-center">第五讲 · 系统结构化模型</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">模型与模型化</div><ul class="branch-body">
+        <li>模型定义、三个特征、本质</li><li>分类：仿真 / 数学 / 结构（最常用）</li>
+        <li>建模一般过程 8 步</li><li>结构模型＝定性表示要素及关联</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">结构的三种表达</div><ul class="branch-body">
+        <li>集合表达：S 与 Rb；二元关系、传递性、强连接</li>
+        <li>有向连接图：回路、环、树、关联树</li>
+        <li>矩阵表达：邻接矩阵 A、可达矩阵 M、缩减矩阵 M′</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">ISM 实用方法</div><ul class="branch-body">
+        <li>方格图 V / A / X 与递推关系</li><li>加入单位矩阵得可达矩阵</li>
+        <li>按每行「1」个数由少到多重排</li>
+        <li>分解最大单位矩阵、补回强连接要素、绘图</li>
+        <li>六步小结与优缺点</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">ISM 规范方法</div><ul class="branch-body">
+        <li>区域划分 ∏(S) → 块对角矩阵 M(P)</li>
+        <li>级位划分 ∏(P) → 区域块三角矩阵 M(L)</li>
+        <li>骨架矩阵 A′ = M″(L) − I</li>
+        <li>绘制多级递阶有向图 D(A′)</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="formula-box"><div class="formula-name">矩阵变换主线（第 73 页，本讲核心背诵点）</div>
+    <div class="formula-body">M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)</div>
+    <div class="formula-note">对应操作：区域划分 → 级位划分 → 强连接要素缩减 → 剔除超级二元关系 → 去掉自身关系 → 绘图。</div>
+  </div>
+
+</div>
+
+<div class="section" id="section-exam">
+
+<div class="sec-title">考点等级</div>
+<div class="exam-legend">
+<div><span class="star s3">★★★</span> 必考核心 · 论述、综合、填空高频，必须能默写与运用</div>
+<div><span class="star s2">★★</span> 重点掌握 · 简答、判断，要求表述准确</div>
+<div><span class="star s1">★</span> 了解 · 常识与背景，能辨识即可</div>
+</div>
+  <div class="sec-title">考点清单</div>
+<table class="exam-table"><tr><th>考点</th><th>等级</th><th>题型</th><th>掌握要求</th></tr>
+<tr><td>ISM 完整流程与矩阵运算</td><td><span class="star s3">★★★</span></td><td>综合 30 分</td><td>邻接矩阵 → 可达矩阵 → 区域划分 → 级位划分 → 骨架矩阵 → 多级递阶有向图</td></tr>
+<tr><td>常用模型三类：结构模型、数学模型、仿真模型</td><td><span class="star s3">★★★</span></td><td>填空</td><td>必须能准确填出，是最易失分的填空题</td></tr>
+<tr><td>建立模型的一般过程八条</td><td><span class="star s3">★★★</span></td><td>简答</td><td>答出五条且逻辑自洽即可，不要求死记全部条目</td></tr>
+<tr><td>结构模型化中的矩阵运算</td><td><span class="star s3">★★★</span></td><td>综合 / 填空</td><td>布尔运算、推移律、可达矩阵 M=(A+I)ᵏ、区域与级位划分规则</td></tr>
+<tr><td>结构模型的定义与模型化</td><td><span class="star s2">★★</span></td><td>简答</td><td>定性表示要素间本质上的相互依赖、相互制约和关联</td></tr>
+<tr><td>级位划分与递阶结构图绘制</td><td><span class="star s2">★★</span></td><td>综合</td><td>第 1 级 / 第 2 级 / 第 3 级，能按矩阵画有向弧</td></tr>
+<tr><td>ISM 实用方法与规范方法</td><td><span class="star s2">★★</span></td><td>综合</td><td>实物化方法与回路法两种解题路径任选其一</td></tr>
+<tr><td>模型的分类与特征</td><td><span class="star s1">★</span></td><td>了解</td><td>类比、仿真、形象、符号、概念</td></tr>
+</table>
+  <div class="sec-title">必考精讲</div>
+<div class="sec-title">三类最常用模型</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">结构模型</div><div class="def">定性表示系统构成要素以及它们之间存在的本质上相互依赖、相互制约和关联情况的模型。</div></div>
+    <div class="concept-item"><div class="term">数学模型</div><div class="def">用数量关系与方程描述系统要素及行为过程的模型。</div></div>
+    <div class="concept-item"><div class="term">仿真模型</div><div class="def">能描述系统结构或行为过程、具有一定逻辑关系或数量关系，可在计算机上试验的模型。</div></div>
+  </div>
+  <div class="card"><p>模型是对现实系统抽象表达的结果，应能反映出系统某个方面的组成部分（要素）及其相互关系；模型化即构建系统模型的过程及方法，兼顾真实性（现实性）和易处理性。</p></div>
+  <div class="sec-title">建立模型的一般过程（八条）</div>
+  <div class="steps">
+    <div class="step">明确建模目的和要求。</div>
+    <div class="step">弄清系统或子系统中的主要因素及其相互关系。</div>
+    <div class="step">选择模型方法。</div>
+    <div class="step">确定模型结构。</div>
+    <div class="step">估计模型参数。</div>
+    <div class="step">模型试运行。</div>
+    <div class="step">对模型进行实验研究。</div>
+    <div class="step">对模型进行必要修正。</div>
+  </div>
+  <div class="alert alert-gold">评分要求：<strong>逻辑自洽地答出五条</strong>即可，不要求死记全部条目。</div>
+  <div class="sec-title">ISM 主线与矩阵运算</div>
+  <div class="flow"><span>邻接矩阵 A</span><i>→</i><span>可达矩阵 M = (A+I)ᵏ</span><i>→</i><span>区域划分</span><i>→</i><span>级位划分</span><i>→</i><span>骨架矩阵</span><i>→</i><span>多级递阶有向图</span></div>
+  <div class="formula-box"><div class="formula-name">布尔运算规则与推移律</div><div class="formula-body">0 + 0 = 0，0 + 1 = 1，1 + 1 = 1；0 × 0 = 0，0 × 1 = 0，1 × 1 = 1
+(A + I) ≠ (A + I)² ≠ … ≠ (A + I)ᵏ = (A + I)ᵏ⁺¹ = M</div><div class="formula-note">I 为单位矩阵，k 由推移律确定；M 即可达矩阵。</div></div>
+  <div class="card"><p>级位划分是建立多级递阶结构模型的关键工作：确定某区域内各要素所处层次地位。绘制多级递阶有向图时，把所有要素按已有层次排列，再按骨架矩阵中两方框交汇处的「1」画出不同层次要素间直接联系的有向弧。</p></div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">一、模型与模型化（第 2–6 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">模型</div><div class="def">对现实系统<em>抽象表达</em>的结果；应能反映（抽象或模仿）出系统某个方面的组成部分（要素）及其相互关系。</div></div>
+    <div class="concept-item"><div class="term">模型化</div><div class="def">构建系统模型的过程及方法，<em>兼顾到现（真）实性和易处理性</em>。</div></div>
+    <div class="concept-item"><div class="term">模型的三个特征</div><div class="def">①它是现实世界部分的抽象或模仿；②由那些与分析的问题有关的因素构成；③表明有关因素间的相互关系。</div></div>
+    <div class="concept-item"><div class="term">模型的本质</div><div class="def">利用模型与原型之间某方面的<em>相似关系</em>，在研究过程中用模型代替原型，通过对模型的研究得到关于原型的一些信息。</div></div>
+    <div class="concept-item"><div class="term">最常用的模型分类</div><div class="def"><em>仿真、数学、结构</em>。第 4 页图示另含类比、形象、符号、概念、图像、物理、图示、字句、描述、思维等散落词句。</div></div>
+    <div class="concept-item"><div class="term">建模一般过程（8 步）</div><div class="def">①明确建模目的和要求；②弄清系统或子系统中的主要因素及其相互关系；③选择模型方法；④确定模型结构；⑤估计模型参数；⑥模型试运行；⑦对模型进行实验研究；⑧对模型进行必要修正。</div></div>
+  </div>
+  <div class="sub-title">结构模型（第 7 页）</div>
+  <div class="alert alert-blue">结构模型是<strong>定性</strong>表示系统构成要素以及它们之间存在着的本质上相互依赖、相互制约和关联情况的模型；<strong>结构模型化</strong>即建立系统结构模型的过程。</div>
+  <div class="sec-title">二、ISM 技术（第 32–33 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">来源与定义</div><div class="def">ISM（原文括注 Interactive Structure Modeling）是<em>美国华费尔特教授于 1973 年</em>作为分析复杂的社会经济系统有关问题的一种方法而开发的。特点：把复杂系统分解为若干子系统（要素），利用人们的实践经验和知识以及计算机的帮助，最终将系统构造成一个<em>多级递阶的结构模型</em>。</div></div>
+    <div class="concept-item"><div class="term">作用与任务</div><div class="def">作用：主要描述系统构成元素之间的关联关系，<em>适用于一些宏观问题的定性分析</em>。任务：通过构造解析将复杂系统分解成条理分明、多级递阶的结构形式（结构图）。</div></div>
+    <div class="concept-item"><div class="term">基本思想</div><div class="def">通过各种创造性技术提取问题的构成要素，利用有向图、矩阵等工具和计算机技术，对要素及其相互关系等信息进行处理，最后用文字加以解释说明，明确问题的层次和整体结构，提高对问题的认识和理解程度。</div></div>
+    <div class="concept-item"><div class="term">核心</div><div class="def"><em>通过对可达矩阵的处理，建立系统问题的递阶结构模型</em>。</div></div>
+  </div>
+  <div class="sec-title">三、ISM 的优点与不足（第 76 页）</div>
+  <div class="compare-grid">
+    <div class="compare-card"><div class="compare-head g">优点</div><ul class="compare-body"><li>把模糊不清的思想、看法转化为直观的具有良好结构关系的模型</li><li>特别适用于变量众多、关系复杂而结构不明晰的系统分析</li><li>也可用于方案的排序</li></ul></div>
+    <div class="compare-card"><div class="compare-head r">缺点</div><ul class="compare-body"><li>级与级间不存在反馈回路</li><li>要素间逻辑关系在一定程度上依赖人们的经验</li><li>能够胜任协调人角色的人员目前尚不多见</li></ul></div>
+    <div class="compare-card"><div class="compare-head b">方法核心（第 74 页）</div><ul class="compare-body"><li>对系统要素间的关系（尤其是因果关系）进行层次化处理</li><li>最终形成具有多级递阶关系和解释功能的结构模型（图）</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="section-matrix">
+
+<div class="sec-title">一、集合表达（第 8–12 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">要素集合</div><div class="def">设系统由 n（<code class="inline">n≥2</code>）个要素组成，其集合为 S：<code class="inline">S = {S1, S2, …, Sn}</code>。</div></div>
+    <div class="concept-item"><div class="term">二元关系 R</div><div class="def">根据系统的性质和研究目的所约定的、存在于系统中两个要素 (Si, Sj) 之间的关系 Rij（简记 R），记作 <code class="inline">Si R Sj</code>。包括影响关系、因果关系、包含关系、隶属关系及各种可比较的关系（大小、先后、轻重、优劣等）。</div></div>
+    <div class="concept-item"><div class="term">★ 传递性</div><div class="def">若 <code class="inline">SiRSj、SjRSk</code>，则有 <code class="inline">SiRSk</code>。反映两个要素的<em>间接联系</em>，记作 <code class="inline">Rᵗ</code>（t 为传递次数）。</div></div>
+    <div class="concept-item"><div class="term">★ 强连接关系</div><div class="def">既有 <code class="inline">SiRSj</code>，又有 <code class="inline">SjRSi</code>；<em>具有强连接关系的各要素之间存在替换性</em>。</div></div>
+  </div>
+  <div class="formula-box"><div class="formula-name">二元关系集合 Rb（第 11 页）</div>
+    <div class="formula-body">Rb = { (Si, Sj) | Si、Sj ∈ S，SiRSj，i、j = 1,2,…,n }</div>
+    <div class="formula-note">★ 用系统的构成要素集合 S 和在 S 上确定的某种二元关系集合 Rb 来共同表示系统的某种基本结构。</div>
+  </div>
+  <div class="sub-title">例 1（第 12 页，完整题干与答案 · 本讲统一例题）</div>
+  <div class="card"><p>某系统由七个要素组成（S1…S7），其中 <strong>S2 影响 S1，S3 影响 S4，S4 影响 S5，S7 影响 S2，S4 和 S6 相互影响</strong>。请用要素集合 S 和二元关系集合 Rb 表示该系统的基本结构。</p>
+    <pre class="eq">S  = { S1, S2, S3, S4, S5, S6, S7 }
+Rb = { (S2,S1), (S3,S4), (S4,S5), (S7,S2), (S4,S6), (S6,S4) }</pre>
+    <p style="margin-bottom:0">该例在第 35 页、第 58 页被反复用作实用方法与规范方法的统一例题。</p></div>
+  <div class="sec-title">二、有向连接图法（第 17–20 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">有向连接图</div><div class="def">由节点和连接各节点的有向边组成的、用来表达系统结构的图形。</div></div>
+    <div class="concept-item"><div class="term">回路</div><div class="def">从某节点出发沿有向边、通过其它某些节点<em>各一次</em>，可回到该节点时形成回路。</div></div>
+    <div class="concept-item"><div class="term">环</div><div class="def">一个节点的有向边若<em>直接与该节点相连接</em>，则构成一个环。</div></div>
+    <div class="concept-item"><div class="term">树</div><div class="def">图中只有<em>一个源点</em>（只有有向边输出而无输入）或<em>一个汇点</em>（只有输入而无输出），且<em>没有回路和环</em>。</div></div>
+    <div class="concept-item"><div class="term">关联树</div><div class="def">节点上有<em>加权值 W</em>，边上有<em>关联值 r</em>。原文数值：W=0.3、W=0.7；r=0.4/0.6/0.5/0.5；W=0.3×0.4=0.12；W=0.3×0.6=0.18；W=0.7×0.5=0.35；W=0.7×0.5=0.35。</div></div>
+    <div class="concept-item"><div class="term">绘图规则（第 20 页）</div><div class="def"><em>节点数 = 要素个数；有向边数 = 二元关系数</em>。</div></div>
+  </div>
+  <div class="card"><div class="card-title">例 2（第 20 页，完整题干）</div>
+    <pre class="eq">S  = ( S1, S2, S3, S4, S5, S6 )
+Rb = { (S2,S3), (S3,S1), (S3,S2), (S3,S4), (S4,S5), (S4,S6), (S5,S1), (S6,S1) }</pre>
+    <p style="margin-bottom:0">要求：用有向连接图表达该系统结构（图形见讲义第 20 页）。</p></div>
+  <div class="sec-title">三、矩阵表达（第 21–31 页）</div>
+  <table><tr><th>矩阵</th><th>含义与规则</th></tr>
+    <tr><td><strong>邻接矩阵 A</strong></td><td>表示系统要素间<strong>基本二元关系或直接联系</strong>情况的方阵，描述图中各节点两两间邻接的关系。元素：aij = 1 表示 Si R Sj（有关系）；aij = 0 表示无关系。规则：①矩阵行（列）数 = 有向连接图的节点数；②<strong>行影响列</strong>；③矩阵中「1」的个数 = 有向边数。对应每节点的<strong>行</strong>中 1 的数量是<strong>离开</strong>该节点的有向边数；<strong>列</strong>中 1 的数量是<strong>进入</strong>该节点的有向边数。</td></tr>
+    <tr><td><strong>可达矩阵 M</strong></td><td>表示要素之间<strong>任意次传递性二元关系</strong>，或有向图上两节点之间通过<strong>任意长路径可以到达</strong>情况的方阵。两种求法：①根据有向图直接写出；②根据邻接矩阵计算。</td></tr>
+    <tr><td><strong>缩减可达矩阵 M′</strong></td><td>若可达矩阵中两个节点相应的<strong>行、列元素值分别完全相同</strong>，说明二者构成<strong>回路集</strong>，只选其中一个节点即可代表回路集中其他节点，从而简化可达矩阵，记作 M′。第 31 页示例中 M′ 的要素标号为 S1、S2、S3、S4、S5、S7（去掉了 S6）。</td></tr>
+    <tr><td><strong>骨架矩阵 A′</strong></td><td>M 的<strong>最小实现矩阵</strong>，即最小实现多级递阶结构矩阵，由 M(L) 缩约得到（见「规范方法」标签）。</td></tr>
+  </table>
+  <div class="formula-box"><div class="formula-name">可达矩阵的求法（第 26 页）</div>
+    <div class="formula-body">M = (A + I)^r
+A1 = (A + I)， A2 = (A + I)² = A1²， …， Ar−1 = (A + I)^(r−1)
+若 A1 ≠ A2 ≠ … ≠ Ar−1 = Ar  (r &lt; n−1)，则 Ar−1 = M 称为可达矩阵</div>
+    <div class="formula-note">布尔代数法则（第 28 页，原文完整）：1+1=1，1+0=0+1=1，1×1=1，1×0=0×1=0。第 29 页结论：M 反映元素间直接和间接关系，若 (A+I)ʳ 中某元素由 0 变为 1，表示对应节点需经 r 条路才能到达。</div>
+  </div>
+  <div class="card"><div class="card-title">例 4（第 24 页，完整题干）</div>
+    <pre class="eq">S  = { S1, S2, S3, S4, S5, S6, S7 }
+Rb = { (S2,S1), (S3,S4), (S4,S5), (S4,S6), (S6,S4), (S7,S2) }</pre>
+    <p style="margin-bottom:0">要求：分别用邻接矩阵和有向连接图表达该系统结构。</p></div>
+  <div class="sub-title">课堂讨论素材</div>
+  <div class="card"><ul class="styled">
+    <li><strong>影响人口的问题（11 个，第 13 页）：</strong>①期望寿命；②医疗保健水平；③国民生育能力；④计划生育政策；⑥食物营养；⑤国民思想风俗；⑦环境污染程度；⑧国民收入；⑨国民素质；⑩出生率；⑪死亡率。（原文 ⑥ 排在 ⑤ 之前）</li>
+    <li><strong>一个孩子的学习问题（11 个，第 16 页）：</strong>1 成绩不好、2 老师常批评、3 上课不认真、4 平时作业不认真、5 学习环境差、6 太贪玩、7 父母常打牌、8 父母不管、9 朋友不好、10 给很多钱、11 缺乏自信。</li>
+  </ul></div>
+
+</div>
+
+<div class="section" id="section-practical">
+
+<div class="sec-title">一、判定二元关系，建立可达矩阵及缩减矩阵（第 34–36 页）</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">V</div><div class="def">表示<em>行要素直接影响列要素</em>。</div></div>
+    <div class="concept-item"><div class="term">A</div><div class="def">表示<em>列要素直接影响行要素</em>。</div></div>
+    <div class="concept-item"><div class="term">X</div><div class="def">表示<em>行列要素互相影响</em>。</div></div>
+    <div class="concept-item"><div class="term">(A) / (V) / (X)</div><div class="def">加括号的标识符表示要素间的<em>递推二元关系</em>。</div></div>
+  </div>
+  <div class="steps">
+    <div class="step">写出基本二元关系（方格图）— 统一例题 Rb = (S2,S1), (S3,S4), (S4,S5), (S7,S2), (S4,S6), (S6,S4)</div>
+    <div class="step">补充递推二元关系</div>
+    <div class="step">根据方格图并<strong>加入单位矩阵</strong>，得到可达矩阵 M（第 36 页，7 阶，图片）</div>
+  </div>
+  <div class="sec-title">二、对 M′ 进行层次化处理（第 37 页，完整规则）</div>
+  <div class="card"><p>去除 M 中具有强连接关系的要素 <strong>S6</strong>，得到缩减矩阵 M′；在 M′ 中<strong>按每行「1」元素的多少，由少到多的顺序</strong>排列，调整 M′ 的行和列；并在 M′ 中<strong>从左上角到右下角，依次分解最大阶数的单位矩阵，并加注方框，每个方框表示一个层次</strong>。</p>
+    <p style="margin-bottom:0">原文标号：调整前 <code class="inline">1 2 3 4 5 7</code>；调整后 <code class="inline">1 5 2 4 7 3</code>。</p></div>
+  <div class="sec-title">三、绘制多级递阶有向图（第 38 页）</div>
+  <div class="card"><p>把所有要素按已有层次排列，然后按照 M′ 中<strong>两方框交汇处的「1」元素</strong>，画出表征不同层次要素间直接联系的有向弧，并<strong>补充 S6</strong>，形成多级递阶有向图。图上层次标号：第 1 级 / 第 2 级 / 第 3 级；要素标号 1 5 2 4 7 3，另有 1 / 5 / 2 / 4 / 6 / 7 3。</p></div>
+  <div class="sec-title">四、方法小结：ISM 实用化 6 步（第 74–75 页，重点背诵）</div>
+  <div class="steps">
+    <div class="step">找出影响系统问题的主要因素，通过<strong>方格图</strong>判断要素间的直接（相邻）影响关系。</div>
+    <div class="step">考虑因果等关系的<strong>传递性</strong>，建立反映诸要素间关系的<strong>可达矩阵</strong>（该类矩阵属反映逻辑关系的<strong>布尔矩阵</strong>）。</div>
+    <div class="step">考虑要素间可能存在的<strong>强连接（相互影响）</strong>关系，仅保留其中的<strong>代表要素</strong>，形成可达矩阵的<strong>缩减矩阵</strong>。</div>
+    <div class="step">缩减矩阵的层次化处理：①按每行「1」的个数<strong>少与多、从前到后</strong>重排矩阵，此矩阵应为<strong>严格的下三角矩阵</strong>；②从<strong>左上到右下依次找出最大单位矩阵</strong>，逐步形成不同层次的要素集合。</div>
+    <div class="step">作出多级递阶有向图：①按每个最大单位子矩阵框定的要素分层次分布；②将第 3 步被缩减掉的要素随其代表要素<strong>同级补入</strong>并标明相互作用关系；③用<strong>从下到上</strong>的有向弧显示逐级要素间关系；④<strong>补充必要的越级关系</strong>。</div>
+    <div class="step">经直接转换，建立<strong>解释结构模型</strong>。</div>
+  </div>
+  <div class="sec-title">五、实用化方法实例 · 影响部门执行力因素分析（第 50–56 页）</div>
+  <div class="card"><div class="card-title">10 个要素与方格图 V/A/X 标记（第 50 页）</div>
+    </div>
+  <div class="card"><div class="card-title">多级递阶有向图（第 54 页）与解释结构模型（第 55 页）</div>
+    <div class="layer"><div class="layer-tag">第 1 层</div><div class="layer-body">4 工作计划 · 10 配合协调 · 8 有效控制</div></div>
+    <div class="layer"><div class="layer-tag l2">第 2 层</div><div class="layer-body">3 组织文化 · 6 成员素质</div></div>
+    <div class="layer"><div class="layer-tag l3">第 3 层</div><div class="layer-body">2 结构及流程 · 7 激励与约束</div></div>
+    <div class="layer"><div class="layer-tag l4">第 4 层</div><div class="layer-body">1 组织定位 · 5 领导能力 · 9 制度规范</div></div>
+    <p style="margin-bottom:0">原文第 54 页层级排列为 <code class="inline">4 10 8 / 3 6 / 2 7 / 1 5 9</code>。</p></div>
+  <div class="alert alert-green"><strong>结论（第 56 页原文）：</strong>一个组织执行力的提高，从长期性和根本上来说，取决于<strong>战略定位（1）、制度与规范的建设能力（9）和领导者的素质、修养及能力（5）</strong>；从短期性和直接性来说，与<strong>工作计划（4）、有效控制（8）和组织成员间的相互配合与协调能力（10）</strong>等要素直接相关，而<strong>组织文化与成员素质（责任心）</strong>则直接影响以上三个要素。据此提出：根据组织战略定位，加强组织文化建设，提高组织成员素质（责任心），优化工作流程，加强工作制度建设，全面提高本部门执行力。</div>
+  <div class="alert alert-gold">另一实例（第 39 页）：以「共产党员应尽的义务」为例演示建模分析过程，8 条概括标签为：讲学习、讲一流、讲奉献、讲组织、讲团结、讲原则、讲群众、讲道德。</div>
+
+</div>
+
+<div class="section" id="section-normative">
+
+<div class="sec-title">总纲（第 57 页）</div>
+  <div class="alert alert-blue">建立反映系统问题要素间层次关系的递阶结构模型，可在可达矩阵 M 的基础上进行，一般要经过<strong>区域划分、级位划分、骨架矩阵提取和多级递阶有向图绘制</strong>等四个阶段。</div>
+  <div class="card"><div class="card-title">统一例题（第 58 页，完整题干与数据）</div>
+    <p>某系统由七个要素（S1，S2，…，S7）组成。经过两两判断认为：S2 影响 S1，S3 影响 S4，S4 影响 S5，S7 影响 S2，S4 和 S6 相互影响。</p>
+    <pre class="eq">S  = {S1，S2，S3，S4，S5，S6，S7}
+Rb = {(S2，S1), (S3，S4), (S4，S5)，(S7，S2), (S4，S6), (S6，S4)}</pre></div>
+  <div class="sec-title">（1）区域划分 ∏(S)（第 59–64 页）</div>
+  <p>定义：将系统的构成要素集合 S 分割成关于给定二元关系 R 的<strong>相互独立的区域</strong>的过程。首先以可达矩阵 M 为基础，划分与要素 Si 相关联的系统要素的类型，并找出在整个系统中有明显特征的要素。</p>
+  <table><tr><th>集合</th><th>定义</th><th>定义式</th><th>看法</th></tr>
+    <tr><td>可达集 R(Si)</td><td>由 Si <strong>可到达</strong>的诸要素构成的集合</td><td>R(Si) = { Sj | Sj∈S, mij = 1, j=1..n }</td><td><strong>看行</strong>，可以达到哪些点</td></tr>
+    <tr><td>先行集 A(Si)</td><td><strong>可到达 Si</strong> 的诸要素构成的集合</td><td>A(Si) = { Sj | Sj∈S, mji = 1, j=1..n }</td><td><strong>看列</strong>，可以被谁到达</td></tr>
+    <tr><td>共同集 C(Si)</td><td>Si 在可达集和先行集的共同部分，即交集</td><td>C(Si) = { Sj | Sj∈S, mij = 1, mji = 1 }</td><td>交集</td></tr>
+    <tr><td>起始集 B(S)</td><td>只影响（到达）其他要素而不受其他要素影响的要素集合；在有向图中<strong>只有箭线流出、无箭线流入，是系统的输入要素</strong></td><td>B(S) = { Si | Si∈S, C(Si) = B(Si) }</td><td>B(S) = {S3，S7}</td></tr>
+  </table>
+  <div class="sub-title">判定规则（第 62 页，重点）</div>
+  <div class="card"><ul class="styled">
+    <li>在 B(S) 中任取两个要素 bu、bv：若 <code class="inline">R(bu) ∩ R(bv) ≠ ψ</code>（ψ 为空集），则 bu、bv 及 R(bu)、R(bv) 中的要素<strong>属同一区域</strong>；若对所有 u、v 均不为空集，则<strong>区域不可分</strong>。</li>
+    <li>若 <code class="inline">R(bu) ∩ R(bv) = ψ</code>，则它们<strong>不属同一区域</strong>，系统要素集合 S <strong>至少可划分为两个相对独立的区域</strong>。</li>
+    <li>用终止集 E(S) 判断时，只需判定 <code class="inline">A(eu) ∩ A(ev)</code> 是否为空集。</li>
+    <li>结果记法 <code class="inline">∏(S) = P1, P2, …, Pm</code>；<strong>区域划分后的可达矩阵为块对角矩阵 M(P)</strong>。</li>
+  </ul></div>
+  <div class="formula-box"><div class="formula-name">原题计算结果（第 64 页，完整原文）</div>
+    <div class="formula-body">B(S) = {S3，S7}
+R(S3) ∩ R(S7) = {S3，S4，S5，S6} ∩ {S1，S2，S7} = ψ
+∴ S3 及 S4，S5，S6，S7 与 S1，S2 分属两个相对独立的区域
+∏(S) = P1，P2 = {S3，S4，S5，S6} ∩ {S1，S2，S7}</div>
+    <div class="formula-note">实际含义为 P1、P2 两个区域。M(P) 标号顺序为 3 4 5 6 1 2 7（子系统 I = P1，子系统 II = P2，O 为零块）。</div>
+  </div>
+  <div class="sec-title">（2）级位划分 ∏(P)（第 65–68 页）</div>
+  <div class="card"><p><strong>定义：</strong>区域内的级位划分即确定某区域内各要素所处<strong>层次地位</strong>的过程，<strong>这是建立多级递阶结构模型的关键工作</strong>。设 P 是区域划分得到的某区域要素集合，用 L1…Ll 表示<strong>从高到低</strong>的各级要素集合，则 <code class="inline">∏(P) = L1, L2, …, Ll</code>；<strong>某系统要素集合的最高级要素即该系统的终止集要素</strong>。</p>
+    <p><strong>基本做法：</strong>找出最高级要素后去掉，再求剩余要素集合（部分图）的最高级要素，依次类推，直到确定出最低一级 Ll。</p></div>
+  <div class="formula-box"><div class="formula-name">级位划分公式（第 66 页）</div>
+    <div class="formula-body">令 L0 = ψ（最高级要素集合为 L1，没有零级要素）
+L1 = { Si | Si∈P−L0，C0(Si) = R0(Si) }
+L2 = { Si | Si∈P−L0−L1，C1(Si) = R1(Si) }
+Lk = { Si | Si∈P−L0−L1−…−Lk−1，Ck−1(Si) = Rk−1(Si) }   (*)</div>
+    <div class="formula-note">(*) 中 Ck−1(Si)、Rk−1(Si) 由集合 P−L0−…−Lk−1 中的要素形成的<strong>子矩阵</strong>求得。判定规则：<strong>C(Si) = R(Si)</strong> 的要素即当前最高级要素。<strong>级位划分后可达矩阵变为区域块三角矩阵 M(L)</strong>。</div>
+  </div>
+  <div class="card"><div class="card-title">原题级位划分结果（第 67–68 页）</div>
+    <p>P1 = {S3,S4,S5,S6} 三轮迭代：L1 = {S5} → L2 = {S4，S6} → L3 = {S3}。</p>
+    <pre class="eq">∏(P1) = L1，L2，L3 = {S5}，{S4，S6}，{S3}
+∏(P)  = L1，L2，L3 = {S1}，{S2}，{S7}     （对 P2 = {S1，S2，S7}）</pre>
+    <p style="margin-bottom:0">M(L) 标号顺序：5 4 6 3 1 2 7。</p></div>
+  <div class="sec-title">（3）提取骨架矩阵 A′（第 69–71 页，三步）</div>
+  <div class="steps">
+    <div class="step"><strong>检查各层次中的强连接要素，建立缩减矩阵 M′(L)</strong>：对原例 M(L) 中的强连接要素集合 <strong>{S4，S6}</strong> 作缩减处理（<strong>把 S4 作为代表要素，去掉 S6</strong>），标号 5 4 3 1 2 7。</div>
+    <div class="step"><strong>去掉已具有邻接二元关系的要素间的超级二元关系，得 M″(L)</strong>：原文推理——M′(L) 中已有第二级要素 (S4，S2) 到第一级要素 (S5，S1) 和第三级要素 (S3，S7) 到第二级要素的邻接二元关系，即 <strong>S4RS5、S2RS1 和 S3RS4、S7RS2</strong>，故可去掉第三级到第一级的超级二元关系 <strong>「S3R²S5」和「S7R²S1」</strong>，即将 M′(L) 中 <strong>3→5 和 7→1 的「1」改为「0」</strong>。</div>
+    <div class="step"><strong>去掉自身到达的二元关系，即减去单位矩阵</strong>：将 M″(L) 主对角线上的「1」全变为「0」，得到具有最小二元关系个数的骨架矩阵 <code class="inline">A′ = M″(L) − I</code>。</div>
+  </div>
+  <div class="sec-title">（4）绘制多级递阶有向图 D(A′)（第 72–73 页）</div>
+  <div class="steps">
+    <div class="step">分区域<strong>从上到下</strong>逐级排列系统构成要素。</div>
+    <div class="step">同级加入被删除的与某要素（如 S4）有强连接关系的要素（如 S6），及表征它们相互关系的有向弧。</div>
+    <div class="step">按 A′ 所示的邻接二元关系，用<strong>级间有向弧</strong>连接成有向图 D(A′)。</div>
+  </div>
+  <div class="card"><div class="card-title">递阶结构模型结果（第 73 页，完整分级）</div>
+    <div class="layer"><div class="layer-tag">第 1 级</div><div class="layer-body">S1、S5</div></div>
+    <div class="layer"><div class="layer-tag l2">第 2 级</div><div class="layer-body">S2、S4、S6</div></div>
+    <div class="layer"><div class="layer-tag l3">第 3 级</div><div class="layer-body">S7、S3</div></div>
+    <p style="margin-bottom:0"><strong>总流程：</strong><code class="inline">M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)</code></p></div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">邻接矩阵、可达矩阵、缩减可达矩阵、骨架矩阵有什么区别？</div><div class="qa-a">邻接矩阵 A：表示要素间<strong>基本二元关系或直接联系</strong>，行影响列，1 的个数等于有向边数。可达矩阵 M：表示<strong>任意次传递性二元关系</strong>（任意长路径可到达），含直接与间接关系，由 M=(A+I)ʳ 求得。缩减可达矩阵 M′：可达矩阵中行列元素值分别完全相同的两个节点构成回路集，只保留一个代表节点后得到的简化矩阵。骨架矩阵 A′：M 的<strong>最小实现多级递阶结构矩阵</strong>，由 M(L) 经强连接缩减、剔除超级二元关系、减单位矩阵三步得到。四者都是布尔矩阵。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 实用化方法的六步是什么？</div><div class="qa-a">①方格图判断直接影响关系，找出主要因素；②考虑传递性建立可达矩阵（布尔矩阵）；③考虑强连接关系，仅保留代表要素形成缩减矩阵；④层次化处理（按每行 1 的个数由少到多重排成严格下三角矩阵；从左上到右下依次找出最大单位矩阵）；⑤作多级递阶有向图（按层次分布、同级补入被缩减要素、从下到上有向弧、补充必要越级关系）；⑥经直接转换建立解释结构模型。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 规范方法的四个阶段各做什么？矩阵如何变化？</div><div class="qa-a">①<strong>区域划分</strong>：用可达集 R(Si)（看行）、先行集 A(Si)（看列）、共同集 C(Si) 与起始集 B(S) 判断区域是否可分，得 ∏(S)，可达矩阵变为<strong>块对角矩阵 M(P)</strong>。②<strong>级位划分</strong>：反复用 C(Si)=R(Si) 找出当前最高级要素并去掉，得 ∏(P)，矩阵变为<strong>区域块三角矩阵 M(L)</strong>。③<strong>提取骨架矩阵</strong>：强连接要素缩减 → 去掉超级二元关系 → 减单位矩阵，得 A′=M″(L)−I。④<strong>绘制多级递阶有向图 D(A′)</strong>。主线：M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">统一例题的最终分级结果是什么？区域划分结论如何得到？</div><div class="qa-a">区域划分：B(S)={S3，S7}，R(S3)∩R(S7)={S3，S4，S5，S6}∩{S1，S2，S7}=ψ（空集），故分属两个相对独立区域。级位划分：∏(P1)={S5}，{S4，S6}，{S3}；∏(P)={S1}，{S2}，{S7}。最终递阶结构：<strong>第 1 级 S1、S5；第 2 级 S2、S4、S6；第 3 级 S7、S3</strong>。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">V、A、X 与加括号的 (V)(A)(X) 分别代表什么？</div><div class="qa-a">V：行要素直接影响列要素；A：列要素直接影响行要素；X：行列要素互相影响；加括号的标识符表示要素间的<strong>递推二元关系</strong>。注意此处的 A 是方格图符号，不要与邻接矩阵 A、先行集 A(Si)、骨架矩阵 A′ 混淆。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ISM 有哪些优点和不足？</div><div class="qa-a"><strong>优点：</strong>可把模糊不清的思想、看法转化为直观的具有良好结构关系的模型；特别适用于变量众多、关系复杂而结构不明晰的系统分析；也可用于方案排序。<strong>缺点：</strong>级与级间不存在反馈回路；要素间逻辑关系在一定程度上依赖人们的经验；能够胜任协调人角色的人员目前尚不多见。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">「影响部门执行力」案例的结论是什么？</div><div class="qa-a">长期性、根本性取决于战略定位（1）、制度与规范的建设能力（9）、领导者的素质修养及能力（5）；短期性、直接性与工作计划（4）、有效控制（8）、组织成员间相互配合与协调能力（10）直接相关；组织文化与成员素质（责任心）直接影响以上三个要素。据此提出：根据组织战略定位，加强组织文化建设，提高成员素质（责任心），优化工作流程，加强工作制度建设，全面提高本部门执行力。层级排列为 4 10 8 / 3 6 / 2 7 / 1 5 9。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">一、课堂例题（讲义给出完整答案）</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>【例 1】某系统由七个要素组成，S2 影响 S1，S3 影响 S4，S4 影响 S5，S7 影响 S2，S4 和 S6 相互影响。请用 S 和 Rb 表示基本结构。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>S = { S1, S2, S3, S4, S5, S6, S7 }；Rb = { (S2,S1), (S3,S4), (S4,S5), (S7,S2), (S4,S6), (S6,S4) }。（第 12 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>【例 2】按 S = (S1…S6)、Rb = {(S2,S3),(S3,S1),(S3,S2),(S3,S4),(S4,S5),(S4,S6),(S5,S1),(S6,S1)} 画有向连接图，节点数与有向边数各为多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>节点数 = 要素个数 = 6；有向边数 = 二元关系数 = 8。（第 20 页；图形见原 PDF）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>写出可达矩阵的求法与布尔代数法则。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M = (A+I)ʳ；令 A1=(A+I)，A2=(A+I)²=A1²，…；若 A1≠A2≠…≠Ar−1=Ar（r&lt;n−1），则 Ar−1=M。布尔法则：1+1=1，1+0=0+1=1，1×1=1，1×0=0×1=0。（第 26、28 页）</div></div>
+  <div class="sec-title">二、简答与辨析</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>写出 R(Si)、A(Si)、C(Si) 的定义，并说明「看行」还是「看列」。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>R(Si)={Sj|Sj∈S, mij=1}，由 Si 可到达的要素，<strong>看行</strong>；A(Si)={Sj|Sj∈S, mji=1}，可到达 Si 的要素，<strong>看列</strong>；C(Si)={Sj|mij=1 且 mji=1}，二者交集。（第 59 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>区域划分的判定规则是什么？级位划分的判定规则是什么？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>区域划分：在起始集 B(S) 中任取 bu、bv，R(bu)∩R(bv)≠ψ 则属同一区域；若等于 ψ 则至少可划分为两个相对独立区域（用终止集则判 A(eu)∩A(ev)）。级位划分：满足 <strong>C(Si)=R(Si)</strong> 的要素为当前最高级要素，去掉后重复直至最低一级。（第 62、65–66 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>提取骨架矩阵的三步是什么？写出 A′ 的表达式。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>①检查各层次强连接要素，建立缩减矩阵 M′(L)（本例去掉 S6、以 S4 为代表）；②去掉已具有邻接二元关系的要素间的超级二元关系得 M″(L)（本例把 3→5 和 7→1 的 1 改为 0）；③减去单位矩阵去掉自身到达关系，A′ = M″(L) − I。（第 69–71 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">7</div><div>默写矩阵变换主线 M → … → D(A′)。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>M → M(P) → M(L) → M′(L) → M″(L) → A′ → D(A′)；对应区域划分 → 级位划分 → 强连接要素缩减 → 剔除超级关系 → 去掉自身关系 → 绘图。（第 73 页）</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">8</div><div>填空题：回路是 ______；环是 ______；树是 ______。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>从某节点出发沿有向边通过其它某些节点各一次可回到该节点形成的闭合路径；一个节点的有向边直接与该节点相连接构成的环；图中只有一个源点或一个汇点、且没有回路和环。</div></div>
+  <div class="sec-title">三、讨论/作业题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">9</div><div>第 74 页：「各小组可结合自己所提出的系统分析问题，来理解和掌握 ISM 实用化方法与规范性方法的过程。」</div></div><div class="pq-a"><span class="ans-tag">要点</span>可按「第 1–6 步方法小结」完成本组的方格图、可达矩阵、缩减矩阵、层次化与递阶图；参考第 9 单元「ISM 课堂讨论」的六个分组题与建模约定。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">10</div><div>用「影响人口的问题」11 个要素或「一个孩子的学习问题」11 个要素写出 S 与 Rb。</div></div><div class="pq-a"><span class="ans-tag">要点</span>要素清单见「结构的表达与矩阵」标签；</div></div>
+
+</div>
+
+<div class="section" id="section-keypoints">
+
+<div class="sec-title">高频考点</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>四个矩阵的定义与区别</strong>（A / M / M′ / A′）+ 布尔代数法则 + M=(A+I)ʳ 的收敛判定。这是计算题的地基。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>规范方法四阶段</strong>：三个集合 + 起始集/终止集、两条判定规则、级位划分公式、骨架矩阵三步、绘图三步、矩阵变换主线，必须能连贯复述。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>统一例题</strong>（七个要素）贯穿全讲：S、Rb、B(S)={S3,S7}、∏(P1)、∏(P)、最终三级分层，数字前后一致。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>实用方法六步</strong>与 V/A/X 方格图；部门执行力案例的层级与结论是典型的「给出递阶图写解释」题型。</div></div>
+  <div class="sec-title">易混点辨析</div>
+  <table><tr><th>易混</th><th>辨析</th></tr>
+    <tr><td>传递性 vs 强连接</td><td>传递性＝间接联系（SiRSj、SjRSk ⇒ SiRSk），记 Rᵗ；强连接＝互相影响，要素之间存在<strong>替换性</strong>。</td></tr>
+    <tr><td>回路 vs 环</td><td>回路经其它节点各一次回到该节点；环是有向边直接连回本节点。</td></tr>
+    <tr><td>可达集 vs 先行集</td><td>可达集看<strong>行</strong>（mij=1）；先行集看<strong>列</strong>（mji=1）。</td></tr>
+    <tr><td>起始集 vs 终止集</td><td>起始集只影响别人、是输入要素；终止集要素即最高级要素。</td></tr>
+    <tr><td>M(P) vs M(L)</td><td>区域划分后为<strong>块对角</strong>矩阵；级位划分后为<strong>区域块三角</strong>矩阵。</td></tr>
+    <tr><td>实用方法 vs 规范方法</td><td>方格图 + V/A/X + 每行 1 的个数排序 + 最大单位矩阵 vs 区域划分 → 级位划分 → 骨架矩阵 → 绘图。</td></tr>
+    <tr><td>符号 A 的多义</td><td>方格图的 A（列影响行）、邻接矩阵 A、先行集 A(Si)、骨架矩阵 A′ 是四个不同概念。</td></tr>
+  </table>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第五讲 · 系统结构化模型</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E7%AC%AC%E4%BA%94%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E7%BB%93%E6%9E%84%E5%8C%96%E6%A8%A1%E5%9E%8B.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E7%AC%AC%E4%BA%94%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E7%BB%93%E6%9E%84%E5%8C%96%E6%A8%A1%E5%9E%8B.pdf" download="第五讲-系统结构化模型.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../pdf/%E7%AC%AC%E4%BA%94%E8%AE%B2-%E7%B3%BB%E7%BB%9F%E7%BB%93%E6%9E%84%E5%8C%96%E6%A8%A1%E5%9E%8B.pdf" data-title="第五讲 · 系统结构化模型"></div>
+</div>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" async></script>
+<script>
+
+  // 按需渲染原件，切走后保留已渲染结果
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.dataset.state) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      slot.dataset.state = 'busy';
+      slot.classList.add('busy');
+      slot.innerHTML = '<div class="pdfjs-loading">⏳ 正在加载…</div>';
+      renderPdf(slot, src);
+    });
+  }
+
+  function fallbackViewer(slot, src){
+    slot.innerHTML = '';
+    var f = document.createElement('iframe');
+    f.className = 'pdf-viewer';
+    f.src = src;
+    f.title = slot.dataset.title || '预览';
+    slot.appendChild(f);
+    slot.classList.add('loaded');
+    slot.dataset.state = 'done';
+  }
+
+  function waitForPdfJs(){
+    if(window.pdfjsLib) return Promise.resolve(true);
+    return new Promise(function(resolve){
+      var n = 0;
+      var timer = setInterval(function(){
+        n++;
+        if(window.pdfjsLib){ clearInterval(timer); resolve(true); }
+        else if(n > 160){ clearInterval(timer); resolve(false); }
+      }, 50);
+    });
+  }
+
+  async function renderPdf(slot, src){
+    var ready = await waitForPdfJs();
+    if(!ready){ fallbackViewer(slot, src); return; }
+    try{
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      var pdf = await pdfjsLib.getDocument({ url: src }).promise;
+      var total = pdf.numPages;
+      slot.innerHTML = '';
+      var wrap = document.createElement('div'); wrap.className = 'pdfjs-wrap';
+      var bar = document.createElement('div'); bar.className = 'pdfjs-toolbar';
+      bar.innerHTML = '<div class="pdfjs-toolbar-group">'
+        + '<span class="pdfjs-info"><span class="cur">1</span> / ' + total + '</span>'
+        + '</div><div class="pdfjs-toolbar-group">'
+        + '<button class="pdfjs-btn" data-act="out">− 缩小</button>'
+        + '<span class="pdfjs-info zoom">120%</span>'
+        + '<button class="pdfjs-btn" data-act="in">+ 放大</button>'
+        + '<a class="pdfjs-btn" href="' + src + '" download>↓ 下载</a>'
+        + '</div>';
+      wrap.appendChild(bar);
+      var box = document.createElement('div'); box.className = 'pdfjs-container';
+      wrap.appendChild(box);
+      slot.appendChild(wrap);
+
+      var st = { pdf:pdf, box:box, total:total, scale:1.2, cur:1, gen:0,
+                 zoomSpan:bar.querySelector('.zoom'), curSpan:bar.querySelector('.cur'),
+                 rendered:{}, pending:{}, slots:[], pageW:0, pageH:0, slotH:0, fit:1 };
+      var firstPage = await pdf.getPage(1);
+
+      function measure(){
+        var vp = firstPage.getViewport({ scale: st.scale });
+        st.pageW = vp.width; st.pageH = vp.height;
+        var avail = st.box.clientWidth - 16;
+        st.fit = (avail > 0) ? Math.min(1, avail / st.pageW) : 1;
+        st.slotH = Math.max(60, st.pageH * st.fit + 16);
+      }
+
+      function drawPage(n){
+        if(n < 1 || n > st.total || st.rendered[n] || st.pending[n]) return;
+        var gen = st.gen;
+        st.pending[n] = true;
+        (async function(){
+          try{
+            var page = await st.pdf.getPage(n);
+            if(gen !== st.gen) return;
+            var vp = page.getViewport({ scale: st.scale });
+            var cv = document.createElement('canvas'); cv.className = 'pdfjs-page';
+            cv.width = vp.width; cv.height = vp.height;
+            var ph = st.slots[n-1];
+            if(!ph) return;
+            ph.innerHTML = '';
+            ph.appendChild(cv);
+            await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+            if(gen !== st.gen) return;
+            st.rendered[n] = cv;
+          }catch(e){}
+          delete st.pending[n];
+        })();
+      }
+
+      function release(n){
+        var ph = st.slots[n-1];
+        if(ph) ph.innerHTML = '';
+        delete st.rendered[n];
+      }
+
+      function update(){
+        var top = st.box.scrollTop, h = st.box.clientHeight;
+        var first = Math.max(1, Math.floor(top / st.slotH) - 1);
+        var last = Math.min(st.total, Math.ceil((top + h) / st.slotH) + 1);
+        st.cur = Math.max(1, Math.min(st.total, Math.floor((top + h/2) / st.slotH) + 1));
+        st.curSpan.textContent = st.cur;
+        for(var n = first; n <= last; n++) drawPage(n);
+        Object.keys(st.rendered).forEach(function(k){
+          var m = +k;
+          if(m < first - 2 || m > last + 2) release(m);
+        });
+      }
+
+      function layout(){
+        st.gen++;
+        measure();
+        st.box.innerHTML = '';
+        st.rendered = {}; st.pending = {}; st.slots = [];
+        var frag = document.createDocumentFragment();
+        for(var i = 1; i <= st.total; i++){
+          var ph = document.createElement('div');
+          ph.className = 'pdfjs-page-slot';
+          ph.style.height = st.slotH + 'px';
+          frag.appendChild(ph);
+          st.slots.push(ph);
+        }
+        st.box.appendChild(frag);
+        st.zoomSpan.textContent = Math.round(st.scale * 100) + '%';
+        st.box.scrollTop = (st.cur - 1) * st.slotH;
+        update();
+      }
+
+      var scrollTimer = null;
+      st.box.addEventListener('scroll', function(){
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(update, 60);
+      });
+      bar.querySelector('[data-act="out"]').addEventListener('click', function(){
+        st.scale = Math.max(0.5, st.scale - 0.2); layout();
+      });
+      bar.querySelector('[data-act="in"]').addEventListener('click', function(){
+        st.scale = Math.min(3.0, st.scale + 0.2); layout();
+      });
+
+      layout();
+      slot.classList.add('loaded');
+      slot.dataset.state = 'done';
+    }catch(e){
+      fallbackViewer(slot, src);
+    }
+  }
+
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>
