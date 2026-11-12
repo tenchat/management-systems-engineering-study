@@ -193,6 +193,13 @@
   .exam-legend div { background:var(--paper); border:1px solid var(--border); border-radius:6px;
     padding:8px 13px; font-size:12.5px; line-height:1.7; }
   table.exam-table th:nth-child(2), table.exam-table td:nth-child(2) { white-space:nowrap; }
+  /* ── 速记口诀 ── */
+  .mnemonic { background:var(--paper); border:1px solid var(--border); border-left:3px solid var(--gold);
+    border-radius:0 6px 6px 0; padding:10px 14px; margin:10px 0; }
+  .mn-head { font-weight:700; font-size:14px; color:var(--blue); margin-bottom:5px; }
+  .mn-key { color:var(--red); }
+  .mn-map { font-size:13px; line-height:1.9; }
+  .mn-link { font-size:12.5px; color:#6f6050; margin-top:5px; }
 
 </style>
 </head>
@@ -271,6 +278,47 @@
 <tr><td>因果关系图、流图符号与正负反馈</td><td><span class="star s2">★★</span></td><td>简答</td><td>因果箭 → 因果链 → 因果（反馈）回路</td></tr>
 <tr><td>SD 的由来与发展</td><td><span class="star s1">★</span></td><td>了解</td><td>Forrester 与 ID / UD / WD 系列</td></tr>
 </table>
+  <div class="sec-title">速记口诀</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s3">★★★</span> SD 的 421 结构 <span class="mn-key">口诀「四要素、两变量、一思想」</span></div>
+  <div class="mn-map">4 四个基本要素—状态、信息、决策、行动；2 两个基本变量—水准变量（L）、速率变量（R）；1 一个基本思想—反馈控制；结构特点—抉择性（决策环节）、自律性（反馈环节）、非线性（延迟环节）</div>
+  <div class="mn-link">串记：速率变量联结决策与行动，水准变量反映系统状态，信息把状态带回决策环节，四者构成反馈回路；SD 把社会系统当作非线性（多重）信息反馈系统来研究。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s3">★★★</span> 库存控制问题完整建模 <span class="mn-key">口诀「提要素 → 画回路 → 列方程 → 手算表 → 画曲线」</span></div>
+  <div class="mn-map">提取要素：库存量 I、期望库存 Y、库存差额 D、订货量 R1、订货调整时间 Z；画因果回路图与流图：库存 ↑ → 差额 ↓ → 订货 ↓ → 库存 ↑，负反馈回路；按流图写出 DYNAMO 方程；代入初值与常量逐步手工演算，列出时刻、库存量、差额、订货量的递推表；绘制一阶负反馈系统输出特性曲线（趋近期望库存 Y）</div>
+  <div class="mn-link">串记：文字描述 → 因果回路图 / 流图 → 方程 → 演算 → 曲线，是综合题 30 分的完整链条。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s3">★★★</span> 系统仿真的基本概念与作用 <span class="mn-key">口诀「建模型、做试验、取信息」</span></div>
+  <div class="mn-map">按系统分析目的，分析各要素性质及其相互关系；建立能描述结构或行为过程、具一定逻辑或数量关系的仿真模型；据此进行试验或定量分析，获得正确决策所需的各种信息；基本方法：结构模型 + 量化分析模型 → 适合计算机编程的仿真模型 → 仿真实验；两大类别：连续系统仿真方法、离散（事件）系统仿真方法</div>
+  <div class="mn-link">串记：社会经济系统不适合做直接试验，仿真模型就是可反复试验的替身。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s3">★★★</span> DYNAMO 五类方程 <span class="mn-key">口诀「L 水、R 速、A 辅、C 常、N 初」</span></div>
+  <div class="mn-map">L 水准方程—L1·K = L1·J + DT * (RI·JK − RO·JK)，由前一时刻状态累加流入流出；R 速率方程—R1·KL = f(L1·K, A1·K, …)，决定下一区间的流率；A 辅助方程—A1·K = g(L1·K, A2·K, R1·JK, …)，中间变量；C 常量方程—C1 = 数值，参数；N 赋初值方程—L1 = 数值，水准变量初值</div>
+  <div class="mn-link">串记：J 为前一时刻、K 为当前时刻、JK 为上一区间、KL 为下一区间、DT 为计算间隔；L 是积累变量可定义在任何时点，R 只在一个时段才有意义，两个 L 或两个 R 不能直接相连。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s2">★★</span> 一阶负反馈库存方程组与数值演算 <span class="mn-key">口诀「I 累加、R 除 Z、D 减 I；Y 六千、Z 五、I 初一千」</span></div>
+  <div class="mn-map">L  I·K = I·J + DT * R1·JK；R  R1·KL = D·K / Z；A  D·K = Y − I·K；C  Z = 5；C  Y = 6000；N  I = 1000；递推：0 时刻 1000 / 5000 / 1000 → 1 时刻 2000 / 4000 / 800 → 2 时刻 2800 / 3200 / 640</div>
+  <div class="mn-link">串记：R1 = D / Z，差额每步按 1/Z 的比例补库存，库存量逐步趋近期望库存 Y。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s2">★★</span> 二阶负反馈扩展方程组 <span class="mn-key">口诀「多一个 G、多一条 R2；W 十、G 一万」</span></div>
+  <div class="mn-map">新增水准量 G（途中存货量）与速率量 R2（入库量）；L  G·K = G·J + DT * (R1·KL − R2·JK)；L  I·K = I·J + DT * R2·JK；R  R1·KL = D / Z；R  R2·JK = G·K / W；C  Y = 6000、W = 10、Z = 5、I = 1000、G = 10000</div>
+  <div class="mn-link">串记：订货先进入途中存货 G，再按 G/W 入库，输出特性曲线由一阶变为二阶负反馈。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s2">★★</span> 因果关系图、流图符号与正负反馈 <span class="mn-key">口诀「箭 → 链 → 环；正反馈滚雪球，负反馈找平衡」</span></div>
+  <div class="mn-map">因果箭（带正负号）→ 因果链 → 因果（反馈）回路；流图七类符号：L / R 变量、A 辅助变量、参数、源与洞、信息取出等；因果图只表达因果箭、因果链、因果反馈回路；流图是可编程仿真的结构模型；SD 流图绘制 4 步：明确问题与要素 → 因果回路图 → 确定 L/R/A 变量 → 形成子结构及流图</div>
+  <div class="mn-link">串记：正反馈自我增强（人口），负反馈趋近目标（库存控制）。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s1">★</span> SD 的由来与发展 <span class="mn-key">口诀「五九工业、六八原理、六九城市、七一世界、七二定名」</span></div>
+  <div class="mn-map">1959 Industrial Dynamics（ID）；1968 Principles of Systems；1969 Urban Dynamics（UD）；1971 World Dynamics（WD）；1972 SD；J.W. Forrester（MIT）创立；彼得·圣吉《第五项修炼》学习型组织</div>
+  <div class="mn-link">串记：ID → UD → WD，研究对象由企业扩到城市再扩到世界，最后定名系统动力学。</div>
+</div>
   <div class="sec-title">必考精讲</div>
 <div class="sec-title">SD 结构模型化原理：421 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="alert alert-red"><strong>填空题挖空重点。</strong>四个基本要素、两个基本变量、一个基本思想，中间的层次最容易被挖去。</div>

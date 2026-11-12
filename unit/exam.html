@@ -180,6 +180,11 @@
   .star.s3 { color:var(--red); }
   .star.s2 { color:var(--gold); }
   .star.s1 { color:#8a8073; }
+  .topic-star { display:inline-block; padding:0 .45em; border-radius:4px; font-size:.85em; line-height:1.55; }
+  .topic-star.s3 { background:var(--red-light); }
+  .topic-star.s2 { background:var(--gold-light); color:#795b00; }
+  .topic-star.s1 { background:#f0ece6; color:#695e51; }
+  .qa-q > .topic-star { flex-shrink:0; margin-top:2px; }
   .exam-banner { background:var(--red-light); border-left:4px solid var(--red); border-radius:0 6px 6px 0;
     padding:11px 16px; margin:0 0 20px; font-size:13.5px; color:#7a1c12; display:flex; gap:10px;
     flex-wrap:wrap; align-items:center; }
@@ -188,6 +193,13 @@
   .exam-legend div { background:var(--paper); border:1px solid var(--border); border-radius:6px;
     padding:8px 13px; font-size:12.5px; line-height:1.7; }
   table.exam-table th:nth-child(2), table.exam-table td:nth-child(2) { white-space:nowrap; }
+  /* ── 速记口诀 ── */
+  .mnemonic { background:var(--paper); border:1px solid var(--border); border-left:3px solid var(--gold);
+    border-radius:0 6px 6px 0; padding:10px 14px; margin:10px 0; }
+  .mn-head { font-weight:700; font-size:14px; color:var(--blue); margin-bottom:5px; }
+  .mn-key { color:var(--red); }
+  .mn-map { font-size:13px; line-height:1.9; }
+  .mn-link { font-size:12.5px; color:#6f6050; margin-top:5px; }
 
   /* 试卷单元 */
   .exam-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; margin:16px 0 24px; }

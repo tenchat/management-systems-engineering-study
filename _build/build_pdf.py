@@ -40,7 +40,11 @@ body { font-family:'Microsoft YaHei','PingFang SC',sans-serif; font-size:10.5pt;
 .pq-q::after { display:none !important; }
 .nav, .nav-tab, .header, .pdf-block, .dl-only, .pdf-slot, .pdf-viewer, .toolbar { display:none !important; }
 .card, .qa-item, .pq-item, .concept-item, .formula-box, .alert, .keypoint, .step,
-.layer, .branch, .compare-card, .pq-q, .qa-q, tr { break-inside:avoid; }
+.layer, .branch, .compare-card, .pq-q, .qa-q, .mnemonic, tr { break-inside:avoid; }
+.mnemonic { margin:8px 0; padding:7px 12px; }
+.mn-head { font-size:11pt; }
+.mn-map { font-size:9.5pt; line-height:1.55; }
+.mn-link { font-size:9pt; line-height:1.5; }
 table { font-size:9.5pt; }
 pre.eq { font-size:8.5pt; }
 .concept-grid { gap:8px; }
@@ -84,6 +88,10 @@ def main():
         for tid, label, content in u['tabs']:
             parts.append('<h2 class="tab-head">%s</h2>' % label)
             parts.append('<div class="section">%s</div>' % build_site.render_topic_stars(u['id'], content.strip()))
+        mn = build_site.render_mnemonics(u['id'])
+        if mn:
+            parts.append('<h2 class="tab-head">速记口诀</h2>')
+            parts.append('<div class="section">%s</div>' % mn)
         parts.append('</div>')
         body.append('\n'.join(parts))
     out = (HTML.replace('__CSS__', build_site.UNIT_CSS + '\n' + PRINT_CSS)

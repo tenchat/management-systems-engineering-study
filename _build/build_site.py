@@ -9,6 +9,7 @@ import html as html_lib
 from pathlib import Path
 from urllib.parse import quote
 from content_exam import EXAM_MAP, EXAM_LEGEND, EXAM_DISTRIBUTION
+from content_mnemonics import MNEMONICS
 BUILD = Path(__file__).resolve().parent
 ROOT = BUILD.parent
 UNIT_DIR = ROOT / 'unit'
@@ -241,6 +242,13 @@ UNIT_CSS = r'''
   .exam-legend div { background:var(--paper); border:1px solid var(--border); border-radius:6px;
     padding:8px 13px; font-size:12.5px; line-height:1.7; }
   table.exam-table th:nth-child(2), table.exam-table td:nth-child(2) { white-space:nowrap; }
+  /* ── 速记口诀 ── */
+  .mnemonic { background:var(--paper); border:1px solid var(--border); border-left:3px solid var(--gold);
+    border-radius:0 6px 6px 0; padding:10px 14px; margin:10px 0; }
+  .mn-head { font-weight:700; font-size:14px; color:var(--blue); margin-bottom:5px; }
+  .mn-key { color:var(--red); }
+  .mn-map { font-size:13px; line-height:1.9; }
+  .mn-link { font-size:12.5px; color:#6f6050; margin-top:5px; }
 '''
 UNIT_JS = r'''
   // 按需渲染原件，切走后保留已渲染结果
@@ -474,8 +482,28 @@ def exam_banner(unit_id):
             '<span>重点掌握 %d 项</span><span class="star s1">★</span>'
             '<span>了解 %d 项</span></div>' % (n3, n2, n1))
 
+def render_mnemonics(unit_id):
+    """按考点清单顺序生成速记口诀卡片；网页、md 源稿与合订 PDF 共用。"""
+    d = EXAM_MAP.get(unit_id)
+    if not d:
+        return ''
+    parts = []
+    for level, name, typ, req, key in d['rows']:
+        m = MNEMONICS.get(key)
+        if not m:
+            continue
+        phrase, items, link = m
+        parts.append('<div class="mnemonic">')
+        parts.append('  <div class="mn-head"><span class="star %s">%s</span> %s'
+                     ' <span class="mn-key">口诀「%s」</span></div>' %
+                     (_star_class(level), level, html_lib.escape(name), html_lib.escape(phrase)))
+        parts.append('  <div class="mn-map">%s</div>' % html_lib.escape('；'.join(items)))
+        parts.append('  <div class="mn-link">串记：%s</div>' % html_lib.escape(link))
+        parts.append('</div>')
+    return '\n'.join(parts)
+
 def build_exam_tab(unit_id):
-    """生成「考点星级」标签：等级图例、考点表、必考精讲。"""
+    """生成「考点星级」标签：等级图例、考点表、必考精讲、速记口诀。"""
     d = EXAM_MAP.get(unit_id)
     if not d:
         return None
@@ -497,6 +525,8 @@ def build_exam_tab(unit_id):
             parts.append('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' %
                          (html_lib.escape(typ), html_lib.escape(score), html_lib.escape(desc)))
         parts.append('</table>')
+    parts.append('  <div class="sec-title">速记口诀</div>')
+    parts.append(render_mnemonics(unit_id))
     if d.get('notes'):
         parts.append('  <div class="sec-title">必考精讲</div>')
         parts.append(d['notes'].strip())
@@ -584,7 +614,7 @@ def html_to_md(fragment):
     s = re.sub(r'<div class="keypoint-num[^"]*">(.*?)</div>', r'\1. ', s, flags=re.S)
     s = re.sub(r'<div class="pq-num">(.*?)</div>', r'**\1** ', s, flags=re.S)
     s = re.sub(r'<div class="step">', '\n- ', s)
-    s = re.sub(r'<div class="(?:formula-name|tl-date|layer-tag[^"]*|branch-head[^"]*)"[^>]*>(.*?)</div>', r'\n**\1**\n', s, flags=re.S)
+    s = re.sub(r'<div class="(?:formula-name|tl-date|layer-tag[^"]*|branch-head[^"]*|mn-head)"[^>]*>(.*?)</div>', r'\n**\1**\n', s, flags=re.S)
     s = re.sub(r'<div class="concept-item"[^>]*>\s*<div class="term">(.*?)</div>\s*<div class="def">(.*?)</div>\s*</div>',
                lambda m: '\n- **%s**：%s' % (re.sub('<[^>]+>', '', m.group(1)), re.sub('<[^>]+>', '', m.group(2))), s, flags=re.S)
     s = re.sub(r'<li[^>]*>', '\n- ', s)

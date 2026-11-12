@@ -193,6 +193,13 @@
   .exam-legend div { background:var(--paper); border:1px solid var(--border); border-radius:6px;
     padding:8px 13px; font-size:12.5px; line-height:1.7; }
   table.exam-table th:nth-child(2), table.exam-table td:nth-child(2) { white-space:nowrap; }
+  /* ── 速记口诀 ── */
+  .mnemonic { background:var(--paper); border:1px solid var(--border); border-left:3px solid var(--gold);
+    border-radius:0 6px 6px 0; padding:10px 14px; margin:10px 0; }
+  .mn-head { font-weight:700; font-size:14px; color:var(--blue); margin-bottom:5px; }
+  .mn-key { color:var(--red); }
+  .mn-map { font-size:13px; line-height:1.9; }
+  .mn-link { font-size:12.5px; color:#6f6050; margin-top:5px; }
 
 </style>
 </head>
@@ -282,6 +289,32 @@
 <tr><td>产品结构优化线性规划模型</td><td><span class="star s2">★★</span></td><td>计算</td><td>10x₁ + 18x₂ 目标函数与约束的建立、方案比较</td></tr>
 <tr><td>工程与管理系统工程的区分</td><td><span class="star s1">★</span></td><td>了解</td><td>技术型复杂系统与社会经济系统的对象差异</td></tr>
 </table>
+  <div class="sec-title">速记口诀</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s3">★★★</span> 泡茶工程经验总结七步 <span class="mn-key">口诀「问目需策析决施」</span></div>
+  <div class="mn-map">问—确定问题；目—目标分析；需—需求分析；策—方案策划；析—系统分析；决—决策建议；施—方案实施</div>
+  <div class="mn-link">串记：七步是「认识问题 → 综合方案 → 系统评价 → 决策」这一主线的第一次完整演练；系统原理是最优化、并行统筹、工序图法，第四讲的 SA 程序图是这条主线的展开。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s3">★★★</span> 系统分析五步主线 <span class="mn-key">口诀「明·备·算·评·决」</span></div>
+  <div class="mn-map">明—明确问题；备—拟定备选方案；算—统计、计算、比较；评—评价；决—决策建议</div>
+  <div class="mn-link">串记：先摆方案再算账，算完才评价，评价完才提出决策建议；与七步的「策—析—决」是同一段。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s2">★★</span> 华罗庚泡茶问题 19 分方案 <span class="mn-key">口诀「等水开十五分，洗杯找茶顺手做；甲乙二十一，丙十九」</span></div>
+  <div class="mn-map">洗壶 1 分；灌水 0.5 分；放壶 0.3 分；等水开 15 分（最长工序）；洗杯 1 分；找茶叶 1 分；泡茶 2.2 分</div>
+  <div class="mn-link">串记：把洗杯、找茶叶塞进「等水开」的 15 分钟空档，1 + 0.5 + 0.3 + 15 + 2.2 = 19 分；甲 21 分、乙 21 分、丙 19 分，最优方案是丙。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s2">★★</span> 产品结构优化线性规划模型 <span class="mn-key">口诀「十十八、五二一、二三五、一七〇一〇〇一五〇」</span></div>
+  <div class="mn-map">目标函数 max Z = 10x₁ + 18x₂（两种产品利润 10 元 / 18 元）；A₁ 单耗 B₁/B₂/B₃ = 5 / 2 / 1；A₂ 单耗 B₁/B₂/B₃ = 2 / 3 / 5；储量约束 B₁ = 170、B₂ = 100、B₃ = 150 kg</div>
+  <div class="mn-link">串记：利润作目标、储量作上界，把方案比较化成线性规划：先列目标函数，再列三条资源约束。</div>
+</div>
+<div class="mnemonic">
+  <div class="mn-head"><span class="star s1">★</span> 工程与管理系统工程的区分 <span class="mn-key">口诀「物对人、硬对软」</span></div>
+  <div class="mn-map">工程—技术型复杂系统，以实物为中心，机理清楚、可定量描述；管理系统工程—社会经济系统，以人为中心，对象综合性、知识综合性、效益综合性</div>
+  <div class="mn-link">串记：从「实物为中心」转到「系统为中心」，是系统工程与一般工程的第一道分界。</div>
+</div>
   <div class="sec-title">必考精讲</div>
 <div class="sec-title">泡茶工程经验总结七步 <span class="star topic-star s3" role="img" title="3 星 · 必考核心" aria-label="3 星 · 必考核心">★★★</span></div>
   <div class="flow"><span>确定问题</span><i>→</i><span>目标分析</span><i>→</i><span>需求分析</span><i>→</i><span>方案策划</span><i>→</i><span>系统分析</span><i>→</i><span>决策建议</span><i>→</i><span>方案实施</span></div>
